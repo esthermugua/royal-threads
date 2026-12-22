@@ -1,0 +1,6 @@
+{
+  "name": "ROYAL THREADS",
+  "description": "Luxury men's fashion house offering tailored shirts, trousers, suits, knitwear, and fine footwear.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,727 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Core account identity and trusted role record keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 254, "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+        "phoneNumber": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["customer", "staff", "admin"] },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "disabled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Customer delivery addresses and shopping preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "defaultAddress": { "type": "string", "maxLength": 300 },
+        "savedAddresses": { "type": "array", "description": "Up to 5 saved delivery addresses." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "StaffProfile": {
+      "title": "StaffProfile",
+      "description": "Protected staff department and permission record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "staffId": { "type": "string", "maxLength": 40 },
+        "jobTitle": { "type": "string", "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 800 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 254 },
+        "phoneNumber": { "type": "string", "maxLength": 30 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "permissions": { "type": "array", "description": "Granted staff permissions list (max 15)." },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "disabled"] },
+        "invitationId": { "type": "string", "maxLength": 128 },
+        "activationTokenHash": { "type": "string", "maxLength": 128 },
+        "applicationId": { "type": "string", "maxLength": 128 },
+        "deactivatedByUid": { "type": "string", "maxLength": 128 },
+        "deactivatedByName": { "type": "string", "maxLength": 120 },
+        "deactivatedAt": { "type": "string", "format": "date-time" },
+        "deactivationReason": { "type": "string", "maxLength": 400 },
+        "sessionRevokedAt": { "type": "string", "format": "date-time" },
+        "replacedByUid": { "type": "string", "maxLength": 128 },
+        "replacedByName": { "type": "string", "maxLength": 120 },
+        "replacesStaffUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "department", "permissions", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "StaffInvitation": {
+      "title": "StaffInvitation",
+      "description": "Expiring administrator-issued invitation keyed by SHA-256 hash of a cryptographically random token.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 254 },
+        "targetEmail": { "type": "string", "minLength": 5, "maxLength": 254 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "intendedName": { "type": "string", "maxLength": 120 },
+        "phoneNumber": { "type": "string", "maxLength": 30 },
+        "intendedPhone": { "type": "string", "maxLength": 30 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "jobTitle": { "type": "string", "maxLength": 80 },
+        "permissions": { "type": "array", "description": "Assigned permissions upon approval." },
+        "status": { "type": "string", "enum": ["created", "sent", "application_submitted", "approved", "rejected", "expired", "revoked", "pending", "accepted"] },
+        "maxUses": { "type": "number" },
+        "usesCount": { "type": "number" },
+        "requiredNotes": { "type": "string", "maxLength": 400 },
+        "replacesStaffUid": { "type": "string", "maxLength": 128 },
+        "replacesStaffName": { "type": "string", "maxLength": 120 },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "sentAt": { "type": "string", "format": "date-time" },
+        "sentVia": { "type": "string", "enum": ["whatsapp", "email", "link"] },
+        "lastApplicationId": { "type": "string", "maxLength": 128 },
+        "revokedAt": { "type": "string", "format": "date-time" },
+        "revokedBy": { "type": "string", "maxLength": 128 },
+        "revokeReason": { "type": "string", "maxLength": 300 },
+        "usedBy": { "type": "string", "maxLength": 128 },
+        "usedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["department", "permissions", "status", "expiresAt", "createdBy", "createdAt"]
+    },
+    "StaffApplication": {
+      "title": "StaffApplication",
+      "description": "Submitted employment application awaiting administrator review.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "maxLength": 40 },
+        "invitationId": { "type": "string", "maxLength": 64 },
+        "invitationRef": { "type": "string", "maxLength": 40 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 254 },
+        "phoneNumber": { "type": "string", "maxLength": 30 },
+        "residentialLocation": { "type": "string", "maxLength": 200 },
+        "nationalIdRef": { "type": "string", "maxLength": 40 },
+        "employmentHistory": { "type": "string", "maxLength": 1500 },
+        "availability": { "type": "string", "maxLength": 120 },
+        "emergencyContact": { "type": "string", "maxLength": 160 },
+        "additionalDetails": { "type": "string", "maxLength": 1000 },
+        "department": { "type": "string", "maxLength": 80 },
+        "jobTitle": { "type": "string", "maxLength": 80 },
+        "assignedPermissions": { "type": "array" },
+        "replacesStaffUid": { "type": "string", "maxLength": 128 },
+        "replacesStaffName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending_review", "approved", "rejected", "activated"] },
+        "reviewNotes": { "type": "string", "maxLength": 1000 },
+        "decisionMessage": { "type": "string", "maxLength": 600 },
+        "reviewedByUid": { "type": "string", "maxLength": 128 },
+        "reviewedByName": { "type": "string", "maxLength": 120 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "activationTokenHash": { "type": "string", "maxLength": 128 },
+        "activationExpiresAt": { "type": "string", "format": "date-time" },
+        "activatedUid": { "type": "string", "maxLength": 128 },
+        "activatedAt": { "type": "string", "format": "date-time" },
+        "notificationStatus": { "type": "string", "enum": ["in_app_logged", "email_sent", "whatsapp_sent", "not_configured"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceCode", "invitationId", "fullName", "email", "phoneNumber", "residentialLocation", "employmentHistory", "availability", "department", "assignedPermissions", "status", "createdAt", "updatedAt"]
+    },
+    "StaffActivationToken": {
+      "title": "StaffActivationToken",
+      "description": "One-time post-approval token unlocking staff account activation.",
+      "type": "object",
+      "properties": {
+        "applicationId": { "type": "string", "maxLength": 128 },
+        "applicationRef": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 254 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phoneNumber": { "type": "string", "maxLength": 30 },
+        "department": { "type": "string", "maxLength": 80 },
+        "jobTitle": { "type": "string", "maxLength": 80 },
+        "permissions": { "type": "array" },
+        "replacesStaffUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "used", "revoked"] },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "usedBy": { "type": "string", "maxLength": 128 },
+        "usedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationId", "applicationRef", "email", "fullName", "department", "permissions", "status", "expiresAt", "createdBy", "createdAt"]
+    },
+    "AdminProfile": {
+      "title": "AdminProfile",
+      "description": "Protected administrator account profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 254 },
+        "phoneNumber": { "type": "string", "maxLength": 30 },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "disabled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "AccountAuditLog": {
+      "title": "AccountAuditLog",
+      "description": "Immutable log of privileged account and invitation events.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "actorUid", "details", "createdAt"]
+    },
+    "OrderCounter": {
+      "title": "OrderCounter",
+      "description": "Yearly sequential counter used to generate collision-safe RT-YYYY-NNNNNN order numbers.",
+      "type": "object",
+      "properties": {
+        "nextSeq": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nextSeq", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Full customer or guest order record with delivery, payment, items, and WhatsApp consent.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 254 },
+        "whatsappPhone": { "type": "string", "minLength": 9, "maxLength": 24 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "county": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "town": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "shippingAddress": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "deliveryInstructions": { "type": "string", "maxLength": 400 },
+        "deliveryReference": { "type": "string", "maxLength": 100 },
+        "deliveryAgent": { "type": "string", "maxLength": 120 },
+        "paymentMethod": { "type": "string", "enum": ["mpesa", "airtel_money", "bank_transfer", "cash_on_delivery"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "pending", "paid", "failed", "refunded"] },
+        "status": { "type": "string", "enum": ["received", "confirmed", "processing", "ready_for_delivery", "dispatched", "delivered", "cancelled"] },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "itemCount": { "type": "number" },
+        "items": { "type": "array" },
+        "whatsappConsent": { "type": "boolean" },
+        "trackingKey": { "type": "string", "minLength": 64, "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "reservedReleased": { "type": "boolean" },
+        "fifoAllocated": { "type": "boolean" },
+        "costOfGoodsSold": { "type": "number" },
+        "grossProfit": { "type": "number" },
+        "assignedStaffUid": { "type": "string", "maxLength": 128 },
+        "assignedStaffName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber", "customerId", "customerName", "whatsappPhone",
+        "country", "county", "town", "shippingAddress",
+        "paymentMethod", "paymentStatus", "status",
+        "subtotal", "deliveryFee", "totalAmount", "currency",
+        "itemCount", "items", "whatsappConsent", "trackingKey",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Zero-PII public lookup keyed by SHA-256(orderNumber|normalizedPhone).",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["received", "confirmed", "processing", "ready_for_delivery", "dispatched", "delivered", "cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "pending", "paid", "failed", "refunded"] },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "itemCount": { "type": "number" },
+        "deliveryLocation": { "type": "string", "maxLength": 200 },
+        "deliveryReference": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "status", "paymentStatus", "totalAmount", "currency", "itemCount", "deliveryLocation", "updatedAt"]
+    },
+    "OrderStatusHistory": {
+      "title": "OrderStatusHistory",
+      "description": "Immutable timeline of status transitions for an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["received", "confirmed", "processing", "ready_for_delivery", "dispatched", "delivered", "cancelled"] },
+        "note": { "type": "string", "maxLength": 400 },
+        "actorLabel": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderNumber", "status", "actorLabel", "createdAt"]
+    },
+    "WhatsAppNotificationLog": {
+      "title": "WhatsAppNotificationLog",
+      "description": "Honest delivery audit log for automated WhatsApp notifications.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "eventStatus": { "type": "string", "enum": ["received", "confirmed", "processing", "ready_for_delivery", "dispatched", "delivered", "cancelled"] },
+        "recipientPhone": { "type": "string", "maxLength": 24 },
+        "deliveryStatus": { "type": "string", "enum": ["sent", "not_configured", "failed", "skipped"] },
+        "providerMessageId": { "type": "string", "maxLength": 160 },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderNumber", "eventStatus", "recipientPhone", "deliveryStatus", "createdAt"]
+    },
+    "InventoryMovement": {
+      "title": "InventoryMovement",
+      "description": "Stock adjustment history from orders and staff/admin updates.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "variantId": { "type": "string", "maxLength": 128 },
+        "size": { "type": "string", "maxLength": 24 },
+        "colour": { "type": "string", "maxLength": 40 },
+        "movementType": { "type": "string", "enum": ["purchase", "online_sale", "physical_sale", "return", "damage", "loss", "adjustment", "release"] },
+        "change": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 200 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "reference": { "type": "string", "maxLength": 80 },
+        "userLabel": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "change", "reason", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public boutique configuration editable by administrators.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 80 },
+        "supportEmail": { "type": "string", "maxLength": 254 },
+        "supportPhone": { "type": "string", "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "defaultDeliveryFee": { "type": "number" },
+        "shippingNote": { "type": "string", "maxLength": 500 },
+        "returnPolicyNote": { "type": "string", "maxLength": 500 },
+        "enabledPayments": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "supportEmail", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A garment or accessory published in the Royal Threads boutique catalogue.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "productCode": { "type": "string", "maxLength": 40 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60, "pattern": "^[a-z0-9-]+$" },
+        "brandId": { "type": "string", "maxLength": 128 },
+        "brandName": { "type": "string", "maxLength": 120 },
+        "collection": { "type": "string", "maxLength": 80 },
+        "gender": { "type": "string", "enum": ["women", "men", "unisex"] },
+        "price": { "type": "number" },
+        "previousPrice": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3, "pattern": "^[A-Z]{3}$" },
+        "description": { "type": "string", "maxLength": 3000 },
+        "material": { "type": "string", "maxLength": 300 },
+        "careInstructions": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 800 },
+        "images": { "type": "array" },
+        "sizes": { "type": "array" },
+        "colours": { "type": "array" },
+        "inStock": { "type": "boolean" },
+        "stockCount": { "type": "number" },
+        "salesCount": { "type": "number" },
+        "reorderThreshold": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "category", "price", "currency", "description", "imageUrl", "sizes", "inStock", "stockCount", "salesCount", "status", "featured", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Boutique garment supplier directory and outstanding balance record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "contactPerson": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 254 },
+        "address": { "type": "string", "maxLength": 250 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "balanceOwed": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "balanceOwed", "createdAt", "updatedAt"]
+    },
+    "StockVariant": {
+      "title": "StockVariant",
+      "description": "Unified per-(product, size, colour) inventory synced between online orders and physical boutique sales.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "productCode": { "type": "string", "maxLength": 40 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60, "pattern": "^[a-z0-9-]+$" },
+        "size": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "colour": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "availableQty": { "type": "number" },
+        "reservedQty": { "type": "number" },
+        "soldQty": { "type": "number" },
+        "reorderThreshold": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "category", "size", "colour", "availableQty", "reservedQty", "soldQty", "reorderThreshold", "sellingPrice", "currency", "updatedAt"]
+    },
+    "StockBatch": {
+      "title": "StockBatch",
+      "description": "Immutable-cost FIFO batch created for each stock purchase.",
+      "type": "object",
+      "properties": {
+        "purchaseId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "purchaseRef": { "type": "string", "maxLength": 80 },
+        "supplierId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 140 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "variantId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "size": { "type": "string", "maxLength": 24 },
+        "colour": { "type": "string", "maxLength": 40 },
+        "initialQty": { "type": "number" },
+        "remainingQty": { "type": "number" },
+        "buyingPrice": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "receivedAt": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["purchaseId", "purchaseRef", "supplierId", "supplierName", "productId", "productName", "variantId", "size", "colour", "initialQty", "remainingQty", "buyingPrice", "currency", "receivedAt", "createdAt"]
+    },
+    "StockPurchase": {
+      "title": "StockPurchase",
+      "description": "Historical purchase record preserving exact unit buying price.",
+      "type": "object",
+      "properties": {
+        "purchaseRef": { "type": "string", "maxLength": 80 },
+        "supplierId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 140 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "variantId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "size": { "type": "string", "maxLength": 24 },
+        "colour": { "type": "string", "maxLength": 40 },
+        "quantity": { "type": "number" },
+        "buyingPrice": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "purchaseDate": { "type": "string" },
+        "receivingDate": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "partial", "paid"] },
+        "amountPaid": { "type": "number" },
+        "receiptUrl": { "type": "string", "maxLength": 800 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdByUid": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["purchaseRef", "supplierId", "supplierName", "productId", "productName", "variantId", "size", "colour", "quantity", "buyingPrice", "totalCost", "currency", "purchaseDate", "receivingDate", "paymentStatus", "amountPaid", "batchId", "createdByUid", "createdByName", "createdAt", "updatedAt"]
+    },
+    "PosCounter": {
+      "title": "PosCounter",
+      "description": "Yearly sequential counter used to generate collision-safe POS-YYYY-NNNNNN receipt numbers.",
+      "type": "object",
+      "properties": {
+        "nextSeq": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nextSeq", "updatedAt"]
+    },
+    "PhysicalSale": {
+      "title": "PhysicalSale",
+      "description": "Walk-in physical boutique sale recorded via POS.",
+      "type": "object",
+      "properties": {
+        "receiptNumber": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "items": { "type": "array" },
+        "itemCount": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "discountTotal": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "costOfGoodsSold": { "type": "number" },
+        "grossProfit": { "type": "number" },
+        "fifoAllocated": { "type": "boolean" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "mpesa", "airtel_money", "card", "bank_transfer"] },
+        "paymentStatus": { "type": "string", "enum": ["cash_received", "pending_verification", "verified", "rejected"] },
+        "mpesaCode": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^[A-Z0-9]+$" },
+        "itemType": { "type": "string", "maxLength": 80 },
+        "isManualItem": { "type": "boolean" },
+        "reconciliationRequired": { "type": "boolean" },
+        "verifiedByUid": { "type": "string", "maxLength": 128 },
+        "verifiedByName": { "type": "string", "maxLength": 120 },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "verificationNote": { "type": "string", "maxLength": 400 },
+        "verificationHistory": { "type": "array" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "staffUid": { "type": "string" },
+        "staffName": { "type": "string" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["receiptNumber", "items", "itemCount", "subtotal", "discountTotal", "totalAmount", "fifoAllocated", "currency", "paymentMethod", "staffUid", "staffName", "createdAt"]
+    },
+    "MpesaCodeIndex": {
+      "title": "MpesaCodeIndex",
+      "description": "Anti-duplicate M-Pesa transaction code index keyed by normalized uppercase code.",
+      "type": "object",
+      "properties": {
+        "saleId": { "type": "string", "maxLength": 128 },
+        "receiptNumber": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["saleId", "receiptNumber", "createdAt"]
+    },
+    "StockRequest": {
+      "title": "StockRequest",
+      "description": "Staff request for restocking or new items. Approval never mutates stock directly.",
+      "type": "object",
+      "properties": {
+        "staffUid": { "type": "string", "maxLength": 128 },
+        "staffName": { "type": "string", "maxLength": 120 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "itemName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "size": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "colour": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "quantityRequested": { "type": "number" },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "fulfilled"] },
+        "adminNote": { "type": "string", "maxLength": 400 },
+        "reviewedByUid": { "type": "string", "maxLength": 128 },
+        "reviewedByName": { "type": "string", "maxLength": 120 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffUid", "staffName", "itemName", "size", "colour", "quantityRequested", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real Firestore notifications delivered to staff accounts.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["order_assigned", "stock_request", "payment_verification", "low_stock", "admin_notice", "account_notice"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "relatedRef": { "type": "string", "maxLength": 80 },
+        "isRead": { "type": "boolean" },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "type", "title", "message", "isRead", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Dynamic fashion category managed by administrators.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 60, "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "subtitle": { "type": "string", "maxLength": 180 },
+        "imageUrl": { "type": "string", "maxLength": 800 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "variationType": { "type": "string", "enum": ["clothing", "footwear", "accessory"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "sortOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "Dynamic brand directory managed by administrators.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 60, "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "logoUrl": { "type": "string", "maxLength": 800 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "sortOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Boutique operating expense deducted from Gross Profit to compute Net Profit.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["rent", "salaries", "utilities", "transport", "marketing", "packaging", "repairs", "other"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "expenseDate": { "type": "string" },
+        "description": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "mpesa", "airtel_money", "card", "bank_transfer"] },
+        "receiptUrl": { "type": "string", "maxLength": 800 },
+        "recordedByUid": { "type": "string" },
+        "recordedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "amount", "currency", "expenseDate", "description", "paymentMethod", "recordedByUid", "recordedByName", "createdAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "An approved seasonal offer or announcement bar notice.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 320 },
+        "code": { "type": "string", "maxLength": 40 },
+        "discountLabel": { "type": "string", "maxLength": 60 },
+        "ctaLabel": { "type": "string", "maxLength": 50 },
+        "ctaRoute": { "type": "string", "maxLength": 120 },
+        "isAnnouncement": { "type": "boolean" },
+        "isApproved": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "startsAt": { "type": "string", "format": "date-time" },
+        "endsAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "discountLabel", "isAnnouncement", "isApproved", "isActive", "startsAt", "endsAt", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review requiring verification and approval.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "comment": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "verified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "rating", "title", "comment", "verified", "status", "createdAt"]
+    },
+    "NewsletterSubscription": {
+      "title": "NewsletterSubscription",
+      "description": "Private newsletter subscriber email record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 254 },
+        "source": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "source", "createdAt"]
+    },
+    "NewsletterIndex": {
+      "title": "NewsletterIndex",
+      "description": "Zero-PII SHA-256 duplicate index.",
+      "type": "object",
+      "properties": {
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["active", "createdAt"]
+    },
+    "BagItem": {
+      "title": "BagItem",
+      "description": "Customer shopping bag item.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "size": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "colour": { "type": "string", "maxLength": 40 },
+        "quantity": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "size", "quantity", "updatedAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Customer support inquiry.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 254 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserAccount" }, "description": "Core user identity and role records." },
+    "/users/{userId}/bag/{itemId}": { "schema": { "$ref": "#/entities/BagItem" }, "description": "Customer cloud shopping bag." },
+    "/customer_profiles/{userId}": { "schema": { "$ref": "#/entities/CustomerProfile" }, "description": "Customer addresses and preferences." },
+    "/staff_profiles/{userId}": { "schema": { "$ref": "#/entities/StaffProfile" }, "description": "Staff department and permission records." },
+    "/staff_invitations/{tokenHash}": { "schema": { "$ref": "#/entities/StaffInvitation" }, "description": "Expiring administrator-issued staff recruitment invitations." },
+    "/staff_applications/{appId}": { "schema": { "$ref": "#/entities/StaffApplication" }, "description": "Submitted staff applications awaiting administrator review." },
+    "/staff_activation_tokens/{tokenHash}": { "schema": { "$ref": "#/entities/StaffActivationToken" }, "description": "One-time post-approval activation tokens unlocking staff account onboarding." },
+    "/admin_profiles/{userId}": { "schema": { "$ref": "#/entities/AdminProfile" }, "description": "Administrator account profiles." },
+    "/account_audit_logs/{logId}": { "schema": { "$ref": "#/entities/AccountAuditLog" }, "description": "Immutable privileged action audit logs." },
+    "/order_counters/{yearId}": { "schema": { "$ref": "#/entities/OrderCounter" }, "description": "Yearly sequential counter for order numbers." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer and guest orders." },
+    "/order_tracking/{trackingKey}": { "schema": { "$ref": "#/entities/OrderTracking" }, "description": "Zero-PII guest order tracking lookup." },
+    "/order_status_history/{histId}": { "schema": { "$ref": "#/entities/OrderStatusHistory" }, "description": "Order status transition timeline." },
+    "/whatsapp_notification_logs/{logId}": { "schema": { "$ref": "#/entities/WhatsAppNotificationLog" }, "description": "Honest WhatsApp notification delivery logs." },
+    "/inventory_movements/{movId}": { "schema": { "$ref": "#/entities/InventoryMovement" }, "description": "Inventory adjustment history." },
+    "/suppliers/{supplierId}": { "schema": { "$ref": "#/entities/Supplier" }, "description": "Garment suppliers directory and balances." },
+    "/stock_variants/{variantId}": { "schema": { "$ref": "#/entities/StockVariant" }, "description": "Unified per-variant inventory synced across online and physical boutique." },
+    "/stock_batches/{batchId}": { "schema": { "$ref": "#/entities/StockBatch" }, "description": "Confidential FIFO cost batches." },
+    "/stock_purchases/{purchaseId}": { "schema": { "$ref": "#/entities/StockPurchase" }, "description": "Historical stock purchase records." },
+    "/pos_counters/{yearId}": { "schema": { "$ref": "#/entities/PosCounter" }, "description": "Yearly sequential counter for POS receipts." },
+    "/physical_sales/{saleId}": { "schema": { "$ref": "#/entities/PhysicalSale" }, "description": "Walk-in physical boutique sales." },
+    "/mpesa_code_index/{codeHash}": { "schema": { "$ref": "#/entities/MpesaCodeIndex" }, "description": "Duplicate M-Pesa transaction code guard." },
+    "/stock_requests/{reqId}": { "schema": { "$ref": "#/entities/StockRequest" }, "description": "Staff stock requests reviewed by admins." },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "Real notifications for staff members." },
+    "/categories/{catId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Dynamic fashion categories." },
+    "/brands/{brandId}": { "schema": { "$ref": "#/entities/Brand" }, "description": "Dynamic brand listings." },
+    "/expenses/{expenseId}": { "schema": { "$ref": "#/entities/Expense" }, "description": "Confidential boutique operating expenses." },
+    "/store_settings/{docId}": { "schema": { "$ref": "#/entities/StoreSettings" }, "description": "Public boutique settings." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Published boutique catalogue." },
+    "/promotions/{promoId}": { "schema": { "$ref": "#/entities/Promotion" }, "description": "Approved promotions and announcements." },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Customer reviews." },
+    "/newsletter_subscriptions/{subId}": { "schema": { "$ref": "#/entities/NewsletterSubscription" }, "description": "Private newsletter records." },
+    "/newsletter_index/{subId}": { "schema": { "$ref": "#/entities/NewsletterIndex" }, "description": "Zero-PII duplicate index." },
+    "/contact_inquiries/{inquiryId}": { "schema": { "$ref": "#/entities/ContactInquiry" }, "description": "Support inquiries." }
+  }
+}
