@@ -27,8 +27,11 @@ type VercelReq = IncomingMessage & {
 };
 
 const DEFAULT_TITLE = "PREMIER COLLECTION | Men's Fashion Store";
+const DEFAULT_SEO_TITLE = "PREMIER COLLECTION | Men's Clothing, Footwear & Accessories";
 const DEFAULT_DESCRIPTION =
-  "PREMIER COLLECTION — men's fashion store for everyday and formal style. Quality clothing, footwear, and accessories. Style. Quality. Confidence.";
+  "Discover men's clothing, footwear and accessories at PREMIER COLLECTION. Style. Quality. Confidence.";
+const DEFAULT_SEO_DESCRIPTION =
+  "Shop men's clothing, footwear and accessories at PREMIER COLLECTION. Discover everyday fashion, quality styles and accessories.";
 const BRAND_NAME = 'PREMIER COLLECTION';
 const DEFAULT_OG_IMAGE_PATH = '/og-preview.jpg';
 
@@ -113,7 +116,7 @@ function resolveBaseUrl(req: VercelReq): string {
   if (forwardedHost) {
     return `${proto}://${forwardedHost}`.replace(/\/+$/, '');
   }
-  return 'https://royal-threads-hub.vercel.app';
+  return 'https://premier-collection.vercel.app';
 }
 
 function toAbsoluteUrl(urlOrPath: string | undefined, baseUrl: string): string {
@@ -306,9 +309,11 @@ export default async function handler(req: VercelReq, res: ServerResponse) {
     }
   }
 
+  const pageTitle = cleanPath === '/' ? DEFAULT_SEO_TITLE : title;
+  const pageDescription = cleanPath === '/' ? DEFAULT_SEO_DESCRIPTION : description;
   const headLines = [
-    `<title>${escapeHtml(title)}</title>`,
-    `<meta name="description" content="${escapeHtml(description)}" />`,
+    `<title>${escapeHtml(pageTitle)}</title>`,
+    `<meta name="description" content="${escapeHtml(pageDescription)}" />`,
     `<meta name="robots" content="${escapeHtml(robots)}" />`,
     `<meta property="og:site_name" content="${escapeHtml(BRAND_NAME)}" />`,
     `<meta property="og:locale" content="en_KE" />`,
@@ -318,13 +323,43 @@ export default async function handler(req: VercelReq, res: ServerResponse) {
     canonicalUrl ? `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />` : '',
     canonicalUrl ? `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />` : '',
     ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}" />` : '',
+    ogImage ? `<meta property="og:image:secure_url" content="${escapeHtml(ogImage)}" />` : '',
+    ogImage && ogImage.endsWith('.jpg') ? `<meta property="og:image:type" content="image/jpeg" />` : '',
     ogImage ? `<meta property="og:image:alt" content="${escapeHtml(title)}" />` : '',
+    ogImage && ogImage.endsWith('/og-preview.jpg')
+      ? `<meta property="og:image:width" content="1376" />\n    <meta property="og:image:height" content="768" />`
+      : '',
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
     ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '',
     `<link rel="icon" type="image/svg+xml" href="${escapeHtml(baseUrl)}/favicon.svg" />`,
+    `<link rel="apple-touch-icon" href="${escapeHtml(baseUrl)}/favicon.svg" />`,
+    `<link rel="manifest" href="${escapeHtml(baseUrl)}/site.webmanifest" />`,
     `<meta name="theme-color" content="#080808" />`,
+    !isPrivatePath(cleanPath)
+      ? `<script type="application/ld+json">${JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': ['Organization', 'OnlineStore'],
+              '@id': `${baseUrl}/#organization`,
+              name: BRAND_NAME,
+              slogan: 'Style. Quality. Confidence.',
+              url: `${baseUrl}/`,
+              image: `${baseUrl}${DEFAULT_OG_IMAGE_PATH}`,
+            },
+            {
+              '@type': 'WebSite',
+              '@id': `${baseUrl}/#website`,
+              url: `${baseUrl}/`,
+              name: BRAND_NAME,
+              description: DEFAULT_DESCRIPTION,
+              publisher: { '@id': `${baseUrl}/#organization` },
+            },
+          ],
+        })}</script>`
+      : '',
   ]
     .filter(Boolean)
     .join('\n    ');

@@ -1,25 +1,26 @@
 export const OFFICIAL_BRAND_NAME = 'PREMIER COLLECTION';
-export const OFFICIAL_BRAND_SUBTITLE = "MEN'S FASHION STORE";
+export const OFFICIAL_BRAND_SUBTITLE = "MEN'S CLOTHING • FOOTWEAR • ACCESSORIES";
 export const OFFICIAL_BRAND_TAGLINE = 'Style. Quality. Confidence.';
-export const OFFICIAL_SITE_TITLE = "PREMIER COLLECTION | Men's Fashion Store";
+export const OFFICIAL_SITE_TITLE = "PREMIER COLLECTION | Men's Clothing, Footwear & Accessories";
+export const OFFICIAL_SHARE_TITLE = "PREMIER COLLECTION | Men's Fashion Store";
 export const OFFICIAL_SHARE_DESCRIPTION =
-  "PREMIER COLLECTION — men's fashion store for everyday and formal style. Quality clothing, footwear, and accessories. Style. Quality. Confidence.";
-export const OFFICIAL_PRODUCTION_URL = 'https://royal-threads-hub.vercel.app';
+  "Discover men's clothing, footwear and accessories at PREMIER COLLECTION. Style. Quality. Confidence.";
+export const OFFICIAL_SEO_DESCRIPTION =
+  "Shop men's clothing, footwear and accessories at PREMIER COLLECTION. Discover everyday fashion, quality styles and accessories.";
+export const OFFICIAL_PRODUCTION_URL = 'https://premier-collection.vercel.app';
 export const OFFICIAL_OG_IMAGE_PATH = '/og-preview.jpg';
 
 /**
- * Set this to '/brand/premier-collection-logo.png' once the user's exact uploaded
+ * Set this to '/brand/premier-collection-logo.png' once the exact uploaded
  * PREMIER COLLECTION logo file is saved into /public/brand/premier-collection-logo.png.
- * Kept null until the exact file is provided so we never render a broken image
+ * Kept null until the exact file is attached so we never render a broken image
  * or substitute a recreated mark.
  */
 export const OFFICIAL_LOGO_URL: string | null = null;
 
 /**
- * Set this to '/brand/premier-collection-watermark.png' (or the same path as
- * OFFICIAL_LOGO_URL) once the exact uploaded white-and-gold logo file is placed
- * in /public/brand/. Used by WorkplaceWatermark across Admin, Staff, and Customer
- * workplaces without stretching, cropping, or substituting another image.
+ * Set this to '/brand/premier-collection-watermark.png' (or OFFICIAL_LOGO_URL)
+ * once the exact uploaded logo file is placed in /public/brand/.
  */
 export const OFFICIAL_WORKPLACE_WATERMARK_URL: string | null = null;
 

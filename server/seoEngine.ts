@@ -535,9 +535,9 @@ export function injectRouteMetaIntoHtml(
   catalog: PublicSeoCatalog
 ): string {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
-  let title = "PREMIER COLLECTION | Men's Fashion Store";
+  let title = "PREMIER COLLECTION | Men's Clothing, Footwear & Accessories";
   let description =
-    "PREMIER COLLECTION — men's fashion store for everyday and formal style. Quality clothing, footwear, and accessories. Style. Quality. Confidence.";
+    "Shop men's clothing, footwear and accessories at PREMIER COLLECTION. Discover everyday fashion, quality styles and accessories.";
   let robots = 'index, follow';
   let canonicalUrl: string | null = `${baseUrl}${cleanPath}`;
   let ogImage = `${baseUrl}/og-preview.jpg`;
@@ -631,7 +631,7 @@ export function injectRouteMetaIntoHtml(
   let output = html
     .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/gi, '')
     .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>\s*/gi, '')
-    .replace(/<meta\s+property="og:image(?::alt|:width|:height)?"\s+content="[^"]*"\s*\/?>\s*/gi, '')
+    .replace(/<meta\s+property="og:image(?::alt|:width|:height|:secure_url|:type)?"\s+content="[^"]*"\s*\/?>\s*/gi, '')
     .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>\s*/gi, '')
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlAttr(title)}</title>`)
     .replace(
@@ -648,19 +648,19 @@ export function injectRouteMetaIntoHtml(
     )
     .replace(
       /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
-      `<meta property="og:title" content="${escapeHtmlAttr(title)}" />`
+      `<meta property="og:title" content="${escapeHtmlAttr(cleanPath === '/' ? "PREMIER COLLECTION | Men's Fashion Store" : title)}" />`
     )
     .replace(
       /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta property="og:description" content="${escapeHtmlAttr(description)}" />`
+      `<meta property="og:description" content="${escapeHtmlAttr(cleanPath === '/' ? "Discover men's clothing, footwear and accessories at PREMIER COLLECTION. Style. Quality. Confidence." : description)}" />`
     )
     .replace(
       /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="twitter:title" content="${escapeHtmlAttr(title)}" />`
+      `<meta name="twitter:title" content="${escapeHtmlAttr(cleanPath === '/' ? "PREMIER COLLECTION | Men's Fashion Store" : title)}" />`
     )
     .replace(
       /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="twitter:description" content="${escapeHtmlAttr(description)}" />`
+      `<meta name="twitter:description" content="${escapeHtmlAttr(cleanPath === '/' ? "Discover men's clothing, footwear and accessories at PREMIER COLLECTION. Style. Quality. Confidence." : description)}" />`
     );
 
   const extraHeadTags: string[] = [];
@@ -670,7 +670,13 @@ export function injectRouteMetaIntoHtml(
   }
   if (!isPrivatePath(cleanPath) && ogImage) {
     extraHeadTags.push(`<meta property="og:image" content="${escapeHtmlAttr(ogImage)}" />`);
-    extraHeadTags.push(`<meta property="og:image:alt" content="${escapeHtmlAttr(title)}" />`);
+    extraHeadTags.push(`<meta property="og:image:secure_url" content="${escapeHtmlAttr(ogImage)}" />`);
+    if (/\.jpe?g(\?|$)/i.test(ogImage)) {
+      extraHeadTags.push(`<meta property="og:image:type" content="image/jpeg" />`);
+    } else if (/\.png(\?|$)/i.test(ogImage)) {
+      extraHeadTags.push(`<meta property="og:image:type" content="image/png" />`);
+    }
+    extraHeadTags.push(`<meta property="og:image:alt" content="${escapeHtmlAttr(cleanPath === '/' ? "PREMIER COLLECTION — Men's Clothing, Footwear & Accessories" : title)}" />`);
     if (ogImage.endsWith('/og-preview.jpg')) {
       extraHeadTags.push(`<meta property="og:image:width" content="1376" />`);
       extraHeadTags.push(`<meta property="og:image:height" content="768" />`);

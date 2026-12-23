@@ -1,7 +1,7 @@
 {
-  "name": "PREMIER COLLECTION | Men's Fashion Store",
-  "short_name": "PREMIER",
-  "description": "PREMIER COLLECTION — men's fashion store for everyday and formal style. Quality clothing, footwear, and accessories. Style. Quality. Confidence.",
+  "name": "PREMIER COLLECTION | Men's Clothing, Footwear & Accessories",
+  "short_name": "PREMIER COLLECTION",
+  "description": "Discover men's clothing, footwear and accessories at PREMIER COLLECTION. Style. Quality. Confidence.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

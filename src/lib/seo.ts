@@ -9,9 +9,12 @@ import type {
 
 export const BRAND_NAME = 'PREMIER COLLECTION';
 export const BRAND_SLOGAN = 'Style. Quality. Confidence.';
-export const DEFAULT_TITLE = "PREMIER COLLECTION | Men's Fashion Store";
+export const DEFAULT_TITLE = "PREMIER COLLECTION | Men's Clothing, Footwear & Accessories";
 export const DEFAULT_DESCRIPTION =
-  "PREMIER COLLECTION — men's fashion store for everyday and formal style. Quality clothing, footwear, and accessories. Style. Quality. Confidence.";
+  "Shop men's clothing, footwear and accessories at PREMIER COLLECTION. Discover everyday fashion, quality styles and accessories.";
+export const DEFAULT_SHARE_TITLE = "PREMIER COLLECTION | Men's Fashion Store";
+export const DEFAULT_SHARE_DESCRIPTION =
+  "Discover men's clothing, footwear and accessories at PREMIER COLLECTION. Style. Quality. Confidence.";
 export const DEFAULT_KEYWORDS =
   "PREMIER COLLECTION, PREMIER COLLECTION Kenya, men's fashion store, men's clothing Kenya, t-shirts, polo shirts, shirts, jeans, trousers, hoodies, sweaters, jackets, coats, sneakers, formal shoes, casual shoes, sandals, watches, belts, wallets, bags, caps, socks, men's accessories";
 
@@ -477,22 +480,25 @@ export function applySeoMetadata({
   upsertMeta('name', 'robots', robots);
   upsertCanonical(canonicalUrl);
 
+  const socialTitle = route.page === 'home' ? DEFAULT_SHARE_TITLE : title;
+  const socialDesc = route.page === 'home' ? DEFAULT_SHARE_DESCRIPTION : description;
+
   // OpenGraph
   upsertMeta('property', 'og:site_name', BRAND_NAME);
   upsertMeta('property', 'og:locale', 'en_KE');
   upsertMeta('property', 'og:type', ogType);
-  upsertMeta('property', 'og:title', title);
-  upsertMeta('property', 'og:description', description);
+  upsertMeta('property', 'og:title', socialTitle);
+  upsertMeta('property', 'og:description', socialDesc);
   upsertMeta('property', 'og:url', canonicalUrl);
   if (ogImage) {
     upsertMeta('property', 'og:image', ogImage);
-    upsertMeta('property', 'og:image:alt', title);
+    upsertMeta('property', 'og:image:alt', socialTitle);
   }
 
   // Twitter / X
   upsertMeta('name', 'twitter:card', 'summary_large_image');
-  upsertMeta('name', 'twitter:title', title);
-  upsertMeta('name', 'twitter:description', description);
+  upsertMeta('name', 'twitter:title', socialTitle);
+  upsertMeta('name', 'twitter:description', socialDesc);
   if (ogImage) {
     upsertMeta('name', 'twitter:image', ogImage);
   }

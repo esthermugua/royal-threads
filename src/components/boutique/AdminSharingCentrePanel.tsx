@@ -21,7 +21,7 @@ import {
   OFFICIAL_LOGO_URL,
   OFFICIAL_OG_IMAGE_PATH,
   OFFICIAL_SHARE_DESCRIPTION,
-  OFFICIAL_SITE_TITLE,
+  OFFICIAL_SHARE_TITLE,
   resolveShareOrigin,
 } from '../../lib/brand';
 import { DEFAULT_MENS_CATEGORIES } from '../../lib/assets';
@@ -163,7 +163,7 @@ export function AdminSharingCentrePanel({
     return {
       url,
       shortLabel: new URL(url).host,
-      title: OFFICIAL_SITE_TITLE,
+      title: OFFICIAL_SHARE_TITLE,
       description: OFFICIAL_SHARE_DESCRIPTION,
       image: `${baseOrigin}${OFFICIAL_OG_IMAGE_PATH}`,
       whatsappText: `${OFFICIAL_BRAND_NAME} — ${OFFICIAL_BRAND_SUBTITLE}\n${OFFICIAL_SHARE_DESCRIPTION}\n${url}`,

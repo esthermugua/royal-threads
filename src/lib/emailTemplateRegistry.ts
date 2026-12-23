@@ -76,7 +76,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/verify-email',
     defaultEnabled: true,
     variables: ['name', 'email', 'actionUrl'],
-    sampleVars: { name: 'Client', email: 'client@example.com', actionUrl: 'https://royal-threads-hub.vercel.app/verify-email' },
+    sampleVars: { name: 'Client', email: 'client@example.com', actionUrl: 'https://premier-collection.vercel.app/verify-email' },
   },
   {
     key: 'customer_welcome',
@@ -93,7 +93,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/shop',
     defaultEnabled: true,
     variables: ['name', 'email', 'actionUrl'],
-    sampleVars: { name: 'Daniel', email: 'client@example.com', actionUrl: 'https://royal-threads-hub.vercel.app/shop' },
+    sampleVars: { name: 'Daniel', email: 'client@example.com', actionUrl: 'https://premier-collection.vercel.app/shop' },
   },
   {
     key: 'customer_password_reset',
@@ -110,7 +110,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/forgot-password',
     defaultEnabled: true,
     variables: ['name', 'email', 'actionUrl'],
-    sampleVars: { name: 'Client', email: 'client@example.com', actionUrl: 'https://royal-threads-hub.vercel.app/reset-password' },
+    sampleVars: { name: 'Client', email: 'client@example.com', actionUrl: 'https://premier-collection.vercel.app/reset-password' },
   },
   {
     key: 'customer_password_changed',
@@ -127,7 +127,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/customer/settings',
     defaultEnabled: true,
     variables: ['name', 'email', 'timestamp', 'actionUrl'],
-    sampleVars: { name: 'Client', email: 'client@example.com', timestamp: 'Today', actionUrl: 'https://royal-threads-hub.vercel.app/customer/settings' },
+    sampleVars: { name: 'Client', email: 'client@example.com', timestamp: 'Today', actionUrl: 'https://premier-collection.vercel.app/customer/settings' },
   },
   {
     key: 'customer_email_changed',
@@ -144,7 +144,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/contact',
     defaultEnabled: true,
     variables: ['name', 'email', 'actionUrl'],
-    sampleVars: { name: 'Client', email: 'updated@example.com', actionUrl: 'https://royal-threads-hub.vercel.app/contact' },
+    sampleVars: { name: 'Client', email: 'updated@example.com', actionUrl: 'https://premier-collection.vercel.app/contact' },
   },
   {
     key: 'customer_security_alert',
@@ -161,7 +161,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/customer/settings',
     defaultEnabled: true,
     variables: ['name', 'details', 'actionUrl'],
-    sampleVars: { name: 'Client', details: 'New sign-in detected.', actionUrl: 'https://royal-threads-hub.vercel.app/customer/settings' },
+    sampleVars: { name: 'Client', details: 'New sign-in detected.', actionUrl: 'https://premier-collection.vercel.app/customer/settings' },
   },
   {
     key: 'customer_order_placed',
@@ -184,7 +184,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
       totalAmount: 'KES 14,500',
       itemsSummary: 'Royal Tailored Shirt (L, White) x1',
       deliveryLocation: 'Westlands, Nairobi',
-      actionUrl: 'https://royal-threads-hub.vercel.app/track-order?order=RT-2026-000101',
+      actionUrl: 'https://premier-collection.vercel.app/track-order?order=RT-2026-000101',
     },
     allowPublicTrigger: true,
   },
@@ -203,7 +203,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/track-order',
     defaultEnabled: true,
     variables: ['name', 'orderNumber', 'totalAmount', 'actionUrl'],
-    sampleVars: { name: 'Client', orderNumber: 'RT-2026-000101', totalAmount: 'KES 14,500', actionUrl: 'https://royal-threads-hub.vercel.app/track-order' },
+    sampleVars: { name: 'Client', orderNumber: 'RT-2026-000101', totalAmount: 'KES 14,500', actionUrl: 'https://premier-collection.vercel.app/track-order' },
   },
   {
     key: 'customer_order_processing',
@@ -220,7 +220,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/track-order',
     defaultEnabled: true,
     variables: ['name', 'orderNumber', 'actionUrl'],
-    sampleVars: { name: 'Client', orderNumber: 'RT-2026-000101', actionUrl: 'https://royal-threads-hub.vercel.app/track-order' },
+    sampleVars: { name: 'Client', orderNumber: 'RT-2026-000101', actionUrl: 'https://premier-collection.vercel.app/track-order' },
   },
   {
     key: 'customer_order_dispatched',
@@ -237,7 +237,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/track-order',
     defaultEnabled: true,
     variables: ['name', 'orderNumber', 'deliveryLocation', 'deliveryReference', 'actionUrl'],
-    sampleVars: { name: 'Client', orderNumber: 'RT-2026-000101', deliveryLocation: 'Nairobi', deliveryReference: 'COUR-8812', actionUrl: 'https://royal-threads-hub.vercel.app/track-order' },
+    sampleVars: { name: 'Client', orderNumber: 'RT-2026-000101', deliveryLocation: 'Nairobi', deliveryReference: 'COUR-8812', actionUrl: 'https://premier-collection.vercel.app/track-order' },
   },
   {
     key: 'customer_order_delivered',
@@ -254,7 +254,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/track-order',
     defaultEnabled: true,
     variables: ['name', 'orderNumber', 'actionUrl'],
-    sampleVars: { name: 'Client', orderNumber: 'RT-2026-000101', actionUrl: 'https://royal-threads-hub.vercel.app/track-order' },
+    sampleVars: { name: 'Client', orderNumber: 'RT-2026-000101', actionUrl: 'https://premier-collection.vercel.app/track-order' },
   },
   {
     key: 'customer_order_cancelled',
@@ -271,7 +271,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/track-order',
     defaultEnabled: true,
     variables: ['name', 'orderNumber', 'details', 'actionUrl'],
-    sampleVars: { name: 'Client', orderNumber: 'RT-2026-000101', details: 'Reserved stock has been released.', actionUrl: 'https://royal-threads-hub.vercel.app/track-order' },
+    sampleVars: { name: 'Client', orderNumber: 'RT-2026-000101', details: 'Reserved stock has been released.', actionUrl: 'https://premier-collection.vercel.app/track-order' },
   },
   {
     key: 'customer_refund_status',
@@ -288,7 +288,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/track-order',
     defaultEnabled: true,
     variables: ['name', 'orderNumber', 'totalAmount', 'details', 'actionUrl'],
-    sampleVars: { name: 'Client', orderNumber: 'RT-2026-000101', totalAmount: 'KES 14,500', details: 'Please allow 3–5 business days for processing.', actionUrl: 'https://royal-threads-hub.vercel.app/track-order' },
+    sampleVars: { name: 'Client', orderNumber: 'RT-2026-000101', totalAmount: 'KES 14,500', details: 'Please allow 3–5 business days for processing.', actionUrl: 'https://premier-collection.vercel.app/track-order' },
   },
   {
     key: 'customer_account_notification',
@@ -304,7 +304,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/customer/dashboard',
     defaultEnabled: true,
     variables: ['name', 'details', 'actionUrl'],
-    sampleVars: { name: 'Client', details: 'An update regarding your Premier Collection profile is available.', actionUrl: 'https://royal-threads-hub.vercel.app/customer/dashboard' },
+    sampleVars: { name: 'Client', details: 'An update regarding your Premier Collection profile is available.', actionUrl: 'https://premier-collection.vercel.app/customer/dashboard' },
   },
 
   // ========================
@@ -325,7 +325,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/apply',
     defaultEnabled: true,
     variables: ['name', 'department', 'actionUrl', 'referenceCode'],
-    sampleVars: { name: 'Applicant', department: 'Boutique Sales', referenceCode: 'INV-2026-01', actionUrl: 'https://royal-threads-hub.vercel.app/apply' },
+    sampleVars: { name: 'Applicant', department: 'Boutique Sales', referenceCode: 'INV-2026-01', actionUrl: 'https://premier-collection.vercel.app/apply' },
   },
   {
     key: 'staff_application_received',
@@ -342,7 +342,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/apply',
     defaultEnabled: true,
     variables: ['name', 'referenceCode', 'department', 'actionUrl'],
-    sampleVars: { name: 'Applicant', referenceCode: 'APP-2026-004', department: 'Boutique Sales', actionUrl: 'https://royal-threads-hub.vercel.app/apply' },
+    sampleVars: { name: 'Applicant', referenceCode: 'APP-2026-004', department: 'Boutique Sales', actionUrl: 'https://premier-collection.vercel.app/apply' },
     allowPublicTrigger: true,
   },
   {
@@ -360,7 +360,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/invite',
     defaultEnabled: true,
     variables: ['name', 'referenceCode', 'department', 'actionUrl'],
-    sampleVars: { name: 'Staff Member', referenceCode: 'APP-2026-004', department: 'Boutique Sales', actionUrl: 'https://royal-threads-hub.vercel.app/invite' },
+    sampleVars: { name: 'Staff Member', referenceCode: 'APP-2026-004', department: 'Boutique Sales', actionUrl: 'https://premier-collection.vercel.app/invite' },
   },
   {
     key: 'staff_application_rejected',
@@ -377,7 +377,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/',
     defaultEnabled: true,
     variables: ['name', 'referenceCode', 'details', 'actionUrl'],
-    sampleVars: { name: 'Applicant', referenceCode: 'APP-2026-004', details: 'We appreciate your time and wish you well.', actionUrl: 'https://royal-threads-hub.vercel.app' },
+    sampleVars: { name: 'Applicant', referenceCode: 'APP-2026-004', details: 'We appreciate your time and wish you well.', actionUrl: 'https://premier-collection.vercel.app' },
   },
   {
     key: 'staff_account_activated',
@@ -394,7 +394,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/staff/dashboard',
     defaultEnabled: true,
     variables: ['name', 'department', 'actionUrl'],
-    sampleVars: { name: 'Staff Member', department: 'Operations', actionUrl: 'https://royal-threads-hub.vercel.app/staff/dashboard' },
+    sampleVars: { name: 'Staff Member', department: 'Operations', actionUrl: 'https://premier-collection.vercel.app/staff/dashboard' },
   },
   {
     key: 'staff_email_verification',
@@ -411,7 +411,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/verify-email',
     defaultEnabled: true,
     variables: ['name', 'email', 'actionUrl'],
-    sampleVars: { name: 'Staff Member', email: 'staff@royalthreads.com', actionUrl: 'https://royal-threads-hub.vercel.app/verify-email' },
+    sampleVars: { name: 'Staff Member', email: 'staff@royalthreads.com', actionUrl: 'https://premier-collection.vercel.app/verify-email' },
   },
   {
     key: 'staff_password_reset',
@@ -428,7 +428,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/forgot-password',
     defaultEnabled: true,
     variables: ['name', 'email', 'actionUrl'],
-    sampleVars: { name: 'Staff Member', email: 'staff@royalthreads.com', actionUrl: 'https://royal-threads-hub.vercel.app/reset-password' },
+    sampleVars: { name: 'Staff Member', email: 'staff@royalthreads.com', actionUrl: 'https://premier-collection.vercel.app/reset-password' },
   },
   {
     key: 'staff_password_changed',
@@ -445,7 +445,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/staff/settings',
     defaultEnabled: true,
     variables: ['name', 'timestamp', 'actionUrl'],
-    sampleVars: { name: 'Staff Member', timestamp: 'Today', actionUrl: 'https://royal-threads-hub.vercel.app/staff/settings' },
+    sampleVars: { name: 'Staff Member', timestamp: 'Today', actionUrl: 'https://premier-collection.vercel.app/staff/settings' },
   },
   {
     key: 'staff_security_alert',
@@ -461,7 +461,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/staff/settings',
     defaultEnabled: true,
     variables: ['name', 'details', 'actionUrl'],
-    sampleVars: { name: 'Staff Member', details: 'Role permissions were modified.', actionUrl: 'https://royal-threads-hub.vercel.app/staff/settings' },
+    sampleVars: { name: 'Staff Member', details: 'Role permissions were modified.', actionUrl: 'https://premier-collection.vercel.app/staff/settings' },
   },
   {
     key: 'staff_account_deactivated',
@@ -478,7 +478,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/contact',
     defaultEnabled: true,
     variables: ['name', 'details', 'actionUrl'],
-    sampleVars: { name: 'Staff Member', details: 'Reason: End of contract.', actionUrl: 'https://royal-threads-hub.vercel.app/contact' },
+    sampleVars: { name: 'Staff Member', details: 'Reason: End of contract.', actionUrl: 'https://premier-collection.vercel.app/contact' },
   },
   {
     key: 'staff_workplace_announcement',
@@ -494,7 +494,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/staff/notifications',
     defaultEnabled: true,
     variables: ['name', 'details', 'actionUrl'],
-    sampleVars: { name: 'Staff Member', details: 'Please review the updated boutique opening hours.', actionUrl: 'https://royal-threads-hub.vercel.app/staff/notifications' },
+    sampleVars: { name: 'Staff Member', details: 'Please review the updated boutique opening hours.', actionUrl: 'https://premier-collection.vercel.app/staff/notifications' },
   },
   {
     key: 'staff_assignment_notice',
@@ -511,7 +511,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/staff/orders',
     defaultEnabled: true,
     variables: ['name', 'referenceCode', 'details', 'actionUrl'],
-    sampleVars: { name: 'Staff Member', referenceCode: 'RT-2026-000101', details: 'Order ready for packing and dispatch.', actionUrl: 'https://royal-threads-hub.vercel.app/staff/orders' },
+    sampleVars: { name: 'Staff Member', referenceCode: 'RT-2026-000101', details: 'Order ready for packing and dispatch.', actionUrl: 'https://premier-collection.vercel.app/staff/orders' },
   },
 
   // ========================
@@ -532,7 +532,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/verify-email',
     defaultEnabled: true,
     variables: ['email', 'actionUrl'],
-    sampleVars: { email: 'esthernjokimbugua052@gmail.com', actionUrl: 'https://royal-threads-hub.vercel.app/verify-email' },
+    sampleVars: { email: 'esthernjokimbugua052@gmail.com', actionUrl: 'https://premier-collection.vercel.app/verify-email' },
     adminOnlyRecipient: true,
   },
   {
@@ -550,7 +550,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/control-centre',
     defaultEnabled: true,
     variables: ['email', 'actionUrl'],
-    sampleVars: { email: 'esthernjokimbugua052@gmail.com', actionUrl: 'https://royal-threads-hub.vercel.app/control-centre' },
+    sampleVars: { email: 'esthernjokimbugua052@gmail.com', actionUrl: 'https://premier-collection.vercel.app/control-centre' },
     adminOnlyRecipient: true,
   },
   {
@@ -568,7 +568,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/forgot-password',
     defaultEnabled: true,
     variables: ['email', 'actionUrl'],
-    sampleVars: { email: 'esthernjokimbugua052@gmail.com', actionUrl: 'https://royal-threads-hub.vercel.app/reset-password' },
+    sampleVars: { email: 'esthernjokimbugua052@gmail.com', actionUrl: 'https://premier-collection.vercel.app/reset-password' },
     adminOnlyRecipient: true,
   },
   {
@@ -586,7 +586,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/admin/security',
     defaultEnabled: true,
     variables: ['timestamp', 'actionUrl'],
-    sampleVars: { timestamp: 'Today', actionUrl: 'https://royal-threads-hub.vercel.app/admin/security' },
+    sampleVars: { timestamp: 'Today', actionUrl: 'https://premier-collection.vercel.app/admin/security' },
     adminOnlyRecipient: true,
   },
   {
@@ -604,7 +604,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/admin/customers',
     defaultEnabled: true,
     variables: ['name', 'email', 'actionUrl'],
-    sampleVars: { name: 'John Mwangi', email: 'john@example.com', actionUrl: 'https://royal-threads-hub.vercel.app/admin/customers' },
+    sampleVars: { name: 'John Mwangi', email: 'john@example.com', actionUrl: 'https://premier-collection.vercel.app/admin/customers' },
     allowPublicTrigger: true,
     adminOnlyRecipient: true,
   },
@@ -623,7 +623,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/admin/staff',
     defaultEnabled: true,
     variables: ['name', 'referenceCode', 'department', 'actionUrl'],
-    sampleVars: { name: 'Grace Wanjiku', referenceCode: 'APP-2026-004', department: 'Boutique Sales', actionUrl: 'https://royal-threads-hub.vercel.app/admin/staff' },
+    sampleVars: { name: 'Grace Wanjiku', referenceCode: 'APP-2026-004', department: 'Boutique Sales', actionUrl: 'https://premier-collection.vercel.app/admin/staff' },
     allowPublicTrigger: true,
     adminOnlyRecipient: true,
   },
@@ -641,7 +641,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/admin/staff',
     defaultEnabled: true,
     variables: ['details', 'actionUrl'],
-    sampleVars: { details: 'Invitation link INV-2026-02 was activated by an approved staff member.', actionUrl: 'https://royal-threads-hub.vercel.app/admin/staff' },
+    sampleVars: { details: 'Invitation link INV-2026-02 was activated by an approved staff member.', actionUrl: 'https://premier-collection.vercel.app/admin/staff' },
     adminOnlyRecipient: true,
   },
   {
@@ -665,7 +665,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
       totalAmount: 'KES 14,500',
       itemsSummary: 'Royal Suit x1',
       deliveryLocation: 'Westlands, Nairobi',
-      actionUrl: 'https://royal-threads-hub.vercel.app/admin/orders',
+      actionUrl: 'https://premier-collection.vercel.app/admin/orders',
     },
     allowPublicTrigger: true,
     adminOnlyRecipient: true,
@@ -684,7 +684,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/admin/finance',
     defaultEnabled: true,
     variables: ['orderNumber', 'totalAmount', 'details', 'actionUrl'],
-    sampleVars: { orderNumber: 'RT-2026-000101', totalAmount: 'KES 14,500', details: 'Payment marked paid.', actionUrl: 'https://royal-threads-hub.vercel.app/admin/finance' },
+    sampleVars: { orderNumber: 'RT-2026-000101', totalAmount: 'KES 14,500', details: 'Payment marked paid.', actionUrl: 'https://premier-collection.vercel.app/admin/finance' },
     adminOnlyRecipient: true,
   },
   {
@@ -702,7 +702,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/admin/walk-in-sales',
     defaultEnabled: true,
     variables: ['referenceCode', 'totalAmount', 'details', 'actionUrl'],
-    sampleVars: { referenceCode: 'POS-2026-000019', totalAmount: 'KES 8,500', details: 'Recorded by boutique staff.', actionUrl: 'https://royal-threads-hub.vercel.app/admin/walk-in-sales' },
+    sampleVars: { referenceCode: 'POS-2026-000019', totalAmount: 'KES 8,500', details: 'Recorded by boutique staff.', actionUrl: 'https://premier-collection.vercel.app/admin/walk-in-sales' },
     adminOnlyRecipient: true,
   },
   {
@@ -719,7 +719,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/admin/stock',
     defaultEnabled: true,
     variables: ['details', 'actionUrl'],
-    sampleVars: { details: 'Oxford Shirt (M, White) has only 2 units remaining.', actionUrl: 'https://royal-threads-hub.vercel.app/admin/stock' },
+    sampleVars: { details: 'Oxford Shirt (M, White) has only 2 units remaining.', actionUrl: 'https://premier-collection.vercel.app/admin/stock' },
     adminOnlyRecipient: true,
   },
   {
@@ -736,7 +736,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/admin/inventory',
     defaultEnabled: true,
     variables: ['details', 'actionUrl'],
-    sampleVars: { details: 'Stock adjustment recorded by Operations staff.', actionUrl: 'https://royal-threads-hub.vercel.app/admin/inventory' },
+    sampleVars: { details: 'Stock adjustment recorded by Operations staff.', actionUrl: 'https://premier-collection.vercel.app/admin/inventory' },
     adminOnlyRecipient: true,
   },
   {
@@ -753,7 +753,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/admin/security',
     defaultEnabled: true,
     variables: ['details', 'actionUrl'],
-    sampleVars: { details: 'An unauthorised account attempted to access /control-centre.', actionUrl: 'https://royal-threads-hub.vercel.app/admin/security' },
+    sampleVars: { details: 'An unauthorised account attempted to access /control-centre.', actionUrl: 'https://premier-collection.vercel.app/admin/security' },
     adminOnlyRecipient: true,
   },
   {
@@ -770,7 +770,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/admin/email',
     defaultEnabled: true,
     variables: ['details', 'actionUrl'],
-    sampleVars: { details: 'Order confirmation failed to reach client@example.com.', actionUrl: 'https://royal-threads-hub.vercel.app/admin/email' },
+    sampleVars: { details: 'Order confirmation failed to reach client@example.com.', actionUrl: 'https://premier-collection.vercel.app/admin/email' },
     adminOnlyRecipient: true,
   },
   {
@@ -787,7 +787,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/control-centre',
     defaultEnabled: true,
     variables: ['details', 'actionUrl'],
-    sampleVars: { details: 'Provider webhook verification returned an error.', actionUrl: 'https://royal-threads-hub.vercel.app/control-centre' },
+    sampleVars: { details: 'Provider webhook verification returned an error.', actionUrl: 'https://premier-collection.vercel.app/control-centre' },
     adminOnlyRecipient: true,
   },
   {
@@ -804,7 +804,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     defaultCtaPath: '/admin/reports',
     defaultEnabled: true,
     variables: ['details', 'actionUrl'],
-    sampleVars: { details: 'Daily summary of online orders, walk-in sales, and pending tasks.', actionUrl: 'https://royal-threads-hub.vercel.app/admin/reports' },
+    sampleVars: { details: 'Daily summary of online orders, walk-in sales, and pending tasks.', actionUrl: 'https://premier-collection.vercel.app/admin/reports' },
     adminOnlyRecipient: true,
   },
 ];
@@ -854,7 +854,7 @@ export function renderRoyalThreadsEmail(input: {
   appOrigin?: string;
 }): { subject: string; html: string; text: string } {
   const { template, override, branding } = input;
-  const origin = (input.appOrigin || 'https://royal-threads-hub.vercel.app').replace(/\/+$/, '');
+  const origin = (input.appOrigin || 'https://premier-collection.vercel.app').replace(/\/+$/, '');
 
   const brandName = branding?.brandName?.trim() || DEFAULT_EMAIL_BRANDING.brandName;
   const slogan = branding?.slogan?.trim() || DEFAULT_EMAIL_BRANDING.slogan;
