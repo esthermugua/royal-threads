@@ -11,6 +11,9 @@
         "phoneNumber": { "type": "string", "maxLength": 30 },
         "role": { "type": "string", "enum": ["customer", "staff", "admin"] },
         "accountStatus": { "type": "string", "enum": ["active", "suspended", "disabled"] },
+        "emailVerified": { "type": "boolean" },
+        "emailVerifiedAt": { "type": "string", "format": "date-time" },
+        "adminNote": { "type": "string", "maxLength": 500 },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" },
         "lastLoginAt": { "type": "string", "format": "date-time" }
@@ -686,6 +689,16 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "SystemState": {
+      "title": "SystemState",
+      "description": "Zero-PII immutable one-time system lock flags such as initial administrator activation.",
+      "type": "object",
+      "properties": {
+        "activated": { "type": "boolean" },
+        "activatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["activated", "activatedAt"]
     }
   },
   "firestore": {
@@ -722,6 +735,7 @@
     "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Customer reviews." },
     "/newsletter_subscriptions/{subId}": { "schema": { "$ref": "#/entities/NewsletterSubscription" }, "description": "Private newsletter records." },
     "/newsletter_index/{subId}": { "schema": { "$ref": "#/entities/NewsletterIndex" }, "description": "Zero-PII duplicate index." },
-    "/contact_inquiries/{inquiryId}": { "schema": { "$ref": "#/entities/ContactInquiry" }, "description": "Support inquiries." }
+    "/contact_inquiries/{inquiryId}": { "schema": { "$ref": "#/entities/ContactInquiry" }, "description": "Support inquiries." },
+    "/system_state/{docId}": { "schema": { "$ref": "#/entities/SystemState" }, "description": "Immutable one-time activation state flags (zero PII)." }
   }
 }

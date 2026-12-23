@@ -200,6 +200,16 @@ export function BagDrawer({
               </button>
               <button
                 type="button"
+                onClick={() => {
+                  onClose();
+                  onNavigate({ page: 'cart' });
+                }}
+                className="w-full py-3 rounded-full border border-[#D8B66D]/45 text-[#D8B66D] text-xs font-medium tracking-[0.14em] uppercase hover:bg-[#D8B66D]/10 transition-colors"
+              >
+                View Full Cart
+              </button>
+              <button
+                type="button"
                 onClick={onClose}
                 className="w-full py-3 rounded-full border border-white/18 text-white text-xs font-medium tracking-[0.14em] uppercase hover:border-[#D8B66D] hover:text-[#D8B66D] transition-colors"
               >

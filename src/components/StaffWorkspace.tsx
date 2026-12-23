@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { collection, limit, onSnapshot, query, where } from 'firebase/firestore';
+import { db } from '../lib/firebase';
+import { LiveSyncIndicator, type SyncStatus } from './LiveSyncIndicator';
 import {
   ArrowRight,
   Bell,
@@ -18,6 +21,7 @@ import {
   ShoppingBag,
   ShoppingCart,
   User,
+  Users,
   X,
 } from 'lucide-react';
 import {
@@ -114,6 +118,9 @@ export function StaffWorkspace({
   const [stockRequests, setStockRequests] = useState<StockRequestRecord[]>([]);
   const [notifications, setNotifications] = useState<StaffNotificationRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('synchronizing');
+  const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
+  const [syncRetryKey, setSyncRetryKey] = useState(0);
 
   // Filters
   const [productQuery, setProductQuery] = useState('');
@@ -172,6 +179,120 @@ export function StaffWorkspace({
   useEffect(() => {
     void loadWorkspaceData();
   }, [loadWorkspaceData]);
+
+  // Real-time bounded listeners for authorized staff collections
+  useEffect(() => {
+    setSyncStatus('synchronizing');
+    const pendingSources = new Set<string>();
+    const markMeta = (source: string, fromCache: boolean, hasPendingWrites: boolean) => {
+      if (hasPendingWrites) pendingSources.add(source);
+      else pendingSources.delete(source);
+      if (pendingSources.size > 0) setSyncStatus('pending');
+      else if (!fromCache) {
+        setSyncStatus('connected');
+        setLastSyncedAt(new Date());
+      } else if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        setSyncStatus('offline');
+      }
+    };
+    const onErr = () => setSyncStatus('error');
+
+    const unsubs: (() => void)[] = [
+      onSnapshot(
+        query(collection(db, 'notifications'), where('recipientUid', '==', account.uid), limit(50)),
+        { includeMetadataChanges: true },
+        (snap) => {
+          const list = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() as Omit<StaffNotificationRecord, 'id'>) }))
+            .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+          setNotifications(list);
+          markMeta('notifications', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+        },
+        onErr
+      ),
+      onSnapshot(
+        query(collection(db, 'stock_requests'), where('staffUid', '==', account.uid), limit(100)),
+        { includeMetadataChanges: true },
+        (snap) => {
+          const list = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() as Omit<StockRequestRecord, 'id'>) }))
+            .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+          setStockRequests(list);
+          markMeta('requests', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+        },
+        onErr
+      ),
+    ];
+
+    if (canViewInventory || canPosSell) {
+      unsubs.push(
+        onSnapshot(
+          query(collection(db, 'stock_variants'), limit(200)),
+          { includeMetadataChanges: true },
+          (snap) => {
+            setVariants(
+              snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<StockVariantRecord, 'id'>) }))
+            );
+            markMeta('variants', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+          },
+          onErr
+        )
+      );
+    }
+
+    if (canViewOrders) {
+      unsubs.push(
+        onSnapshot(
+          query(collection(db, 'orders'), limit(100)),
+          { includeMetadataChanges: true },
+          (snap) => {
+            const list = snap.docs
+              .map((d) => ({ id: d.id, ...(d.data() as Omit<OrderRecord, 'id'>) }))
+              .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+            setOrders(list);
+            markMeta('orders', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+          },
+          onErr
+        )
+      );
+    }
+
+    if (canViewAllSales) {
+      unsubs.push(
+        onSnapshot(
+          query(collection(db, 'physical_sales'), limit(150)),
+          { includeMetadataChanges: true },
+          (snap) => {
+            const list = snap.docs
+              .map((d) => ({ id: d.id, ...(d.data() as Omit<PhysicalSaleRecord, 'id'>) }))
+              .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+            setSales(list);
+            markMeta('sales', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+          },
+          onErr
+        )
+      );
+    } else if (canPosSell) {
+      unsubs.push(
+        onSnapshot(
+          query(collection(db, 'physical_sales'), where('staffUid', '==', account.uid), limit(100)),
+          { includeMetadataChanges: true },
+          (snap) => {
+            const list = snap.docs
+              .map((d) => ({ id: d.id, ...(d.data() as Omit<PhysicalSaleRecord, 'id'>) }))
+              .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+            setSales(list);
+            markMeta('sales', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+          },
+          onErr
+        )
+      );
+    }
+
+    return () => {
+      unsubs.forEach((u) => u());
+    };
+  }, [account.uid, canViewInventory, canPosSell, canViewOrders, canViewAllSales, syncRetryKey]);
 
   // Derived today KPIs (strictly genuine Firestore data)
   const todayStr = todayIsoDate();
@@ -420,6 +541,7 @@ export function StaffWorkspace({
     { id: 'products', label: 'Products', icon: Package },
     { id: 'stock', label: 'Stock Availability', icon: Boxes },
     { id: 'orders', label: 'Online Orders', icon: ShoppingCart, badge: kpis.assignedAwaiting || undefined },
+    { id: 'customers', label: 'Customers', icon: Users },
     { id: 'sales-history', label: 'Sales History', icon: History },
     { id: 'requests', label: 'Stock Requests', icon: ClipboardList, badge: kpis.pendingRequests || undefined },
     { id: 'notifications', label: 'Notifications', icon: Bell, badge: unreadCount || undefined },
@@ -573,6 +695,12 @@ export function StaffWorkspace({
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
+            <LiveSyncIndicator
+              dark
+              status={syncStatus}
+              lastSyncedAt={lastSyncedAt}
+              onRetry={() => setSyncRetryKey((k) => k + 1)}
+            />
             <span className="hidden md:inline-block text-xs text-white/50">
               {currentDateText}
             </span>
@@ -1066,6 +1194,108 @@ export function StaffWorkspace({
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {/* CUSTOMERS OVERVIEW (Operational contact info from authorized orders & own sales only) */}
+          {effectiveTab === 'customers' && (
+            <div className="space-y-5">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.26em] text-[#D8B66D]">
+                  Boutique Operations
+                </p>
+                <h2 className="mt-1 font-serif text-2xl sm:text-3xl text-white">Customers</h2>
+                <p className="mt-1 text-sm text-white/60">
+                  Customer contact details from your authorized orders and recorded walk-in sales.
+                </p>
+              </div>
+              {(() => {
+                const map = new Map<
+                  string,
+                  { name: string; phone: string; email?: string; ordersCount: number; walkInsCount: number; totalSpent: number }
+                >();
+                if (canViewOrders) {
+                  for (const o of orders) {
+                    const key = (o.whatsappPhone || o.customerEmail || o.customerName).trim().toLowerCase();
+                    if (!key) continue;
+                    const existing = map.get(key) || {
+                      name: o.customerName,
+                      phone: o.whatsappPhone,
+                      email: o.customerEmail,
+                      ordersCount: 0,
+                      walkInsCount: 0,
+                      totalSpent: 0,
+                    };
+                    existing.ordersCount += 1;
+                    existing.totalSpent += o.totalAmount;
+                    map.set(key, existing);
+                  }
+                }
+                for (const s of sales) {
+                  if (!s.customerName && !s.customerPhone) continue;
+                  const key = (s.customerPhone || s.customerName || '').trim().toLowerCase();
+                  if (!key) continue;
+                  const existing = map.get(key) || {
+                    name: s.customerName || 'Walk-In Customer',
+                    phone: s.customerPhone || '—',
+                    ordersCount: 0,
+                    walkInsCount: 0,
+                    totalSpent: 0,
+                  };
+                  existing.walkInsCount += 1;
+                  existing.totalSpent += s.totalAmount;
+                  map.set(key, existing);
+                }
+                const list = Array.from(map.values()).sort((a, b) => b.totalSpent - a.totalSpent);
+
+                if (!canViewOrders && !canPosSell) {
+                  return (
+                    <div className="rounded-[20px] border border-white/10 bg-[#121212] p-8 text-sm text-white/60">
+                      Customer operational access requires order viewing or walk-in sales permission.
+                    </div>
+                  );
+                }
+                if (list.length === 0) {
+                  return (
+                    <div className="rounded-[20px] border border-white/10 bg-[#121212] p-8 text-sm text-white/60">
+                      No customer records appear in your authorized orders or walk-in sales yet.
+                    </div>
+                  );
+                }
+                return (
+                  <div className="rounded-[20px] border border-white/10 bg-[#121212] overflow-hidden">
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs">
+                        <thead className="border-b border-white/10 bg-[#0D0D0D] text-[10px] uppercase tracking-[0.16em] text-white/55">
+                          <tr>
+                            <th className="px-5 py-3.5">Customer</th>
+                            <th className="px-5 py-3.5">Contact</th>
+                            <th className="px-5 py-3.5">Online Orders</th>
+                            <th className="px-5 py-3.5">Walk-Ins</th>
+                            <th className="px-5 py-3.5 text-right">Total Spend</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/5">
+                          {list.map((c, idx) => (
+                            <tr key={`${c.phone}-${idx}`} className="hover:bg-white/[0.02]">
+                              <td className="px-5 py-3.5 font-medium text-white">{c.name}</td>
+                              <td className="px-5 py-3.5 text-white/70">
+                                <p>{c.phone}</p>
+                                {c.email && <p className="text-[11px] text-white/45">{c.email}</p>}
+                              </td>
+                              <td className="px-5 py-3.5 tabular-nums text-white/80">{c.ordersCount}</td>
+                              <td className="px-5 py-3.5 tabular-nums text-white/80">{c.walkInsCount}</td>
+                              <td className="px-5 py-3.5 text-right tabular-nums text-[#E8D097] font-medium">
+                                {formatMoney(c.totalSpent, 'KES')}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
           )}
 

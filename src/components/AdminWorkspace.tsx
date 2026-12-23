@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { collection, limit, onSnapshot, query } from 'firebase/firestore';
 import {
   AlertTriangle,
   BarChart3,
+  Bell,
   Boxes,
   Check,
   ClipboardList,
@@ -31,6 +33,10 @@ import {
   UserCheck,
   Users,
 } from 'lucide-react';
+import { db } from '../lib/firebase';
+import { LiveSyncIndicator, type SyncStatus } from './LiveSyncIndicator';
+import { AdminCustomersPanel } from './boutique/AdminCustomersPanel';
+import { AdminSystemHealthPanel } from './boutique/AdminSystemHealthPanel';
 import { PosPanel } from './boutique/PosPanel';
 import { StockManagementPanel } from './boutique/StockManagementPanel';
 import { PurchasesAndSuppliersPanel } from './boutique/PurchasesAndSuppliersPanel';
@@ -41,6 +47,7 @@ import { CategoriesAndBrandsPanel } from './boutique/CategoriesAndBrandsPanel';
 import { StaffManagementPanel } from './boutique/StaffManagementPanel';
 import { AdminSecurityPanel } from './boutique/AdminSecurityPanel';
 import { EmailManagementPanel } from './boutique/EmailManagementPanel';
+import { AdminSeoPanel } from './AdminSeoPanel';
 import {
   CAMPAIGN_IMAGES,
   DEFAULT_MENS_CATEGORIES,
@@ -83,6 +90,7 @@ import {
   moderateReviewAdmin,
   releaseCancelledOrderStock,
   revokeStaffInvitation,
+  saveCustomerAdminNote,
   saveStoreSettingsAdmin,
   setAccountStatus,
   triggerWhatsAppNotification,
@@ -192,6 +200,10 @@ export function AdminWorkspace({
   } | null>(null);
   const [settings, setSettings] = useState<StoreSettings | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('synchronizing');
+  const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
+  const [syncRetryKey, setSyncRetryKey] = useState(0);
+  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
 
   // Add / Edit Product Form
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
@@ -325,6 +337,126 @@ export function AdminWorkspace({
   useEffect(() => {
     void loadAll();
   }, [loadAll]);
+
+  // Real-time bounded Firestore listeners for live cross-device synchronization
+  useEffect(() => {
+    setSyncStatus('synchronizing');
+    const pendingSources = new Set<string>();
+    const markSnapshotMeta = (
+      source: string,
+      fromCache: boolean,
+      hasPendingWrites: boolean
+    ) => {
+      if (hasPendingWrites) {
+        pendingSources.add(source);
+      } else {
+        pendingSources.delete(source);
+      }
+      if (pendingSources.size > 0) {
+        setSyncStatus('pending');
+      } else if (!fromCache) {
+        setSyncStatus('connected');
+        setLastSyncedAt(new Date());
+      } else if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        setSyncStatus('offline');
+      }
+    };
+    const handleStreamError = () => {
+      setSyncStatus('error');
+    };
+
+    const unsubs = [
+      onSnapshot(
+        query(collection(db, 'users'), limit(200)),
+        { includeMetadataChanges: true },
+        (snap) => {
+          const list = snap.docs
+            .map((d) => d.data() as UserAccount)
+            .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+          setUsers(list);
+          markSnapshotMeta('users', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+        },
+        handleStreamError
+      ),
+      onSnapshot(
+        query(collection(db, 'orders'), limit(150)),
+        { includeMetadataChanges: true },
+        (snap) => {
+          const list = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() as Omit<OrderRecord, 'id'>) }))
+            .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+          setOrders(list);
+          markSnapshotMeta('orders', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+        },
+        handleStreamError
+      ),
+      onSnapshot(
+        query(collection(db, 'physical_sales'), limit(150)),
+        { includeMetadataChanges: true },
+        (snap) => {
+          const list = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() as Omit<PhysicalSaleRecord, 'id'>) }))
+            .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+          setPhysicalSales(list);
+          markSnapshotMeta('sales', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+        },
+        handleStreamError
+      ),
+      onSnapshot(
+        query(collection(db, 'products'), limit(150)),
+        { includeMetadataChanges: true },
+        (snap) => {
+          const list = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() as Omit<Product, 'id'>) }))
+            .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+          setProducts(list);
+          markSnapshotMeta('products', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+        },
+        handleStreamError
+      ),
+      onSnapshot(
+        query(collection(db, 'stock_variants'), limit(200)),
+        { includeMetadataChanges: true },
+        (snap) => {
+          const list = snap.docs.map((d) => ({
+            id: d.id,
+            ...(d.data() as Omit<StockVariantRecord, 'id'>),
+          }));
+          setVariants(list);
+          markSnapshotMeta('variants', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+        },
+        handleStreamError
+      ),
+      onSnapshot(
+        query(collection(db, 'stock_requests'), limit(100)),
+        { includeMetadataChanges: true },
+        (snap) => {
+          const list = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() as Omit<StockRequestRecord, 'id'>) }))
+            .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+          setStockRequests(list);
+          markSnapshotMeta('requests', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+        },
+        handleStreamError
+      ),
+      onSnapshot(
+        query(collection(db, 'notifications'), limit(50)),
+        { includeMetadataChanges: true },
+        (snap) => {
+          const unread = snap.docs.filter((d) => {
+            const data = d.data() as { isRead?: boolean };
+            return data.isRead === false;
+          }).length;
+          setUnreadNotificationsCount(unread);
+        },
+        () => undefined
+      ),
+    ];
+
+    return () => {
+      unsubs.forEach((u) => u());
+    };
+  }, [syncRetryKey]);
 
   const showNotice = (text: string) => {
     setNotice(text);
@@ -720,17 +852,37 @@ export function AdminWorkspace({
       </aside>
 
       <main className="flex-1 p-6 sm:p-10 lg:p-12 overflow-x-hidden print:p-0">
-        <div className="pb-6 border-b border-[#101010]/10 mb-8 flex items-center justify-between gap-4 print:hidden">
+        <div className="pb-6 border-b border-[#101010]/10 mb-8 flex flex-wrap items-center justify-between gap-4 print:hidden">
           <h1 className="font-editorial text-[36px] font-medium">
             {pageTitleMap[activeTab]}
           </h1>
-          <button
-            type="button"
-            onClick={() => void onSignOut()}
-            className="lg:hidden rounded-full px-4 py-2 border border-[#101010]/20 text-xs hover:border-[#D8B66D] transition-colors"
-          >
-            Sign Out
-          </button>
+          <div className="flex items-center gap-3">
+            <LiveSyncIndicator
+              status={syncStatus}
+              lastSyncedAt={lastSyncedAt}
+              onRetry={() => setSyncRetryKey((k) => k + 1)}
+            />
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'admin', tab: 'security' })}
+              title="Notifications & Audit Activity"
+              className="relative rounded-full p-2 border border-[#101010]/15 bg-white hover:border-[#D8B66D] transition-colors cursor-pointer"
+            >
+              <Bell className="w-4 h-4 text-[#101010]" />
+              {unreadNotificationsCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#D8B66D] text-[#080808] text-[10px] font-bold flex items-center justify-center">
+                  {unreadNotificationsCount}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => void onSignOut()}
+              className="lg:hidden rounded-full px-4 py-2 border border-[#101010]/20 text-xs hover:border-[#D8B66D] transition-colors"
+            >
+              Sign Out
+            </button>
+          </div>
         </div>
 
         {notice && (
@@ -744,14 +896,18 @@ export function AdminWorkspace({
           <div className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {[
-                { label: 'Published Products', value: products.filter((p) => p.status === 'published').length },
-                { label: 'Online Orders', value: orders.length },
+                { label: 'Registered Customers', value: customers.length },
+                { label: 'Verified Customers', value: customers.filter((c) => c.emailVerified === true).length },
+                { label: 'Unverified Customers', value: customers.filter((c) => c.emailVerified !== true).length },
+                { label: 'Active Staff', value: staff.filter((s) => s.accountStatus === 'active').length },
+                { label: 'Pending Online Orders', value: orders.filter((o) => !['delivered', 'cancelled'].includes(o.status)).length },
+                { label: 'Completed Orders', value: orders.filter((o) => o.status === 'delivered').length },
                 { label: 'Walk-In Sales (POS)', value: physicalSales.length },
                 { label: 'Low Stock Alerts', value: lowStockVariantCount || lowStockProducts.length + outOfStockProducts.length },
-                { label: 'Tracked Variants', value: variants.length },
-                { label: 'Suppliers', value: suppliers.length },
+                { label: 'Published Products', value: products.filter((p) => p.status === 'published').length },
+                { label: 'Pending Stock Requests', value: stockRequests.filter((r) => r.status === 'pending').length },
                 { label: 'Pending FIFO Sales', value: pendingFifoCount },
-                { label: 'Registered Customers', value: customers.length },
+                { label: 'Suspended Accounts', value: customers.filter((c) => c.accountStatus !== 'active').length },
               ].map((kpi) => (
                 <div key={kpi.label} className="rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
                   <p className="text-xs uppercase tracking-[0.1em] text-[#777777]">{kpi.label}</p>
@@ -1677,47 +1833,16 @@ export function AdminWorkspace({
         )}
 
         {activeTab === 'customers' && (
-          <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 overflow-x-auto shadow-sm">
-            {customers.length === 0 ? (
-              <p className="text-sm text-[#666666] py-8 text-center">
-                No registered customers yet.
-              </p>
-            ) : (
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-[#101010]/12 text-left text-xs uppercase text-[#777777]">
-                    <th className="py-3 pr-4">Name</th>
-                    <th className="py-3 pr-4">Email</th>
-                    <th className="py-3 pr-4">Status</th>
-                    <th className="py-3">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#101010]/8">
-                  {customers.map((c) => (
-                    <tr key={c.uid}>
-                      <td className="py-3 pr-4 font-medium">{c.fullName}</td>
-                      <td className="py-3 pr-4 text-[#666666]">{c.email}</td>
-                      <td className="py-3 pr-4 capitalize">{c.accountStatus}</td>
-                      <td className="py-3">
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            const next = c.accountStatus === 'active' ? 'suspended' : 'active';
-                            await setAccountStatus(account.uid, c.uid, next, false);
-                            await loadAll();
-                            showNotice(`Customer status updated to ${next}.`);
-                          }}
-                          className="rounded-full px-4 py-1 border border-[#101010]/20 text-xs hover:border-[#D8B66D] transition-colors"
-                        >
-                          {c.accountStatus === 'active' ? 'Suspend' : 'Reactivate'}
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </div>
+          <AdminCustomersPanel
+            adminUid={account.uid}
+            customers={customers}
+            orders={orders}
+            onSetAccountStatus={(actorUid, targetUid, newStatus, reason) =>
+              setAccountStatus(actorUid, targetUid, newStatus, false, reason)
+            }
+            onSaveAdminNote={saveCustomerAdminNote}
+            showNotice={showNotice}
+          />
         )}
 
         {activeTab === 'staff' && (
@@ -1923,94 +2048,107 @@ export function AdminWorkspace({
         )}
 
         {activeTab === 'settings' && (
-          <form
-            onSubmit={handleSaveSettings}
-            className="rounded-[24px] bg-white border border-[#101010]/10 p-8 space-y-4 max-w-2xl shadow-sm"
-          >
-            <input
-              required
-              value={setBrand}
-              onChange={(e) => setSetBrand(e.target.value)}
-              placeholder="Brand name"
-              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
-            />
-            <input
-              required
-              type="email"
-              value={setEmail}
-              onChange={(e) => setSetEmail(e.target.value)}
-              placeholder="Support email"
-              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
-            />
-            <div className="grid gap-4 sm:grid-cols-2">
-              <input
-                value={setPhone}
-                onChange={(e) => setSetPhone(e.target.value)}
-                placeholder="Support phone"
-                className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
-              />
-              <input
-                value={setWhatsapp}
-                onChange={(e) => setSetWhatsapp(e.target.value)}
-                placeholder="Boutique WhatsApp (+254...)"
-                className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-[0.14em] mb-1">
-                Default Delivery Fee (KES)
-              </label>
-              <input
-                type="number"
-                min={0}
-                value={setDeliveryFee}
-                onChange={(e) => setSetDeliveryFee(e.target.value)}
-                className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
-              />
-            </div>
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] mb-2">
-                Enabled Payment Methods
-              </p>
-              <div className="flex flex-wrap gap-4">
-                {ALL_PAYMENTS.map((pm) => (
-                  <label key={pm} className="inline-flex items-center gap-2 text-xs">
-                    <input
-                      type="checkbox"
-                      checked={setPayments.includes(pm)}
-                      onChange={(e) =>
-                        setSetPayments((prev) =>
-                          e.target.checked ? [...prev, pm] : prev.filter((x) => x !== pm)
-                        )
-                      }
-                      className="accent-[#101010]"
-                    />
-                    {PAYMENT_METHOD_LABELS[pm]}
-                  </label>
-                ))}
-              </div>
-            </div>
-            <textarea
-              rows={2}
-              value={setShip}
-              onChange={(e) => setSetShip(e.target.value)}
-              placeholder="Shipping / delivery note shown at checkout"
-              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
-            />
-            <textarea
-              rows={2}
-              value={setReturn}
-              onChange={(e) => setSetReturn(e.target.value)}
-              placeholder="Return policy note"
-              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
-            />
-            <button
-              type="submit"
-              className="rounded-full px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#E8D39C] transition-colors"
+          <div className="space-y-6">
+            <form
+              onSubmit={handleSaveSettings}
+              className="rounded-[24px] bg-white border border-[#101010]/10 p-8 space-y-4 max-w-2xl shadow-sm"
             >
-              Save Settings
-            </button>
-          </form>
+              <input
+                required
+                value={setBrand}
+                onChange={(e) => setSetBrand(e.target.value)}
+                placeholder="Brand name"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
+              />
+              <input
+                required
+                type="email"
+                value={setEmail}
+                onChange={(e) => setSetEmail(e.target.value)}
+                placeholder="Support email"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
+              />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <input
+                  value={setPhone}
+                  onChange={(e) => setSetPhone(e.target.value)}
+                  placeholder="Support phone"
+                  className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
+                />
+                <input
+                  value={setWhatsapp}
+                  onChange={(e) => setSetWhatsapp(e.target.value)}
+                  placeholder="Boutique WhatsApp (+254...)"
+                  className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold uppercase tracking-[0.14em] mb-1">
+                  Default Delivery Fee (KES)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={setDeliveryFee}
+                  onChange={(e) => setSetDeliveryFee(e.target.value)}
+                  className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
+                />
+              </div>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] mb-2">
+                  Enabled Payment Methods
+                </p>
+                <div className="flex flex-wrap gap-4">
+                  {ALL_PAYMENTS.map((pm) => (
+                    <label key={pm} className="inline-flex items-center gap-2 text-xs">
+                      <input
+                        type="checkbox"
+                        checked={setPayments.includes(pm)}
+                        onChange={(e) =>
+                          setSetPayments((prev) =>
+                            e.target.checked ? [...prev, pm] : prev.filter((x) => x !== pm)
+                          )
+                        }
+                        className="accent-[#101010]"
+                      />
+                      {PAYMENT_METHOD_LABELS[pm]}
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <textarea
+                rows={2}
+                value={setShip}
+                onChange={(e) => setSetShip(e.target.value)}
+                placeholder="Shipping / delivery note shown at checkout"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
+              />
+              <textarea
+                rows={2}
+                value={setReturn}
+                onChange={(e) => setSetReturn(e.target.value)}
+                placeholder="Return policy note"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
+              />
+              <button
+                type="submit"
+                className="rounded-full px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#E8D39C] transition-colors"
+              >
+                Save Settings
+              </button>
+            </form>
+
+            <AdminSeoPanel showNotice={showNotice} />
+            <AdminSystemHealthPanel
+              syncStatus={syncStatus}
+              lastSyncedAt={lastSyncedAt}
+              customers={customers}
+              products={products}
+              orders={orders}
+              physicalSales={physicalSales}
+              showNotice={showNotice}
+            />
+          </div>
         )}
 
         {activeTab === 'security' && (

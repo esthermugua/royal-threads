@@ -97,13 +97,16 @@ service cloud.firestore {
     // --- Validation Blueprints ---
     function isValidUserAccount(data, userId) {
       return data.keys().hasAll(['uid', 'fullName', 'email', 'role', 'accountStatus', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'fullName', 'email', 'phoneNumber', 'role', 'accountStatus', 'createdAt', 'updatedAt', 'lastLoginAt'])
+        && data.keys().hasOnly(['uid', 'fullName', 'email', 'phoneNumber', 'role', 'accountStatus', 'emailVerified', 'emailVerifiedAt', 'adminNote', 'createdAt', 'updatedAt', 'lastLoginAt'])
         && data.uid == userId
         && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
         && isValidEmail(data.email)
         && (!('phoneNumber' in data) || (data.phoneNumber is string && data.phoneNumber.size() <= 30))
         && data.role in ['customer', 'staff', 'admin']
         && data.accountStatus in ['active', 'suspended', 'disabled']
+        && (!('emailVerified' in data) || data.emailVerified is bool)
+        && (!('emailVerifiedAt' in data) || data.emailVerifiedAt is timestamp)
+        && (!('adminNote' in data) || (data.adminNote is string && data.adminNote.size() <= 500))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp
         && (!('lastLoginAt' in data) || data.lastLoginAt is timestamp);
@@ -862,6 +865,8 @@ service cloud.firestore {
         && isValidUserAccount(incoming(), userId)
         && incoming().email == request.auth.token.email
         && incoming().accountStatus == 'active'
+        && (!('emailVerified' in incoming()) || incoming().emailVerified == (request.auth.token.email_verified == true))
+        && !('adminNote' in incoming())
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time
         && (
@@ -874,12 +879,14 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && (
-          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phoneNumber', 'accountStatus', 'updatedAt'])) ||
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phoneNumber', 'accountStatus', 'adminNote', 'updatedAt'])) ||
           (isOwner(userId)
             && incoming().role == existing().role
             && incoming().accountStatus == existing().accountStatus
             && incoming().email == existing().email
-            && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phoneNumber', 'lastLoginAt', 'updatedAt']))
+            && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phoneNumber', 'lastLoginAt', 'emailVerified', 'emailVerifiedAt', 'updatedAt'])
+            && (!('emailVerified' in incoming().diff(existing()).affectedKeys()) || incoming().emailVerified == (request.auth.token.email_verified == true))
+            && (!('emailVerifiedAt' in incoming().diff(existing()).affectedKeys()) || (request.auth.token.email_verified == true && incoming().emailVerifiedAt == request.time)))
         );
       allow delete: if isAdmin() && isValidId(userId);
 
@@ -1101,6 +1108,19 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phoneNumber', 'updatedAt']);
       allow delete: if false;
+    }
+
+    // --- One-Time System Activation Lock (Zero PII, Immutable Once Created) ---
+    match /system_state/{docId} {
+      allow get: if docId == 'admin_activation';
+      allow list: if false;
+      allow create: if isAdmin()
+        && docId == 'admin_activation'
+        && incoming().keys().hasAll(['activated', 'activatedAt'])
+        && incoming().keys().hasOnly(['activated', 'activatedAt'])
+        && incoming().activated == true
+        && incoming().activatedAt == request.time;
+      allow update, delete: if false;
     }
 
     // --- Audit Logs ---

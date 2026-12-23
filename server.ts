@@ -13,6 +13,17 @@ import {
   sendCentralEmail,
   validateAndConsumeVerificationToken,
 } from './server/emailEngine.ts';
+import {
+  buildRobotsTxt,
+  buildSitemapXml,
+  checkAdminActivationCompleted,
+  clearSitemapCache,
+  fetchPublicCatalogForSitemap,
+  getVerificationAndAnalyticsEnv,
+  injectRouteMetaIntoHtml,
+  isPrivatePath,
+  resolveBaseUrl,
+} from './server/seoEngine.ts';
 
 dotenv.config();
 
@@ -518,7 +529,141 @@ app.get('/api/admin/verify', async (req: Request, res: Response) => {
 });
 
 let lastAdminSetupEmailAt = 0;
+let lastInitialActivationCheckAt = 0;
 const ADMIN_SETUP_COOLDOWN_MS = 60_000;
+
+// Check whether the pre-authorized administrator account still needs one-time initial setup.
+// Returns { isInitialSetup: false } for every non-matching email to prevent role/account enumeration.
+app.post('/api/admin/activation-status', async (req: Request, res: Response) => {
+  const now = Date.now();
+  if (now - lastInitialActivationCheckAt < 500) {
+    res.json({ isInitialSetup: false });
+    return;
+  }
+  lastInitialActivationCheckAt = now;
+
+  const body = req.body as { email?: unknown };
+  const candidate = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+  if (!candidate || candidate !== AUTHORIZED_ADMIN_EMAIL) {
+    res.json({ isInitialSetup: false });
+    return;
+  }
+
+  const alreadyActivated = await checkAdminActivationCompleted();
+  res.json({ isInitialSetup: !alreadyActivated });
+});
+
+// One-time initial administrator password setup email dispatcher.
+// Strictly refuses to run once `system_state/admin_activation` has been permanently locked.
+app.post('/api/admin/request-initial-activation', async (req: Request, res: Response) => {
+  const body = req.body as { email?: unknown };
+  const candidate = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+  if (!candidate || candidate !== AUTHORIZED_ADMIN_EMAIL) {
+    // Neutral response prevents account discovery for non-admin addresses
+    res.json({
+      status: 'sent',
+      message: 'If this email requires initial setup, an activation link has been dispatched.',
+    });
+    return;
+  }
+
+  const alreadyActivated = await checkAdminActivationCompleted();
+  if (alreadyActivated) {
+    res.status(409).json({
+      status: 'already_activated',
+      error:
+        'Initial administrator activation has already been completed. Please sign in or use Forgot Password.',
+    });
+    return;
+  }
+
+  const now = Date.now();
+  const elapsed = now - lastAdminSetupEmailAt;
+  if (elapsed < ADMIN_SETUP_COOLDOWN_MS) {
+    const waitSeconds = Math.ceil((ADMIN_SETUP_COOLDOWN_MS - elapsed) / 1000);
+    res.status(429).json({
+      status: 'rate_limited',
+      error: `Please wait ${waitSeconds} seconds before requesting another activation link.`,
+    });
+    return;
+  }
+
+  const apiKey = getFirebaseWebApiKey();
+  if (!apiKey) {
+    res.status(500).json({
+      status: 'not_configured',
+      error: 'Firebase Web API key is not configured on the server.',
+    });
+    return;
+  }
+
+  const { baseUrl } = resolveBaseUrl(req);
+  const sendOob = async (includeContinueUrl: boolean) => {
+    const payload: Record<string, string> = {
+      requestType: 'PASSWORD_RESET',
+      email: AUTHORIZED_ADMIN_EMAIL,
+    };
+    if (includeContinueUrl && /^https?:\/\//i.test(baseUrl)) {
+      payload.continueUrl = `${baseUrl}/login`;
+    }
+    const r = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }
+    );
+    const json = (await r.json().catch(() => ({}))) as {
+      email?: string;
+      error?: { message?: string };
+    };
+    return { ok: r.ok, status: r.status, json };
+  };
+
+  try {
+    let result = await sendOob(true);
+    if (
+      !result.ok &&
+      (result.json.error?.message || '').includes('UNAUTHORIZED_DOMAIN')
+    ) {
+      result = await sendOob(false);
+    }
+
+    if (!result.ok) {
+      const msg = result.json.error?.message || `Firebase returned HTTP ${result.status}.`;
+      const status =
+        msg === 'EMAIL_NOT_FOUND'
+          ? 'account_not_found'
+          : msg === 'TOO_MANY_ATTEMPTS_TRY_LATER'
+            ? 'rate_limited'
+            : 'failed';
+      res.status(200).json({
+        status,
+        error:
+          status === 'account_not_found'
+            ? `No Firebase Authentication account exists yet for ${AUTHORIZED_ADMIN_EMAIL}. Create it first in Firebase Console → Authentication → Users, then retry activation.`
+            : msg,
+      });
+      return;
+    }
+
+    lastAdminSetupEmailAt = now;
+    res.json({
+      status: 'sent',
+      message:
+        'A secure password creation link has been sent to the authorized administrator email. Follow the link to set your password, then sign in.',
+    });
+  } catch (err) {
+    res.status(200).json({
+      status: 'failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : 'Network error while contacting Firebase Authentication.',
+    });
+  }
+});
 
 // Dispatch a real Firebase Auth password setup/reset email ONLY to the official administrator account
 app.post('/api/admin/send-setup-email', async (req: Request, res: Response) => {
@@ -982,12 +1127,150 @@ app.post('/api/email/verification/confirm', (req: Request, res: Response) => {
   });
 });
 
+// ---------------------------------------------------------------------------
+// SEO, Robots.txt, Dynamic XML Sitemap & Search Visibility
+// ---------------------------------------------------------------------------
+app.use((req: Request, res: Response, next) => {
+  if (isPrivatePath(req.path)) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  }
+  next();
+});
+
+app.get('/robots.txt', (req: Request, res: Response) => {
+  const { baseUrl } = resolveBaseUrl(req);
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(buildRobotsTxt(baseUrl));
+});
+
+app.get('/sitemap.xml', async (req: Request, res: Response) => {
+  try {
+    const { baseUrl } = resolveBaseUrl(req);
+    const catalog = await fetchPublicCatalogForSitemap(false);
+    const xml = buildSitemapXml(baseUrl, catalog);
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.send(xml);
+  } catch {
+    res.status(500).setHeader('Content-Type', 'text/plain').send('Unable to generate sitemap.');
+  }
+});
+
+app.get('/api/seo/status', async (req: Request, res: Response) => {
+  const { baseUrl, canonicalSource, isCustomDomainConfigured } = resolveBaseUrl(req);
+  const catalog = await fetchPublicCatalogForSitemap(false);
+  const envMeta = getVerificationAndAnalyticsEnv();
+  res.json({
+    canonicalDomain: baseUrl,
+    canonicalSource,
+    isCustomDomainConfigured,
+    sitemapUrl: `${baseUrl}/sitemap.xml`,
+    robotsUrl: `${baseUrl}/robots.txt`,
+    publishedProductsCount: catalog.products.length,
+    activeCategoriesCount: catalog.categories.length,
+    activeBrandsCount: catalog.brands.length,
+    googleVerificationConfigured: Boolean(envMeta.googleVerificationToken),
+    bingVerificationConfigured: Boolean(envMeta.bingVerificationToken),
+    gaMeasurementIdConfigured: Boolean(envMeta.gaMeasurementId),
+    googleVerificationToken: envMeta.googleVerificationToken || undefined,
+    bingVerificationToken: envMeta.bingVerificationToken || undefined,
+    gaMeasurementId: envMeta.gaMeasurementId || undefined,
+  });
+});
+
+app.post('/api/seo/refresh-sitemap', async (req: Request, res: Response) => {
+  const token = extractBearerToken(req);
+  if (!token) {
+    res.status(401).json({ error: 'Authentication required.' });
+    return;
+  }
+  const identity = await verifyFirebaseIdToken(token);
+  if (
+    !identity ||
+    identity.disabled ||
+    !identity.emailVerified ||
+    identity.email !== AUTHORIZED_ADMIN_EMAIL
+  ) {
+    res.status(403).json({ error: 'Administrator access required.' });
+    return;
+  }
+  clearSitemapCache();
+  const catalog = await fetchPublicCatalogForSitemap(true);
+  res.json({
+    refreshed: true,
+    publishedProductsCount: catalog.products.length,
+    activeCategoriesCount: catalog.categories.length,
+    activeBrandsCount: catalog.brands.length,
+  });
+});
+
+// ---------------------------------------------------------------------------
+// App Version / Safe Update Detection
+// ---------------------------------------------------------------------------
+const APP_VERSION_INFO = (() => {
+  let pkgVersion = '0.0.0';
+  try {
+    const pkgPath = path.resolve(__dirname, 'package.json');
+    if (fs.existsSync(pkgPath)) {
+      const parsed = JSON.parse(fs.readFileSync(pkgPath, 'utf-8')) as { version?: string };
+      if (typeof parsed.version === 'string' && parsed.version.trim()) {
+        pkgVersion = parsed.version.trim();
+      }
+    }
+  } catch {
+    // Fallback to default version
+  }
+  const commitSha =
+    process.env.VERCEL_GIT_COMMIT_SHA ||
+    process.env.GIT_COMMIT_SHA ||
+    process.env.COMMIT_SHA ||
+    '';
+  const buildId =
+    process.env.APP_BUILD_ID ||
+    (commitSha ? commitSha.slice(0, 12) : `${pkgVersion}-${process.uptime() >= 0 ? Date.now().toString(36) : '0'}`);
+  return {
+    version: pkgVersion,
+    buildId,
+    environment: process.env.NODE_ENV || 'development',
+  };
+})();
+
+app.get('/api/app/version', (_req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json(APP_VERSION_INFO);
+});
+
 async function startServer() {
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+    const indexHtmlPath = path.join(distDir, 'index.html');
+    const baseIndexHtml = fs.existsSync(indexHtmlPath)
+      ? fs.readFileSync(indexHtmlPath, 'utf-8')
+      : '';
+    app.use(express.static(distDir, { index: false }));
+    app.get('*', async (req, res) => {
+      if (!baseIndexHtml) {
+        res.sendFile(indexHtmlPath);
+        return;
+      }
+      const { baseUrl } = resolveBaseUrl(req);
+      const catalog = await fetchPublicCatalogForSitemap(false).catch(() => ({
+        products: [],
+        categories: [],
+        brands: [],
+        fetchedAt: Date.now(),
+        source: 'fallback' as const,
+      }));
+      const injected = injectRouteMetaIntoHtml(
+        baseIndexHtml,
+        req.path,
+        req.query as Record<string, unknown>,
+        baseUrl,
+        catalog
+      );
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.send(injected);
     });
   } else {
     const { createServer: createViteServer } = await import('vite');

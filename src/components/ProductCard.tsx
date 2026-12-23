@@ -60,7 +60,9 @@ export function ProductCard({
         {!imgError && product.imageUrl ? (
           <img
             src={product.imageUrl}
-            alt={product.name}
+            alt={`${product.name} — ${getCategoryLabel(product.category)} | ROYAL THREADS`}
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
             className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"

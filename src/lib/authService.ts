@@ -230,6 +230,21 @@ export async function resolveTrustedAccount(user: User): Promise<ResolvedAccount
   }
 
   if (adminProfile) {
+    // Ensure the permanent one-time activation lock is written once verified admin signs in
+    if (user.emailVerified) {
+      try {
+        const lockRef = doc(db, 'system_state', 'admin_activation');
+        const lockSnap = await getDoc(lockRef);
+        if (!lockSnap.exists()) {
+          await setDoc(lockRef, {
+            activated: true,
+            activatedAt: serverTimestamp(),
+          });
+        }
+      } catch {
+        // Already locked or non-admin token — safe to continue
+      }
+    }
     return {
       uid,
       email: adminProfile.email || email,
@@ -263,6 +278,19 @@ export async function resolveTrustedAccount(user: User): Promise<ResolvedAccount
   }
 
   if (userAccount) {
+    // Sync email verification status onto users/{uid} once confirmed by Firebase Auth token
+    if (user.emailVerified && userAccount.emailVerified !== true) {
+      try {
+        await updateDoc(doc(db, 'users', uid), {
+          emailVerified: true,
+          emailVerifiedAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+        userAccount = { ...userAccount, emailVerified: true };
+      } catch {
+        // Non-blocking sync; Firestore rules enforce token.email_verified == true
+      }
+    }
     let customerProfile: CustomerProfile | null = null;
     if (userAccount.role === 'customer') {
       try {
@@ -315,12 +343,17 @@ export async function signInAccount(
     throw new Error(`ACCOUNT_${resolved.accountStatus.toUpperCase()}`);
   }
 
-  // Record lastLoginAt best-effort
+  // Record lastLoginAt (and sync emailVerified if newly confirmed) best-effort
   try {
-    await updateDoc(doc(db, 'users', credential.user.uid), {
+    const loginUpdate: Record<string, unknown> = {
       lastLoginAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
-    });
+    };
+    if (credential.user.emailVerified && resolved.userAccount?.emailVerified !== true) {
+      loginUpdate.emailVerified = true;
+      loginUpdate.emailVerifiedAt = serverTimestamp();
+    }
+    await updateDoc(doc(db, 'users', credential.user.uid), loginUpdate);
   } catch {
     // Non-blocking audit update
   }
@@ -357,6 +390,7 @@ export async function registerCustomerAccount(input: {
       email,
       role: 'customer',
       accountStatus: 'active',
+      emailVerified: false,
       createdAt: now,
       updatedAt: now,
       lastLoginAt: now,
@@ -418,6 +452,17 @@ export async function refreshVerificationStatus(): Promise<boolean> {
   if (!auth.currentUser) return false;
   await reload(auth.currentUser);
   await auth.currentUser.getIdToken(true);
+  if (auth.currentUser.emailVerified) {
+    try {
+      await updateDoc(doc(db, 'users', auth.currentUser.uid), {
+        emailVerified: true,
+        emailVerifiedAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    } catch {
+      // Non-blocking sync; token verified check is enforced by Firestore rules
+    }
+  }
   return auth.currentUser.emailVerified;
 }
 

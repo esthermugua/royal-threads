@@ -1245,7 +1245,8 @@ export async function setAccountStatus(
   actorUid: string,
   targetUid: string,
   newStatus: AccountStatus,
-  isStaff: boolean
+  isStaff: boolean,
+  reason?: string
 ): Promise<void> {
   const path = `users/${targetUid}`;
   try {
@@ -1260,11 +1261,40 @@ export async function setAccountStatus(
         updatedAt: serverTimestamp(),
       });
     }
+    const cleanReason = reason ? reason.trim().slice(0, 200) : '';
     batch.set(doc(db, 'account_audit_logs', generateAuditLogId()), {
       action: 'account_status_changed',
       actorUid,
       targetUid,
-      details: `Set account status to ${newStatus}.`,
+      details: cleanReason
+        ? `Set account status to ${newStatus}. Reason: ${cleanReason}`
+        : `Set account status to ${newStatus}.`,
+      createdAt: serverTimestamp(),
+    });
+    await batch.commit();
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function saveCustomerAdminNote(
+  actorUid: string,
+  targetUid: string,
+  adminNote: string
+): Promise<void> {
+  const path = `users/${targetUid}`;
+  try {
+    const cleanNote = adminNote.trim().slice(0, 500);
+    const batch = writeBatch(db);
+    batch.update(doc(db, 'users', targetUid), {
+      adminNote: cleanNote,
+      updatedAt: serverTimestamp(),
+    });
+    batch.set(doc(db, 'account_audit_logs', generateAuditLogId()), {
+      action: 'customer_note_updated',
+      actorUid,
+      targetUid,
+      details: cleanNote ? 'Updated internal administrative note on customer account.' : 'Cleared internal administrative note.',
       createdAt: serverTimestamp(),
     });
     await batch.commit();

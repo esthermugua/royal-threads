@@ -154,6 +154,72 @@ export function LoginPage({
   const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [showInitialSetup, setShowInitialSetup] = useState(false);
+  const [setupBusy, setSetupBusy] = useState(false);
+  const [setupFeedback, setSetupFeedback] = useState<{
+    type: 'ok' | 'err';
+    text: string;
+  } | null>(null);
+
+  const checkInitialActivation = async (candidateEmail: string) => {
+    if (!isValidEmailFormat(candidateEmail)) {
+      setShowInitialSetup(false);
+      return;
+    }
+    try {
+      const res = await fetch('/api/admin/activation-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: candidateEmail.trim() }),
+      });
+      if (!res.ok) return;
+      const data = (await res.json()) as { isInitialSetup?: boolean };
+      setShowInitialSetup(Boolean(data.isInitialSetup));
+    } catch {
+      setShowInitialSetup(false);
+    }
+  };
+
+  const handleRequestInitialActivation = async () => {
+    if (!isValidEmailFormat(email)) return;
+    setSetupBusy(true);
+    setSetupFeedback(null);
+    try {
+      const res = await fetch('/api/admin/request-initial-activation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const data = (await res.json()) as {
+        status?: string;
+        message?: string;
+        error?: string;
+      };
+      if (data.status === 'sent') {
+        setSetupFeedback({
+          type: 'ok',
+          text:
+            data.message ||
+            'A secure password creation link has been sent. Please check your inbox and spam folder.',
+        });
+      } else {
+        setSetupFeedback({
+          type: 'err',
+          text: data.error || 'Unable to send the setup link right now.',
+        });
+      }
+      if (data.status === 'already_activated') {
+        setShowInitialSetup(false);
+      }
+    } catch {
+      setSetupFeedback({
+        type: 'err',
+        text: 'Unable to reach the activation service right now.',
+      });
+    } finally {
+      setSetupBusy(false);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -232,11 +298,47 @@ export function LoginPage({
             autoComplete="email"
             required
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (showInitialSetup) setShowInitialSetup(false);
+              if (setupFeedback) setSetupFeedback(null);
+            }}
+            onBlur={() => void checkInitialActivation(email)}
             placeholder="Enter email address"
             className="w-full rounded-[15px] border border-[#D4D0C7] bg-white px-4 py-3 text-sm text-[#101010] placeholder:text-[#999999] focus:outline-none focus:border-[#D8B66D] transition-colors"
           />
         </div>
+
+        {showInitialSetup && (
+          <div className="rounded-[18px] border border-[#D8B66D]/50 bg-[#FBF9F4] p-4 space-y-2.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7A35]">
+              First-Time Administrator Activation
+            </p>
+            <p className="text-xs text-[#4A412A] leading-relaxed">
+              This account has not completed initial setup yet. Request a secure
+              verification link to create your password before signing in.
+            </p>
+            {setupFeedback && (
+              <p
+                className={`text-xs rounded-[12px] px-3 py-2 border ${
+                  setupFeedback.type === 'ok'
+                    ? 'border-[#6D8B5E]/35 bg-[#F4F8F2] text-[#2F5327]'
+                    : 'border-[#A84444]/30 bg-[#FBF4F4] text-[#7F2C2C]'
+                }`}
+              >
+                {setupFeedback.text}
+              </p>
+            )}
+            <button
+              type="button"
+              disabled={setupBusy}
+              onClick={() => void handleRequestInitialActivation()}
+              className="w-full rounded-full bg-[#101010] py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D8B66D] hover:bg-[#1E1E1E] disabled:opacity-60 transition-colors"
+            >
+              {setupBusy ? 'Sending Setup Link...' : 'Send Password Setup Link'}
+            </button>
+          </div>
+        )}
 
         <div>
           <label
@@ -785,6 +887,7 @@ export function ResetPasswordPage({
   const [status, setStatus] = useState<'verifying' | 'ready' | 'invalid' | 'done'>('verifying');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -884,13 +987,25 @@ export function ResetPasswordPage({
             <label htmlFor="rp-new" className="block text-xs font-semibold tracking-[0.08em] uppercase text-[#333333] mb-2">
               New password
             </label>
-            <input
-              id="rp-new"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]"
-            />
+            <div className="relative">
+              <input
+                id="rp-new"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Create a strong password"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-3 pr-11 text-sm focus:outline-none focus:border-[#D8B66D]"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#777777] hover:text-[#101010]"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
             <PasswordStrengthMeter password={password} />
           </div>
           <div>
@@ -899,9 +1014,11 @@ export function ResetPasswordPage({
             </label>
             <input
               id="rp-confirm"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="new-password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Re-enter your password"
               className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]"
             />
           </div>
@@ -910,7 +1027,7 @@ export function ResetPasswordPage({
             disabled={busy}
             className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 transition-colors"
           >
-            {busy ? 'Updating...' : 'Update Password'}
+            {busy ? 'Saving Password...' : 'Save Password & Continue'}
           </button>
         </form>
       )}

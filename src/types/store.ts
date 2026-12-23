@@ -463,6 +463,9 @@ export interface UserAccount {
   phoneNumber?: string;
   role: AccountRole;
   accountStatus: AccountStatus;
+  emailVerified?: boolean;
+  emailVerifiedAt?: Timestamp | null;
+  adminNote?: string;
   createdAt?: Timestamp | null;
   updatedAt?: Timestamp | null;
   lastLoginAt?: Timestamp | null;
@@ -744,6 +747,7 @@ export type StaffTabId =
   | 'products'
   | 'stock'
   | 'orders'
+  | 'customers'
   | 'sales-history'
   | 'requests'
   | 'notifications'
@@ -784,6 +788,7 @@ export type PageRoute =
   | { page: 'shop'; category?: CategorySlug; brand?: string; filter?: 'all' | 'new' | 'offers' | 'bestsellers'; collection?: string }
   | { page: 'categories' }
   | { page: 'product'; productId: string }
+  | { page: 'cart' }
   | { page: 'checkout' }
   | { page: 'track-order'; orderNumber?: string }
   | { page: 'about' }

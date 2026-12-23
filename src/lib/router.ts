@@ -19,6 +19,8 @@ export function routeToPath(route: PageRoute): string {
       return '/categories';
     case 'product':
       return `/product/${encodeURIComponent(route.productId)}`;
+    case 'cart':
+      return '/cart';
     case 'checkout':
       return '/checkout';
     case 'track-order':
@@ -58,11 +60,17 @@ export function routeToPath(route: PageRoute): string {
     case 'account':
       return '/account';
     case 'customer':
-      return `/customer/${route.tab || 'dashboard'}`;
+      return !route.tab || route.tab === 'dashboard'
+        ? '/account'
+        : `/account/${route.tab}`;
     case 'staff':
-      return `/staff/${route.tab || 'dashboard'}`;
+      if (!route.tab || route.tab === 'dashboard') return '/staff';
+      if (route.tab === 'sales-history') return '/staff/sales';
+      return `/staff/${route.tab}`;
     case 'admin':
-      return `/admin/${route.tab || 'dashboard'}`;
+      if (!route.tab || route.tab === 'dashboard') return '/admin';
+      if (route.tab === 'walk-in-sales') return '/admin/sales';
+      return `/admin/${route.tab}`;
   }
 }
 
@@ -70,8 +78,19 @@ export function pathToRoute(pathname: string, search: string): PageRoute {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
   const params = new URLSearchParams(search);
 
+  // Handle Firebase Auth email action links landing on root or /reset-password
+  const fbMode = params.get('mode');
+  const fbOobCode = params.get('oobCode') || undefined;
+  if (fbMode === 'resetPassword' && fbOobCode) {
+    return { page: 'reset-password', oobCode: fbOobCode };
+  }
+  if (fbMode === 'verifyEmail') {
+    return { page: 'verify-email' };
+  }
+
   if (cleanPath === '/') return { page: 'home' };
   if (cleanPath === '/categories') return { page: 'categories' };
+  if (cleanPath === '/cart') return { page: 'cart' };
   if (cleanPath === '/checkout') return { page: 'checkout' };
   if (cleanPath === '/track-order') {
     return {
@@ -91,7 +110,7 @@ export function pathToRoute(pathname: string, search: string): PageRoute {
   if (cleanPath === '/reset-password') {
     return {
       page: 'reset-password',
-      oobCode: params.get('oobCode') || undefined,
+      oobCode: fbOobCode,
     };
   }
   if (cleanPath === '/apply' || cleanPath === '/staff-apply') {
@@ -107,6 +126,19 @@ export function pathToRoute(pathname: string, search: string): PageRoute {
     };
   }
   if (cleanPath === '/account') return { page: 'account' };
+
+  if (cleanPath.startsWith('/account/')) {
+    const sub = cleanPath.slice('/account/'.length);
+    const tab =
+      sub === 'orders' ||
+      sub === 'cart' ||
+      sub === 'profile' ||
+      sub === 'addresses' ||
+      sub === 'settings'
+        ? sub
+        : 'dashboard';
+    return { page: 'customer', tab };
+  }
 
   if (cleanPath === '/shop') {
     const rawCat = params.get('category')?.trim().toLowerCase() || '';
@@ -131,7 +163,7 @@ export function pathToRoute(pathname: string, search: string): PageRoute {
   }
 
   if (cleanPath === '/customer' || cleanPath.startsWith('/customer/')) {
-    const sub = cleanPath.slice('/customer/'.length);
+    const sub = cleanPath === '/customer' ? '' : cleanPath.slice('/customer/'.length);
     const tab =
       sub === 'orders' ||
       sub === 'cart' ||
@@ -144,51 +176,55 @@ export function pathToRoute(pathname: string, search: string): PageRoute {
   }
 
   if (cleanPath === '/staff' || cleanPath.startsWith('/staff/')) {
-    const sub = cleanPath.slice('/staff/'.length);
+    const sub = cleanPath === '/staff' ? '' : cleanPath.slice('/staff/'.length);
+    const normalizedSub = sub === 'sales' ? 'sales-history' : sub;
     const tab =
-      sub === 'pos' ||
-      sub === 'products' ||
-      sub === 'stock' ||
-      sub === 'orders' ||
-      sub === 'sales-history' ||
-      sub === 'requests' ||
-      sub === 'notifications' ||
-      sub === 'inventory' ||
-      sub === 'purchases' ||
-      sub === 'support' ||
-      sub === 'profile' ||
-      sub === 'settings'
-        ? sub
+      normalizedSub === 'pos' ||
+      normalizedSub === 'products' ||
+      normalizedSub === 'stock' ||
+      normalizedSub === 'orders' ||
+      normalizedSub === 'customers' ||
+      normalizedSub === 'sales-history' ||
+      normalizedSub === 'requests' ||
+      normalizedSub === 'notifications' ||
+      normalizedSub === 'inventory' ||
+      normalizedSub === 'purchases' ||
+      normalizedSub === 'support' ||
+      normalizedSub === 'profile' ||
+      normalizedSub === 'settings'
+        ? normalizedSub
         : 'dashboard';
     return { page: 'staff', tab };
   }
 
-  const parseAdminTab = (sub: string): AdminTabId =>
-    sub === 'products' ||
-    sub === 'categories' ||
-    sub === 'brands' ||
-    sub === 'stock' ||
-    sub === 'purchases' ||
-    sub === 'suppliers' ||
-    sub === 'pos' ||
-    sub === 'walk-in-sales' ||
-    sub === 'stock-requests' ||
-    sub === 'orders' ||
-    sub === 'inventory' ||
-    sub === 'profit' ||
-    sub === 'expenses' ||
-    sub === 'valuation' ||
-    sub === 'reports' ||
-    sub === 'customers' ||
-    sub === 'staff' ||
-    sub === 'promotions' ||
-    sub === 'whatsapp' ||
-    sub === 'finance' ||
-    sub === 'email' ||
-    sub === 'settings' ||
-    sub === 'security'
-      ? sub
+  const parseAdminTab = (sub: string): AdminTabId => {
+    const normalized = sub === 'sales' ? 'walk-in-sales' : sub;
+    return normalized === 'products' ||
+      normalized === 'categories' ||
+      normalized === 'brands' ||
+      normalized === 'stock' ||
+      normalized === 'purchases' ||
+      normalized === 'suppliers' ||
+      normalized === 'pos' ||
+      normalized === 'walk-in-sales' ||
+      normalized === 'stock-requests' ||
+      normalized === 'orders' ||
+      normalized === 'inventory' ||
+      normalized === 'profit' ||
+      normalized === 'expenses' ||
+      normalized === 'valuation' ||
+      normalized === 'reports' ||
+      normalized === 'customers' ||
+      normalized === 'staff' ||
+      normalized === 'promotions' ||
+      normalized === 'whatsapp' ||
+      normalized === 'finance' ||
+      normalized === 'email' ||
+      normalized === 'settings' ||
+      normalized === 'security'
+      ? normalized
       : 'dashboard';
+  };
 
   if (cleanPath === '/admin' || cleanPath.startsWith('/admin/')) {
     const sub = cleanPath === '/admin' ? '' : cleanPath.slice('/admin/'.length);

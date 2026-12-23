@@ -5,7 +5,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
-import { doc, onSnapshot } from 'firebase/firestore';
+import { collection, doc, limit, onSnapshot, query, where } from 'firebase/firestore';
 import { auth, db } from './lib/firebase';
 import {
   logAccountAuditEvent,
@@ -32,6 +32,7 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
 import { CatalogPage } from './components/CatalogPage';
+import { CartPage } from './components/CartPage';
 import { CheckoutPage } from './components/CheckoutPage';
 import { OrderTrackingPage } from './components/OrderTrackingPage';
 import { ProductDetailPage } from './components/ProductDetailPage';
@@ -56,6 +57,12 @@ import { StaffApplicationPage } from './components/StaffApplicationPage';
 import { AccessDeniedPage } from './components/AccessDeniedPage';
 import { BagDrawer } from './components/BagDrawer';
 import { SearchOverlay } from './components/SearchOverlay';
+import {
+  CookieConsentAndAnalytics,
+  trackEcommerceEvent,
+} from './components/CookieConsentAndAnalytics';
+import { AppUpdateBanner } from './components/AppUpdateBanner';
+import { applySeoMetadata, isPrivateRoute } from './lib/seo';
 import type {
   BagLineItem,
   BrandRecord,
@@ -195,6 +202,54 @@ function RoyalThreadsApp() {
   useEffect(() => {
     void loadStoreData();
   }, [loadStoreData]);
+
+  // Real-time bounded sync for published storefront products (price, stock, new arrivals)
+  useEffect(() => {
+    const q = query(
+      collection(db, 'products'),
+      where('status', '==', 'published'),
+      limit(100)
+    );
+    const unsub = onSnapshot(
+      q,
+      (snap) => {
+        const list = snap.docs
+          .map((d) => ({ id: d.id, ...(d.data() as Omit<Product, 'id'>) }))
+          .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+        setProducts(list);
+        setProductsLoading(false);
+        setProductsError(null);
+      },
+      () => {
+        // Keep last loaded products on transient snapshot failure
+      }
+    );
+    return unsub;
+  }, []);
+
+  // Dynamically keep page title, description, canonical URL, OG/Twitter tags, robots, and JSON-LD in sync
+  useEffect(() => {
+    applySeoMetadata({
+      route,
+      products,
+      productsLoading,
+      categories,
+      brands,
+      settings,
+    });
+  }, [route, products, productsLoading, categories, brands, settings]);
+
+  // Optional consent-gated GA4 view_item event for public product pages
+  useEffect(() => {
+    if (route.page !== 'product') return;
+    const viewed = products.find((p) => p.id === route.productId);
+    if (!viewed) return;
+    trackEcommerceEvent('view_item', {
+      currency: viewed.currency || 'KES',
+      value: viewed.price,
+      items: [{ item_id: viewed.id, item_name: viewed.name, item_category: viewed.category, price: viewed.price }],
+    });
+  }, [route, products]);
 
   const refreshAccount = useCallback(async () => {
     const current = auth.currentUser;
@@ -484,6 +539,19 @@ function RoyalThreadsApp() {
         ];
 
     setBagRaw(next);
+    trackEcommerceEvent('add_to_cart', {
+      currency: product.currency || 'KES',
+      value: product.price * quantity,
+      items: [
+        {
+          item_id: product.id,
+          item_name: product.name,
+          item_category: product.category,
+          price: product.price,
+          quantity,
+        },
+      ],
+    });
     if (account && account.accountStatus === 'active') {
       await upsertUserBagItem(
         account.uid,
@@ -536,6 +604,7 @@ function RoyalThreadsApp() {
     const oldIds = bagRaw.map((i) => i.id);
     setBagRaw([]);
     writeGuestBag([]);
+    trackEcommerceEvent('purchase', { currency: 'KES' });
     if (account && account.accountStatus === 'active' && oldIds.length > 0) {
       await clearUserBag(account.uid, oldIds).catch(() => undefined);
     }
@@ -760,6 +829,15 @@ function RoyalThreadsApp() {
           />
         )}
 
+        {route.page === 'cart' && (
+          <CartPage
+            items={bagItems}
+            onUpdateQty={handleUpdateBagQty}
+            onRemoveItem={handleRemoveBagItem}
+            onNavigate={navigate}
+          />
+        )}
+
         {route.page === 'checkout' && (
           <CheckoutPage
             bag={bagItems}
@@ -832,6 +910,9 @@ function RoyalThreadsApp() {
         products={products}
         onNavigate={navigate}
       />
+
+      <CookieConsentAndAnalytics isPublicRoute={!isPrivateRoute(route)} />
+      <AppUpdateBanner />
     </div>
   );
 }
