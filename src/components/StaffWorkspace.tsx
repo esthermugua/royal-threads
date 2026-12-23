@@ -31,14 +31,8 @@ import {
   type ResolvedAccount,
 } from '../lib/authService';
 import {
-  fetchAllOrders,
   fetchAllProductsForAdmin,
   fetchCategories,
-  fetchOwnPhysicalSales,
-  fetchPhysicalSales,
-  fetchStaffNotifications,
-  fetchStockRequests,
-  fetchStockVariants,
   markAllNotificationsRead,
   markNotificationRead,
   updateOrderStatus,
@@ -155,26 +149,15 @@ export function StaffWorkspace({
     setLoading(true);
     const tasks: Promise<void>[] = [
       fetchCategories().then(setCategories).catch(() => setCategories([])),
-      fetchStockRequests(account.uid).then(setStockRequests).catch(() => setStockRequests([])),
-      fetchStaffNotifications(account.uid).then(setNotifications).catch(() => setNotifications([])),
     ];
 
     if (canViewInventory || canPosSell) {
       tasks.push(fetchAllProductsForAdmin().then(setProducts).catch(() => setProducts([])));
-      tasks.push(fetchStockVariants().then(setVariants).catch(() => setVariants([])));
-    }
-    if (canViewOrders) {
-      tasks.push(fetchAllOrders().then(setOrders).catch(() => setOrders([])));
-    }
-    if (canViewAllSales) {
-      tasks.push(fetchPhysicalSales().then(setSales).catch(() => setSales([])));
-    } else if (canPosSell) {
-      tasks.push(fetchOwnPhysicalSales(account.uid).then(setSales).catch(() => setSales([])));
     }
 
     await Promise.all(tasks);
     setLoading(false);
-  }, [account.uid, canViewInventory, canPosSell, canViewOrders, canViewAllSales]);
+  }, [canViewInventory, canPosSell]);
 
   useEffect(() => {
     void loadWorkspaceData();

@@ -331,6 +331,9 @@ export async function signInAccount(
   );
   const credential = await signInWithEmailAndPassword(auth, email, password);
   await reload(credential.user);
+  if (credential.user.emailVerified) {
+    await credential.user.getIdToken(true);
+  }
   const resolved = await resolveTrustedAccount(credential.user);
 
   if (!resolved) {

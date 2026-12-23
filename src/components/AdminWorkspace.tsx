@@ -66,27 +66,22 @@ import {
   deleteProductAdmin,
   deletePromotionAdmin,
   fetchAllInvitationsForAdmin,
-  fetchAllOrders,
-  fetchAllProductsForAdmin,
   fetchAllPromotionsForAdmin,
   fetchAllReviewsForAdmin,
-  fetchAllStaffForAdmin,
-  fetchAllUsersForAdmin,
   fetchAuditLogs,
   fetchBrands,
   fetchCategories,
   fetchExpenses,
   fetchInventoryMovements,
   fetchOrderHistory,
-  fetchPhysicalSales,
   fetchStockBatches,
   fetchStockPurchases,
-  fetchStockRequests,
-  fetchStockVariants,
   fetchStoreSettings,
   fetchSuppliers,
   fetchWhatsAppLogs,
   fetchWhatsAppServerStatus,
+  markAllNotificationsRead,
+  markNotificationRead,
   moderateReviewAdmin,
   releaseCancelledOrderStock,
   revokeStaffInvitation,
@@ -129,6 +124,7 @@ import {
   type Promotion,
   type Review,
   type StaffInvitation,
+  type StaffNotificationRecord,
   type StaffPermission,
   type StaffProfile,
   type StockBatchRecord,
@@ -203,7 +199,9 @@ export function AdminWorkspace({
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('synchronizing');
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
   const [syncRetryKey, setSyncRetryKey] = useState(0);
-  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
+  const [adminNotifications, setAdminNotifications] = useState<StaffNotificationRecord[]>([]);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const unreadNotificationsCount = adminNotifications.filter((n) => !n.isRead).length;
 
   // Add / Edit Product Form
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
@@ -275,13 +273,9 @@ export function AdminWorkspace({
   const [setPayments, setSetPayments] = useState<PaymentMethod[]>(ALL_PAYMENTS);
 
   const loadAll = useCallback(async () => {
-    const [p, u, s, inv, o, pr, rev, logs, st, movs, walogs, waStat, sups, vars, bats, purs, psales, exps, cats, brds, sreqs] =
+    const [inv, pr, rev, logs, st, movs, walogs, waStat, sups, bats, purs, exps, cats, brds] =
       await Promise.all([
-        fetchAllProductsForAdmin().catch(() => []),
-        fetchAllUsersForAdmin().catch(() => []),
-        fetchAllStaffForAdmin().catch(() => []),
         fetchAllInvitationsForAdmin().catch(() => []),
-        fetchAllOrders().catch(() => []),
         fetchAllPromotionsForAdmin().catch(() => []),
         fetchAllReviewsForAdmin().catch(() => []),
         fetchAuditLogs().catch(() => []),
@@ -290,20 +284,13 @@ export function AdminWorkspace({
         fetchWhatsAppLogs().catch(() => []),
         fetchWhatsAppServerStatus().catch(() => null),
         fetchSuppliers().catch(() => []),
-        fetchStockVariants().catch(() => []),
         fetchStockBatches().catch(() => []),
         fetchStockPurchases().catch(() => []),
-        fetchPhysicalSales().catch(() => []),
         fetchExpenses().catch(() => []),
         fetchCategories().catch(() => []),
         fetchBrands().catch(() => []),
-        fetchStockRequests().catch(() => []),
       ]);
-    setProducts(p);
-    setUsers(u);
-    setStaff(s);
     setInvitations(inv);
-    setOrders(o);
     setPromotions(pr);
     setReviews(rev);
     setAuditLogs(logs);
@@ -312,14 +299,11 @@ export function AdminWorkspace({
     setWaLogs(walogs);
     setWaServerStatus(waStat);
     setSuppliers(sups);
-    setVariants(vars);
     setBatches(bats);
     setPurchases(purs);
-    setPhysicalSales(psales);
     setExpenses(exps);
     setCategories(cats);
     setBrands(brds);
-    setStockRequests(sreqs);
     if (st) {
       setSetBrand(st.brandName);
       setSetEmail(st.supportEmail);
@@ -361,7 +345,8 @@ export function AdminWorkspace({
         setSyncStatus('offline');
       }
     };
-    const handleStreamError = () => {
+    const handleStreamError = (err: unknown) => {
+      console.error('Admin live sync stream error:', err);
       setSyncStatus('error');
     };
 
@@ -375,6 +360,15 @@ export function AdminWorkspace({
             .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
           setUsers(list);
           markSnapshotMeta('users', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
+        },
+        handleStreamError
+      ),
+      onSnapshot(
+        query(collection(db, 'staff_profiles'), limit(100)),
+        { includeMetadataChanges: true },
+        (snap) => {
+          setStaff(snap.docs.map((d) => d.data() as StaffProfile));
+          markSnapshotMeta('staff', snap.metadata.fromCache, snap.metadata.hasPendingWrites);
         },
         handleStreamError
       ),
@@ -443,13 +437,12 @@ export function AdminWorkspace({
         query(collection(db, 'notifications'), limit(50)),
         { includeMetadataChanges: true },
         (snap) => {
-          const unread = snap.docs.filter((d) => {
-            const data = d.data() as { isRead?: boolean };
-            return data.isRead === false;
-          }).length;
-          setUnreadNotificationsCount(unread);
+          const list = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() as Omit<StaffNotificationRecord, 'id'>) }))
+            .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+          setAdminNotifications(list);
         },
-        () => undefined
+        (err) => console.error('Admin notifications listener error:', err)
       ),
     ];
 
@@ -862,19 +855,86 @@ export function AdminWorkspace({
               lastSyncedAt={lastSyncedAt}
               onRetry={() => setSyncRetryKey((k) => k + 1)}
             />
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'admin', tab: 'security' })}
-              title="Notifications & Audit Activity"
-              className="relative rounded-full p-2 border border-[#101010]/15 bg-white hover:border-[#D8B66D] transition-colors cursor-pointer"
-            >
-              <Bell className="w-4 h-4 text-[#101010]" />
-              {unreadNotificationsCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#D8B66D] text-[#080808] text-[10px] font-bold flex items-center justify-center">
-                  {unreadNotificationsCount}
-                </span>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setNotifOpen((v) => !v)}
+                title="Live Notifications"
+                className="relative rounded-full p-2 border border-[#101010]/15 bg-white hover:border-[#D8B66D] transition-colors cursor-pointer"
+              >
+                <Bell className="w-4 h-4 text-[#101010]" />
+                {unreadNotificationsCount > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#D8B66D] text-[#080808] text-[10px] font-bold flex items-center justify-center">
+                    {unreadNotificationsCount}
+                  </span>
+                )}
+              </button>
+              {notifOpen && (
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 max-h-[420px] overflow-y-auto rounded-[20px] bg-white border border-[#101010]/12 shadow-2xl z-40 p-4 space-y-3">
+                  <div className="flex items-center justify-between border-b border-[#101010]/10 pb-2.5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em]">
+                      Live Notifications
+                    </p>
+                    {unreadNotificationsCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const ids = adminNotifications
+                            .filter((n) => !n.isRead)
+                            .map((n) => n.id);
+                          await markAllNotificationsRead(ids);
+                        }}
+                        className="text-[11px] text-[#9A7A35] hover:underline cursor-pointer"
+                      >
+                        Mark all read
+                      </button>
+                    )}
+                  </div>
+                  {adminNotifications.length === 0 ? (
+                    <p className="text-xs text-[#666666] py-6 text-center">
+                      No notifications yet.
+                    </p>
+                  ) : (
+                    <ul className="space-y-2">
+                      {adminNotifications.slice(0, 15).map((n) => (
+                        <li
+                          key={n.id}
+                          className={`rounded-[14px] border p-3 text-xs transition-colors ${
+                            n.isRead
+                              ? 'bg-[#F8F7F4] border-[#101010]/8 text-[#555555]'
+                              : 'bg-[#FBF9F4] border-[#D8B66D]/50 text-[#101010]'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="font-semibold">{n.title}</p>
+                            {!n.isRead && (
+                              <button
+                                type="button"
+                                onClick={() => void markNotificationRead(n.id)}
+                                className="text-[10px] uppercase tracking-[0.08em] text-[#9A7A35] hover:underline shrink-0 cursor-pointer"
+                              >
+                                Read
+                              </button>
+                            )}
+                          </div>
+                          <p className="mt-1 text-[11px] leading-relaxed">{n.message}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNotifOpen(false);
+                      onNavigate({ page: 'admin', tab: 'security' });
+                    }}
+                    className="w-full rounded-full border border-[#101010]/15 py-2 text-[11px] font-medium hover:border-[#D8B66D] transition-colors cursor-pointer"
+                  >
+                    Open Security &amp; Audit Log
+                  </button>
+                </div>
               )}
-            </button>
+            </div>
             <button
               type="button"
               onClick={() => void onSignOut()}

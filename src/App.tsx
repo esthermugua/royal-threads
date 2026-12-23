@@ -20,7 +20,6 @@ import {
   fetchActivePromotions,
   fetchBrands,
   fetchCategories,
-  fetchPublishedProducts,
   fetchStoreSettings,
   fetchUserBag,
   fetchVerifiedReviews,
@@ -167,18 +166,12 @@ function RoyalThreadsApp() {
   }, []);
 
   const loadStoreData = useCallback(async () => {
-    setProductsLoading(true);
     setPromotionsLoading(true);
     setReviewsLoading(true);
-    setProductsError(null);
     setPromotionsError(null);
     setReviewsError(null);
 
     await Promise.all([
-      fetchPublishedProducts()
-        .then((list) => setProducts(list))
-        .catch(() => setProductsError('Unable to reach the product catalogue right now.'))
-        .finally(() => setProductsLoading(false)),
       fetchActivePromotions()
         .then((list) => setPromotions(list))
         .catch(() => setPromotionsError('Unable to load seasonal offers right now.'))
@@ -220,8 +213,12 @@ function RoyalThreadsApp() {
         setProductsLoading(false);
         setProductsError(null);
       },
-      () => {
-        // Keep last loaded products on transient snapshot failure
+      (err) => {
+        console.error('Published products live sync error:', err);
+        setProductsLoading(false);
+        setProductsError((prev) =>
+          prev || 'Unable to reach the live product catalogue right now.'
+        );
       }
     );
     return unsub;
