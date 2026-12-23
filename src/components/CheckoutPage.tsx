@@ -14,10 +14,14 @@ import {
 } from '../lib/storeService';
 import {
   buildWhatsAppChatUrl,
+  DEFAULT_WHATSAPP_SUPPORT_MESSAGE,
   formatMoney,
+  formatWhatsAppDisplay,
   isValidEmailFormat,
   isValidWhatsAppPhone,
+  resolveSupportWhatsAppNumber,
 } from '../lib/validation';
+import { WhatsAppIcon } from './WhatsAppSupport';
 import {
   PAYMENT_METHOD_LABELS,
   type BagLineItem,
@@ -175,7 +179,7 @@ export function CheckoutPage({
 
   if (step === 'confirmed' && orderResult) {
     const waStatus = orderResult.whatsappResult.status;
-    const boutiqueWa = settings?.whatsappNumber || settings?.supportPhone;
+    const boutiqueWa = resolveSupportWhatsAppNumber(settings?.whatsappNumber);
 
     return (
       <div className="min-h-[75vh] bg-[#F6F5F2] py-16 text-[#101010]">
@@ -290,20 +294,18 @@ export function CheckoutPage({
             >
               Track This Order
             </button>
-            {boutiqueWa && (
-              <a
-                href={buildWhatsAppChatUrl(
-                  boutiqueWa,
-                  `Hello ROYAL THREADS, I just placed order ${orderResult.orderNumber} (${formatMoney(orderResult.totalAmount, orderResult.currency)}).`
-                )}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-black/15 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#101010] transition hover:border-[#D8B66D]"
-              >
-                <MessageCircle className="h-4 w-4 text-[#9A7A32]" />
-                Message Boutique
-              </a>
-            )}
+            <a
+              href={buildWhatsAppChatUrl(
+                boutiqueWa,
+                `Hello ROYAL THREADS Customer Support. I just placed order ${orderResult.orderNumber} (${formatMoney(orderResult.totalAmount, orderResult.currency)}) and need assistance.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] px-5 py-3.5 text-xs font-semibold tracking-[0.06em] text-white transition-colors"
+            >
+              <WhatsAppIcon className="h-4 w-4 shrink-0" />
+              <span>Chat on WhatsApp</span>
+            </a>
           </div>
         </div>
       </div>
@@ -652,6 +654,25 @@ export function CheckoutPage({
                 {settings.shippingNote}
               </p>
             )}
+            <div className="mt-5 border-t border-black/10 pt-4 space-y-2.5">
+              <p className="text-[11px] font-medium text-[#555555]">
+                Need help with sizing, delivery, or payments before placing your order?
+              </p>
+              <a
+                href={buildWhatsAppChatUrl(
+                  resolveSupportWhatsAppNumber(settings?.whatsappNumber),
+                  DEFAULT_WHATSAPP_SUPPORT_MESSAGE
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] px-5 py-2.5 text-xs font-semibold tracking-[0.04em] text-white transition-colors"
+              >
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                <span>
+                  WhatsApp Support ({formatWhatsAppDisplay(settings?.whatsappNumber)})
+                </span>
+              </a>
+            </div>
           </div>
         </aside>
       </section>

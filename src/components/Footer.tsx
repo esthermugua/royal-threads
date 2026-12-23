@@ -1,13 +1,24 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { RoyalThreadsLogo } from './RoyalThreadsLogo';
-import type { PageRoute } from '../types/store';
+import { WhatsAppIcon } from './WhatsAppSupport';
+import {
+  buildWhatsAppChatUrl,
+  DEFAULT_WHATSAPP_SUPPORT_MESSAGE,
+  formatWhatsAppDisplay,
+  resolveSupportWhatsAppNumber,
+} from '../lib/validation';
+import type { PageRoute, StoreSettings } from '../types/store';
 
 interface FooterProps {
   onNavigate: (route: PageRoute) => void;
+  settings?: StoreSettings | null;
 }
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, settings }: FooterProps) {
   const year = new Date().getFullYear();
+  const supportWa = resolveSupportWhatsAppNumber(settings?.whatsappNumber);
+  const supportWaDisplay = formatWhatsAppDisplay(supportWa);
+  const supportWaUrl = buildWhatsAppChatUrl(supportWa, DEFAULT_WHATSAPP_SUPPORT_MESSAGE);
 
   return (
     <footer className="bg-[#080808] text-white border-t border-white/10">
@@ -23,19 +34,37 @@ export function Footer({ onNavigate }: FooterProps) {
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#D8B66D] shrink-0" strokeWidth={1.5} />
                 <a
-                  href="mailto:concierge@royalthreads.com"
+                  href={`mailto:${settings?.supportEmail || 'concierge@royalthreads.com'}`}
                   className="hover:text-[#D8B66D] transition-colors"
                 >
-                  concierge@royalthreads.com
+                  {settings?.supportEmail || 'concierge@royalthreads.com'}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#D8B66D] shrink-0" strokeWidth={1.5} />
-                <span className="tabular-nums">Direct client support via Contact Us</span>
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
+                <a
+                  href={supportWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#25D366] transition-colors tabular-nums"
+                >
+                  WhatsApp: {supportWaDisplay}
+                </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <MapPin className="w-4 h-4 text-[#D8B66D] shrink-0" strokeWidth={1.5} />
                 <span>International Online Boutique</span>
+              </div>
+              <div className="pt-2">
+                <a
+                  href={supportWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-2 text-xs font-semibold tracking-[0.04em] transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>Chat on WhatsApp</span>
+                </a>
               </div>
             </div>
           </div>
@@ -213,6 +242,17 @@ export function Footer({ onNavigate }: FooterProps) {
               Connect
             </h3>
             <ul className="space-y-3 text-sm text-[#B8B8B8]">
+              <li>
+                <a
+                  href={supportWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#25D366] hover:text-[#4AE084] transition-colors"
+                >
+                  <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span>WhatsApp Support</span>
+                </a>
+              </li>
               <li>
                 <a
                   href="https://instagram.com"

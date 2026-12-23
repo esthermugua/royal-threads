@@ -2,7 +2,14 @@ import { useState, type FormEvent } from 'react';
 import { ArrowRight, Check, Mail, MapPin, Phone } from 'lucide-react';
 import { DEPARTMENTS } from '../lib/assets';
 import { submitContactInquiry } from '../lib/storeService';
-import { isValidEmailFormat } from '../lib/validation';
+import {
+  buildWhatsAppChatUrl,
+  DEFAULT_WHATSAPP_SUPPORT_MESSAGE,
+  formatWhatsAppDisplay,
+  isValidEmailFormat,
+  resolveSupportWhatsAppNumber,
+} from '../lib/validation';
+import { WhatsAppIcon } from './WhatsAppSupport';
 import type { PageRoute, StoreSettings } from '../types/store';
 
 export function CategoriesPage({ onNavigate }: { onNavigate: (route: PageRoute) => void }) {
@@ -166,6 +173,46 @@ export function ContactPage({ settings }: { settings: StoreSettings | null }) {
               <span>International Online Men&apos;s Fashion Boutique</span>
             </div>
           </div>
+
+          {(() => {
+            const waNumber = resolveSupportWhatsAppNumber(settings?.whatsappNumber);
+            const waDisplay = formatWhatsAppDisplay(waNumber);
+            return (
+              <div className="rounded-[22px] bg-white border border-[#25D366]/35 p-6 shadow-[0_10px_28px_rgba(37,211,102,0.08)] space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white shrink-0">
+                      <WhatsAppIcon className="w-5 h-5" />
+                    </span>
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1A8A45]">
+                        Official
+                      </p>
+                      <p className="text-sm font-semibold text-[#101010]">
+                        WhatsApp Customer Support
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <p className="font-editorial text-2xl text-[#101010] tabular-nums">
+                  {waDisplay}
+                </p>
+                <p className="text-xs text-[#555555] leading-relaxed">
+                  Primary support line for products, sizes, colours, availability, orders,
+                  deliveries, and payments. Opens WhatsApp app on mobile or WhatsApp Web on desktop.
+                </p>
+                <a
+                  href={buildWhatsAppChatUrl(waNumber, DEFAULT_WHATSAPP_SUPPORT_MESSAGE)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white px-6 py-3 text-xs font-semibold tracking-[0.06em] transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+            );
+          })()}
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="lg:col-span-7 rounded-[24px] bg-white border border-[#101010]/8 shadow-[0_12px_32px_rgba(0,0,0,0.04)] p-8 lg:p-10 space-y-5">

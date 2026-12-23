@@ -22,9 +22,16 @@ import {
   updateCustomerAddresses,
   updateOwnUserAccount,
 } from '../lib/storeService';
-import { formatMoney } from '../lib/validation';
+import {
+  buildWhatsAppChatUrl,
+  DEFAULT_WHATSAPP_SUPPORT_MESSAGE,
+  formatMoney,
+  formatWhatsAppDisplay,
+  resolveSupportWhatsAppNumber,
+} from '../lib/validation';
 import { OrderProgressTracker } from './OrderProgressTracker';
 import { RoyalThreadsLogo } from './RoyalThreadsLogo';
+import { WhatsAppIcon } from './WhatsAppSupport';
 import {
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -32,6 +39,7 @@ import {
   type BagLineItem,
   type OrderRecord,
   type PageRoute,
+  type StoreSettings,
 } from '../types/store';
 
 type CustomerTab = 'dashboard' | 'orders' | 'cart' | 'profile' | 'addresses' | 'settings';
@@ -40,6 +48,7 @@ export function CustomerWorkspace({
   account,
   activeTab,
   bagItems,
+  settings,
   onOpenBag,
   onNavigate,
   onSignOut,
@@ -48,6 +57,7 @@ export function CustomerWorkspace({
   account: ResolvedAccount;
   activeTab: CustomerTab;
   bagItems: BagLineItem[];
+  settings?: StoreSettings | null;
   onOpenBag: () => void;
   onNavigate: (route: PageRoute) => void;
   onSignOut: () => Promise<void>;
@@ -217,6 +227,18 @@ export function CustomerWorkspace({
         </nav>
 
         <div className="mt-auto px-5 py-5 border-t border-white/10 hidden lg:flex flex-col gap-2">
+          <a
+            href={buildWhatsAppChatUrl(
+              resolveSupportWhatsAppNumber(settings?.whatsappNumber),
+              DEFAULT_WHATSAPP_SUPPORT_MESSAGE
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-semibold tracking-[0.04em] flex items-center justify-center gap-2 transition-colors"
+          >
+            <WhatsAppIcon className="w-4 h-4 shrink-0" />
+            <span>WhatsApp Support</span>
+          </a>
           <button
             type="button"
             onClick={() => onNavigate({ page: 'shop', filter: 'all' })}
@@ -268,6 +290,32 @@ export function CustomerWorkspace({
                 <p className="text-xs uppercase tracking-[0.1em] text-[#777777]">Saved Addresses</p>
                 <p className="mt-2 font-editorial text-4xl tabular-nums">{savedAddresses.length}</p>
               </div>
+            </div>
+
+            <div className="rounded-[20px] bg-white border border-[#25D366]/35 p-6 shadow-[0_8px_24px_rgba(37,211,102,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1A8A45]">
+                  Official WhatsApp Customer Support
+                </p>
+                <p className="font-editorial text-2xl text-[#101010] tabular-nums">
+                  {formatWhatsAppDisplay(settings?.whatsappNumber)}
+                </p>
+                <p className="text-xs text-[#555555]">
+                  Need help with products, sizing, orders, delivery, or payments?
+                </p>
+              </div>
+              <a
+                href={buildWhatsAppChatUrl(
+                  resolveSupportWhatsAppNumber(settings?.whatsappNumber),
+                  DEFAULT_WHATSAPP_SUPPORT_MESSAGE
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white px-6 py-3 text-xs font-semibold tracking-[0.04em] whitespace-nowrap transition-colors shrink-0"
+              >
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <span>Chat on WhatsApp</span>
+              </a>
             </div>
 
             <div className="rounded-[24px] bg-white border border-[#101010]/8 p-8 shadow-[0_8px_24px_rgba(0,0,0,0.03)]">

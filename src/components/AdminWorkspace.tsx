@@ -97,7 +97,12 @@ import {
   updateStaffPermissions,
   uploadProductImage,
 } from '../lib/storeService';
-import { buildWhatsAppChatUrl, formatMoney } from '../lib/validation';
+import {
+  buildWhatsAppChatUrl,
+  formatMoney,
+  OFFICIAL_WHATSAPP_DISPLAY,
+  OFFICIAL_WHATSAPP_NUMBER,
+} from '../lib/validation';
 import { RoyalThreadsLogo } from './RoyalThreadsLogo';
 import {
   ORDER_STATUS_LABELS,
@@ -266,7 +271,7 @@ export function AdminWorkspace({
   const [setBrand, setSetBrand] = useState('ROYAL THREADS');
   const [setEmail, setSetEmail] = useState('concierge@royalthreads.com');
   const [setPhone, setSetPhone] = useState('');
-  const [setWhatsapp, setSetWhatsapp] = useState('');
+  const [setWhatsapp, setSetWhatsapp] = useState(OFFICIAL_WHATSAPP_NUMBER);
   const [setDeliveryFee, setSetDeliveryFee] = useState('0');
   const [setShip, setSetShip] = useState('');
   const [setReturn, setSetReturn] = useState('');
@@ -308,7 +313,7 @@ export function AdminWorkspace({
       setSetBrand(st.brandName);
       setSetEmail(st.supportEmail);
       setSetPhone(st.supportPhone || '');
-      setSetWhatsapp(st.whatsappNumber || '');
+      setSetWhatsapp(st.whatsappNumber || OFFICIAL_WHATSAPP_NUMBER);
       setSetDeliveryFee(String(st.defaultDeliveryFee ?? 0));
       setSetShip(st.shippingNote || '');
       setSetReturn(st.returnPolicyNote || '');
@@ -2138,7 +2143,7 @@ export function AdminWorkspace({
                 <input
                   value={setWhatsapp}
                   onChange={(e) => setSetWhatsapp(e.target.value)}
-                  placeholder="Boutique WhatsApp (+254...)"
+                  placeholder={`Official WhatsApp Support (${OFFICIAL_WHATSAPP_DISPLAY})`}
                   className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
                 />
               </div>

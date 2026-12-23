@@ -61,6 +61,7 @@ import {
   trackEcommerceEvent,
 } from './components/CookieConsentAndAnalytics';
 import { AppUpdateBanner } from './components/AppUpdateBanner';
+import { FloatingWhatsAppButton } from './components/WhatsAppSupport';
 import { applySeoMetadata, isPrivateRoute } from './lib/seo';
 import type {
   BagLineItem,
@@ -692,6 +693,7 @@ function RoyalThreadsApp() {
             account={account}
             activeTab={route.tab || 'dashboard'}
             bagItems={bagItems}
+            settings={settings}
             onOpenBag={() => setBagOpen(true)}
             onNavigate={navigate}
             onSignOut={handleSignOut}
@@ -705,6 +707,7 @@ function RoyalThreadsApp() {
             onRemoveItem={handleRemoveBagItem}
             onNavigate={navigate}
           />
+          <FloatingWhatsAppButton settings={settings} />
         </>
       );
     }
@@ -893,7 +896,7 @@ function RoyalThreadsApp() {
         )}
       </div>
 
-      <Footer onNavigate={navigate} />
+      <Footer onNavigate={navigate} settings={settings} />
 
       <BagDrawer
         open={bagOpen}
@@ -912,6 +915,7 @@ function RoyalThreadsApp() {
       />
 
       <CookieConsentAndAnalytics isPublicRoute={!isPrivateRoute(route)} />
+      <FloatingWhatsAppButton settings={settings} />
       <AppUpdateBanner />
     </div>
   );

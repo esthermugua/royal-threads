@@ -1,11 +1,15 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, MessageCircle, Search, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Search, ShieldCheck } from 'lucide-react';
 import { lookupOrderTracking } from '../lib/storeService';
 import {
   buildWhatsAppChatUrl,
+  DEFAULT_WHATSAPP_SUPPORT_MESSAGE,
   formatMoney,
+  formatWhatsAppDisplay,
   isValidWhatsAppPhone,
+  resolveSupportWhatsAppNumber,
 } from '../lib/validation';
+import { WhatsAppIcon } from './WhatsAppSupport';
 import {
   ORDER_STATUS_LABELS,
   PAYMENT_STATUS_LABELS,
@@ -65,7 +69,8 @@ export function OrderTrackingPage({
     }
   };
 
-  const whatsappSupport = settings?.whatsappNumber || settings?.supportPhone;
+  const whatsappSupport = resolveSupportWhatsAppNumber(settings?.whatsappNumber);
+  const whatsappDisplay = formatWhatsAppDisplay(whatsappSupport);
 
   return (
     <div className="min-h-[75vh] bg-[#F6F5F2] text-[#101010]">
@@ -133,14 +138,30 @@ export function OrderTrackingPage({
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#101010] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-[#D8B66D] hover:text-[#080808] disabled:opacity-60 sm:w-auto"
-          >
-            <Search className="h-4 w-4" />
-            {loading ? 'Checking Status...' : 'Track Order'}
-          </button>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              disabled={loading}
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#101010] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-[#D8B66D] hover:text-[#080808] disabled:opacity-60 sm:w-auto"
+            >
+              <Search className="h-4 w-4" />
+              {loading ? 'Checking Status...' : 'Track Order'}
+            </button>
+            <a
+              href={buildWhatsAppChatUrl(
+                whatsappSupport,
+                orderNumber.trim()
+                  ? `Hello ROYAL THREADS Customer Support. I need assistance tracking order ${orderNumber.trim().toUpperCase()}.`
+                  : DEFAULT_WHATSAPP_SUPPORT_MESSAGE
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] px-6 py-3.5 text-xs font-semibold tracking-[0.06em] text-white transition-colors"
+            >
+              <WhatsAppIcon className="h-4 w-4 shrink-0" />
+              <span>WhatsApp Support ({whatsappDisplay})</span>
+            </a>
+          </div>
         </form>
 
         {result && (
@@ -217,20 +238,18 @@ export function OrderTrackingPage({
                 Continue Shopping
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
-              {whatsappSupport && (
-                <a
-                  href={buildWhatsAppChatUrl(
-                    whatsappSupport,
-                    `Hello ROYAL THREADS, I am checking on my order ${result.orderNumber}.`
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#101010] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D8B66D] transition hover:bg-[#191919]"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  WhatsApp Concierge
-                </a>
-              )}
+              <a
+                href={buildWhatsAppChatUrl(
+                  whatsappSupport,
+                  `Hello ROYAL THREADS Customer Support. I need assistance with my order ${result.orderNumber}.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] px-5 py-2.5 text-xs font-semibold tracking-[0.06em] text-white transition-colors"
+              >
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                <span>WhatsApp Support</span>
+              </a>
             </div>
           </div>
         )}

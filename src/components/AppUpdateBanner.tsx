@@ -53,7 +53,7 @@ export function AppUpdateBanner() {
   return (
     <div
       role="status"
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-50 rounded-[18px] bg-[#0B0B0B] text-white border border-[#D8B66D]/50 shadow-2xl px-4 py-3.5 flex items-start gap-3"
+      className="fixed bottom-24 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-50 rounded-[18px] bg-[#0B0B0B] text-white border border-[#D8B66D]/50 shadow-2xl px-4 py-3.5 flex items-start gap-3"
     >
       <div className="flex-1 min-w-0">
         <p className="text-[11px] uppercase tracking-[0.16em] text-[#D8B66D] font-semibold">

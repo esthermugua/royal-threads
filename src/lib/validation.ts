@@ -96,3 +96,26 @@ export function buildWhatsAppChatUrl(
   if (!prefillMessage) return base;
   return `${base}?text=${encodeURIComponent(prefillMessage)}`;
 }
+
+export const OFFICIAL_WHATSAPP_NUMBER = '+254729445172';
+export const OFFICIAL_WHATSAPP_DISPLAY = '+254 729 445 172';
+export const DEFAULT_WHATSAPP_SUPPORT_MESSAGE =
+  'Hello ROYAL THREADS Customer Support. I need assistance.';
+
+export function resolveSupportWhatsAppNumber(configured?: string | null): string {
+  const cleaned = (configured || '').trim();
+  if (cleaned && isValidWhatsAppPhone(cleaned)) {
+    return normalizeWhatsAppPhone(cleaned);
+  }
+  return OFFICIAL_WHATSAPP_NUMBER;
+}
+
+export function formatWhatsAppDisplay(raw?: string | null): string {
+  const normalized = resolveSupportWhatsAppNumber(raw);
+  const digits = normalized.replace(/[^\d]/g, '');
+  if (digits.startsWith('254') && digits.length === 12) {
+    return `+254 ${digits.slice(3, 6)} ${digits.slice(6, 9)} ${digits.slice(9, 12)}`;
+  }
+  return normalized || OFFICIAL_WHATSAPP_DISPLAY;
+}
+
