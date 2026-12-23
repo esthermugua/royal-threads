@@ -510,11 +510,59 @@ app.get('/api/admin/verify', async (req: Request, res: Response) => {
       return;
     }
 
+    // Cross-check admin_profiles/{uid} status in the named Firestore database (using caller's own token).
+    let adminProfileStatus: 'active' | 'suspended' | 'disabled' | 'missing' | 'unreachable' = 'unreachable';
+    try {
+      const cfgPath = path.resolve(__dirname, 'firebase-applet-config.json');
+      const cfg = fs.existsSync(cfgPath)
+        ? (JSON.parse(fs.readFileSync(cfgPath, 'utf8')) as {
+            projectId?: string;
+            firestoreDatabaseId?: string;
+          })
+        : {};
+      const projectId = (process.env.FIREBASE_PROJECT_ID || cfg.projectId || '').trim();
+      const databaseId = (
+        process.env.FIREBASE_DATABASE_ID ||
+        cfg.firestoreDatabaseId ||
+        '(default)'
+      ).trim();
+      if (projectId) {
+        const pRes = await fetch(
+          `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+            projectId
+          )}/databases/${encodeURIComponent(
+            databaseId
+          )}/documents/admin_profiles/${encodeURIComponent(identity.uid)}`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        if (pRes.status === 404) {
+          adminProfileStatus = 'missing';
+        } else if (pRes.ok) {
+          const pJson = (await pRes.json().catch(() => ({}))) as {
+            fields?: { accountStatus?: { stringValue?: string } };
+          };
+          const s = pJson.fields?.accountStatus?.stringValue;
+          adminProfileStatus = s === 'suspended' || s === 'disabled' ? s : 'active';
+        }
+      }
+    } catch {
+      adminProfileStatus = 'unreachable';
+    }
+
+    if (adminProfileStatus === 'suspended' || adminProfileStatus === 'disabled') {
+      res.status(403).json({
+        authorized: false,
+        error: `Administrator profile is ${adminProfileStatus}.`,
+      });
+      return;
+    }
+
     res.json({
       authorized: true,
       uid: identity.uid,
       email: identity.email,
       emailVerified: identity.emailVerified,
+      adminProfileStatus,
       validSince: identity.validSince || null,
     });
   } catch (err) {

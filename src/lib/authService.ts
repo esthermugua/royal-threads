@@ -186,11 +186,17 @@ export async function resolveTrustedAccount(user: User): Promise<ResolvedAccount
     handleFirestoreError(error, OperationType.GET, `users/${uid}`);
   }
 
-  // 4. First-time bootstrap check: if no admin_profiles doc exists yet,
-  // attempt to verify whether Firestore security rules authorize this verified UID as Admin.
-  // Trust decision is enforced 100% by Firestore rules, never by frontend email matching.
+  // 4. First-time bootstrap check: only run if system_state/admin_activation is NOT yet locked.
+  // Trust decision is still enforced 100% by Firestore security rules and /api/admin/verify.
   if (!adminProfile && !staffProfile && (!userAccount || userAccount.role !== 'customer') && user.emailVerified && email) {
+    let activationAlreadyLocked = false;
     try {
+      const lockSnap = await getDoc(doc(db, 'system_state', 'admin_activation'));
+      activationAlreadyLocked = lockSnap.exists();
+    } catch {
+      // Proceed cautiously to rule-gated bootstrap only if check cannot be read
+    }
+    if (!activationAlreadyLocked) try {
       const cleanName = (user.displayName || 'Administrator').trim().slice(0, FIELD_LIMITS.nameMax);
       await setDoc(doc(db, 'admin_profiles', uid), {
         uid,

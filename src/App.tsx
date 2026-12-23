@@ -384,16 +384,19 @@ function RoyalThreadsApp() {
           setAdminServerCheck('verified');
         } else {
           setAdminServerCheck('denied');
-          setAdminServerError(
-            json.error || 'Access denied by administrator verification service.'
-          );
-          const key = `${account.uid}:server_denied`;
+          const reason =
+            json.error ||
+            (res.status === 404
+              ? 'Administrator verification endpoint (/api/admin/verify) returned HTTP 404. Ensure the serverless API route is deployed.'
+              : `Access denied by administrator verification service (HTTP ${res.status}).`);
+          setAdminServerError(reason);
+          const key = `${account.uid}:server_denied:${res.status}`;
           if (loggedDeniedRef.current !== key) {
             loggedDeniedRef.current = key;
             void logAccountAuditEvent(
               account.uid,
               'admin_access_denied',
-              'Server verification denied Administrator Workplace access.',
+              `Server verification denied Administrator Workplace access (HTTP ${res.status}).`,
               account.uid
             );
           }
