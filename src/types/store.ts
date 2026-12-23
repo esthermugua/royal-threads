@@ -780,6 +780,7 @@ export type AdminTabId =
   | 'whatsapp'
   | 'finance'
   | 'email'
+  | 'sharing'
   | 'settings'
   | 'security';
 

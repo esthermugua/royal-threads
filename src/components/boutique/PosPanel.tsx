@@ -18,6 +18,7 @@ import {
 } from '../../types/store';
 import { formatMoney } from '../../lib/validation';
 import { formatDateTime } from '../../lib/exportUtils';
+import { RoyalThreadsLogo } from '../RoyalThreadsLogo';
 import {
   buildVariantId,
   reconcileFifoAllocations,
@@ -280,8 +281,17 @@ export const PosPanel: React.FC<PosPanelProps> = ({
         <div className="rounded-lg border border-[#D8B66D]/50 bg-[#121212] p-6 print:border-black print:bg-white print:text-black">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-4 print:border-black/20">
             <div>
+              <div className="mb-2">
+                <RoyalThreadsLogo compact showSubtitle className="print:hidden" />
+                <p className="hidden print:block font-editorial text-lg font-semibold tracking-[0.18em] text-black">
+                  ROYAL THREADS
+                </p>
+                <p className="hidden print:block text-[9px] uppercase tracking-[0.24em] text-black/70">
+                  Men&apos;s Fashion House · Wear Confidence. Wear Royalty.
+                </p>
+              </div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D8B66D] print:text-black">
-                ROYAL THREADS — Boutique Receipt
+                Boutique Receipt
               </p>
               <h3 className="mt-1 font-serif text-2xl font-medium text-white print:text-black">
                 {activeReceipt.receiptNumber}

@@ -22,6 +22,7 @@ import {
   RefreshCw,
   RotateCcw,
   Settings,
+  Share2,
   Shield,
   ShieldCheck,
   Shirt,
@@ -47,6 +48,7 @@ import { CategoriesAndBrandsPanel } from './boutique/CategoriesAndBrandsPanel';
 import { StaffManagementPanel } from './boutique/StaffManagementPanel';
 import { AdminSecurityPanel } from './boutique/AdminSecurityPanel';
 import { EmailManagementPanel } from './boutique/EmailManagementPanel';
+import { AdminSharingCentrePanel } from './boutique/AdminSharingCentrePanel';
 import { AdminSeoPanel } from './AdminSeoPanel';
 import {
   CAMPAIGN_IMAGES,
@@ -751,6 +753,7 @@ export function AdminWorkspace({
       heading: 'Administration',
       items: [
         { id: 'staff', label: 'Staff & Invites', icon: UserCheck },
+        { id: 'sharing', label: 'Website Sharing', icon: Share2 },
         { id: 'settings', label: 'Website Settings', icon: Settings },
         { id: 'security', label: 'Security & Audit', icon: Shield },
       ],
@@ -780,6 +783,7 @@ export function AdminWorkspace({
     whatsapp: 'WhatsApp Notifications',
     finance: 'Payment Summary',
     email: 'Gmail & Email',
+    sharing: 'Website Sharing Centre',
     settings: 'Website Settings',
     security: 'Security & Audit',
   };
@@ -2108,6 +2112,14 @@ export function AdminWorkspace({
                 : ''
             }
             prefillCtaUrl={lastInviteMeta?.url || ''}
+            showNotice={showNotice}
+          />
+        )}
+
+        {activeTab === 'sharing' && (
+          <AdminSharingCentrePanel
+            products={products}
+            categories={categories}
             showNotice={showNotice}
           />
         )}

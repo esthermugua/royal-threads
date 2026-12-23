@@ -1,0 +1,19 @@
+{
+  "name": "ROYAL THREADS | Men's Fashion House",
+  "short_name": "ROYAL THREADS",
+  "description": "Discover premium men's fashion at ROYAL THREADS — your destination for style, confidence and royalty.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "lang": "en-KE",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

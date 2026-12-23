@@ -4,6 +4,7 @@ import type {
   EmailCategory,
   EmailTemplateOverride,
 } from '../types/store';
+import { OFFICIAL_LOGO_URL, OFFICIAL_PRODUCTION_URL } from './brand';
 
 export interface EmailTemplateDefinition {
   key: string;
@@ -918,6 +919,15 @@ export function renderRoyalThreadsEmail(input: {
           <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;background-color:#121212;border:1px solid ${accent};border-radius:14px;overflow:hidden;">
             <tr>
               <td style="background-color:#080808;padding:30px 32px;text-align:center;border-bottom:1px solid ${accent};">
+                ${
+                  OFFICIAL_LOGO_URL
+                    ? `<img src="${escapeHtml(
+                        /^https?:\/\//i.test(OFFICIAL_LOGO_URL)
+                          ? OFFICIAL_LOGO_URL
+                          : `${OFFICIAL_PRODUCTION_URL}${OFFICIAL_LOGO_URL}`
+                      )}" alt="${safeBrand}" style="height:44px;width:auto;margin:0 auto 12px;display:block;border:0;" />`
+                    : ''
+                }
                 <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:26px;letter-spacing:6px;color:#FFFFFF;font-weight:normal;">
                   ${safeBrand}
                 </p>

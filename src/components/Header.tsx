@@ -186,6 +186,7 @@ export function Header({
               </button>
               <RoyalThreadsLogo
                 compact={scrolled}
+                showSubtitle={!scrolled}
                 onClick={() => navTo({ page: 'home' })}
               />
             </div>

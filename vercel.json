@@ -1,7 +1,51 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/|robots\\.txt|sitemap\\.xml|assets/).*)",
+      "source": "/product/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|Googlebot|Bingbot|Applebot|Embedly|Iframely|SkypeUriPreview|vkShare).*"
+        }
+      ],
+      "destination": "/api/share-meta?path=/product/:id"
+    },
+    {
+      "source": "/shop",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|Googlebot|Bingbot|Applebot|Embedly|Iframely|SkypeUriPreview|vkShare).*"
+        }
+      ],
+      "destination": "/api/share-meta?path=/shop"
+    },
+    {
+      "source": "/(categories|about|contact|privacy|terms|returns)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|Googlebot|Bingbot|Applebot|Embedly|Iframely|SkypeUriPreview|vkShare).*"
+        }
+      ],
+      "destination": "/api/share-meta?path=/$1"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|Googlebot|Bingbot|Applebot|Embedly|Iframely|SkypeUriPreview|vkShare).*"
+        }
+      ],
+      "destination": "/api/share-meta?path=/"
+    },
+    {
+      "source": "/((?!api/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|favicon\\.svg|og-preview\\.jpg|brand/|assets/).*)",
       "destination": "/index.html"
     }
   ],

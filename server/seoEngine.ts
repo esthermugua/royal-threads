@@ -535,12 +535,13 @@ export function injectRouteMetaIntoHtml(
   catalog: PublicSeoCatalog
 ): string {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
-  let title = "ROYAL THREADS — Luxury Men's Fashion House in Kenya";
+  let title = "ROYAL THREADS | Men's Fashion House";
   let description =
-    "Discover premium men's fashion in Kenya at ROYAL THREADS. Shop tailored shirts, formal trousers, suits, blazers, footwear, and menswear essentials in KES.";
+    "Discover premium men's fashion at ROYAL THREADS — your destination for style, confidence and royalty.";
   let robots = 'index, follow';
   let canonicalUrl: string | null = `${baseUrl}${cleanPath}`;
-  let ogImage = `${baseUrl}/src/assets/images/hero_royal_campaign_1797977329487.jpg`;
+  let ogImage = `${baseUrl}/og-preview.jpg`;
+  let ogType = 'website';
 
   if (isPrivatePath(cleanPath)) {
     title = `Secure Portal | ROYAL THREADS`;
@@ -552,13 +553,13 @@ export function injectRouteMetaIntoHtml(
     description =
       "Explore men's clothing categories at ROYAL THREADS Kenya: formal shirts, casual shirts, suits, blazers, trousers, jeans, footwear, and accessories.";
   } else if (cleanPath === '/about') {
-    title = "About ROYAL THREADS | Luxury Men's Fashion Kenya";
+    title = "About ROYAL THREADS | Men's Fashion House";
     description =
       'Learn about ROYAL THREADS — a luxury men’s fashion boutique in Kenya dedicated to confident tailoring, quality essentials, and attentive service.';
   } else if (cleanPath === '/contact') {
     title = 'Contact Us | ROYAL THREADS Kenya';
     description =
-      'Get in touch with ROYAL THREADS for sizing guidance, order inquiries, styling assistance, and customer support across Kenya.';
+      'Get in touch with ROYAL THREADS for sizing guidance, order inquiries, styling assistance, and WhatsApp customer support across Kenya.';
   } else if (cleanPath === '/privacy') {
     title = 'Privacy Policy | ROYAL THREADS';
     description =
@@ -617,6 +618,7 @@ export function injectRouteMetaIntoHtml(
           `${product.name} available at ROYAL THREADS Kenya in ${product.currency}.`,
         158
       );
+      ogType = 'product';
       if (product.imageUrl) {
         ogImage = /^https?:\/\//i.test(product.imageUrl)
           ? product.imageUrl
@@ -625,7 +627,12 @@ export function injectRouteMetaIntoHtml(
     }
   }
 
+  // Strip existing dynamic link-preview tags so we never emit duplicates
   let output = html
+    .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/gi, '')
+    .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>\s*/gi, '')
+    .replace(/<meta\s+property="og:image(?::alt|:width|:height)?"\s+content="[^"]*"\s*\/?>\s*/gi, '')
+    .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>\s*/gi, '')
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlAttr(title)}</title>`)
     .replace(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
@@ -634,6 +641,10 @@ export function injectRouteMetaIntoHtml(
     .replace(
       /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
       `<meta name="robots" content="${escapeHtmlAttr(robots)}" />`
+    )
+    .replace(
+      /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:type" content="${escapeHtmlAttr(ogType)}" />`
     )
     .replace(
       /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
@@ -659,6 +670,11 @@ export function injectRouteMetaIntoHtml(
   }
   if (!isPrivatePath(cleanPath) && ogImage) {
     extraHeadTags.push(`<meta property="og:image" content="${escapeHtmlAttr(ogImage)}" />`);
+    extraHeadTags.push(`<meta property="og:image:alt" content="${escapeHtmlAttr(title)}" />`);
+    if (ogImage.endsWith('/og-preview.jpg')) {
+      extraHeadTags.push(`<meta property="og:image:width" content="1376" />`);
+      extraHeadTags.push(`<meta property="og:image:height" content="768" />`);
+    }
     extraHeadTags.push(`<meta name="twitter:image" content="${escapeHtmlAttr(ogImage)}" />`);
   }
 

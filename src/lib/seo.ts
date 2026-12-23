@@ -9,9 +9,9 @@ import type {
 
 export const BRAND_NAME = 'ROYAL THREADS';
 export const BRAND_SLOGAN = 'Wear Confidence. Wear Royalty.';
-export const DEFAULT_TITLE = "ROYAL THREADS — Luxury Men's Fashion House in Kenya";
+export const DEFAULT_TITLE = "ROYAL THREADS | Men's Fashion House";
 export const DEFAULT_DESCRIPTION =
-  "Discover premium men's fashion in Kenya at ROYAL THREADS. Shop tailored shirts, formal trousers, suits, blazers, footwear, and menswear essentials in KES.";
+  "Discover premium men's fashion at ROYAL THREADS — your destination for style, confidence and royalty.";
 export const DEFAULT_KEYWORDS =
   "ROYAL THREADS, ROYAL THREADS Kenya, men's fashion in Kenya, men's clothing shop in Kenya, tailored suits Kenya, formal shirts Kenya, men's trousers, men's footwear, online boutique Kenya";
 
@@ -260,7 +260,7 @@ export function applySeoMetadata({
   let keywords = DEFAULT_KEYWORDS;
   let canonicalUrl = `${origin}/`;
   let ogType = 'website';
-  let ogImage = toAbsoluteUrl('/src/assets/images/hero_royal_campaign_1797977329487.jpg', origin);
+  let ogImage = toAbsoluteUrl('/og-preview.jpg', origin);
   let robots = 'index, follow';
   const graph: Record<string, unknown>[] = [...baseGraph];
 
@@ -486,6 +486,7 @@ export function applySeoMetadata({
   upsertMeta('property', 'og:url', canonicalUrl);
   if (ogImage) {
     upsertMeta('property', 'og:image', ogImage);
+    upsertMeta('property', 'og:image:alt', title);
   }
 
   // Twitter / X
@@ -499,6 +500,8 @@ export function applySeoMetadata({
   // Optional clean cleanup if private tags aren't needed
   if (!ogImage) {
     removeMeta('property', 'og:image');
+    removeMeta('property', 'og:image:alt');
+    removeMeta('name', 'twitter:image');
   }
 
   upsertJsonLd({

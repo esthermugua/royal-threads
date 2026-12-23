@@ -220,6 +220,7 @@ export function pathToRoute(pathname: string, search: string): PageRoute {
       normalized === 'whatsapp' ||
       normalized === 'finance' ||
       normalized === 'email' ||
+      normalized === 'sharing' ||
       normalized === 'settings' ||
       normalized === 'security'
       ? normalized
