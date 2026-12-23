@@ -90,7 +90,7 @@ export function mapAuthError(error: unknown): string {
     case 'auth/weak-password':
       return 'Please choose a stronger password with at least 8 characters.';
     case 'auth/user-disabled':
-      return 'This account has been disabled. Please contact Royal Threads support.';
+      return 'This account has been disabled. Please contact Premier Collection support.';
     case 'auth/too-many-requests':
       return 'Too many attempts. Please wait a few minutes and try again.';
     case 'auth/network-request-failed':

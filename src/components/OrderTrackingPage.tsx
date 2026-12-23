@@ -83,7 +83,7 @@ export function OrderTrackingPage({
             Track Your Order
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-sm text-white/70">
-            Enter your Royal Threads order number and the WhatsApp phone number provided at
+            Enter your Premier Collection order number and the WhatsApp phone number provided at
             checkout to check live fulfillment progress.
           </p>
         </div>
@@ -151,7 +151,7 @@ export function OrderTrackingPage({
               href={buildWhatsAppChatUrl(
                 whatsappSupport,
                 orderNumber.trim()
-                  ? `Hello ROYAL THREADS Customer Support. I need assistance tracking order ${orderNumber.trim().toUpperCase()}.`
+                  ? `Hello PREMIER COLLECTION Customer Support. I need assistance tracking order ${orderNumber.trim().toUpperCase()}.`
                   : DEFAULT_WHATSAPP_SUPPORT_MESSAGE
               )}
               target="_blank"
@@ -241,7 +241,7 @@ export function OrderTrackingPage({
               <a
                 href={buildWhatsAppChatUrl(
                   whatsappSupport,
-                  `Hello ROYAL THREADS Customer Support. I need assistance with my order ${result.orderNumber}.`
+                  `Hello PREMIER COLLECTION Customer Support. I need assistance with my order ${result.orderNumber}.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

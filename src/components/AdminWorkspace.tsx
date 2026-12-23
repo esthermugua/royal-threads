@@ -106,6 +106,7 @@ import {
   OFFICIAL_WHATSAPP_NUMBER,
 } from '../lib/validation';
 import { RoyalThreadsLogo } from './RoyalThreadsLogo';
+import { WorkplaceWatermark } from './WorkplaceWatermark';
 import {
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -270,7 +271,7 @@ export function AdminWorkspace({
   const [promoDays, setPromoDays] = useState('14');
 
   // Store Settings Form
-  const [setBrand, setSetBrand] = useState('ROYAL THREADS');
+  const [setBrand, setSetBrand] = useState('PREMIER COLLECTION');
   const [setEmail, setSetEmail] = useState('concierge@royalthreads.com');
   const [setPhone, setSetPhone] = useState('');
   const [setWhatsapp, setSetWhatsapp] = useState(OFFICIAL_WHATSAPP_NUMBER);
@@ -796,9 +797,9 @@ export function AdminWorkspace({
 
   return (
     <div className="min-h-screen bg-[#F6F5F2] text-[#101010] flex flex-col lg:flex-row print:bg-white">
-      <aside className="lg:w-72 bg-[#080808] text-white shrink-0 flex flex-col border-b lg:border-b-0 lg:border-r border-white/10 print:hidden">
+      <aside className="relative z-20 lg:w-72 bg-[#080808] text-white shrink-0 flex flex-col border-b lg:border-b-0 lg:border-r border-white/10 print:hidden">
         <div className="px-6 py-6 border-b border-white/10">
-          <RoyalThreadsLogo compact onClick={() => onNavigate({ page: 'home' })} />
+          <RoyalThreadsLogo compact showSubtitle onClick={() => onNavigate({ page: 'home' })} />
           <p className="mt-4 text-[11px] tracking-[0.2em] uppercase text-[#D8B66D]">
             Administrator Control Centre
           </p>
@@ -853,7 +854,9 @@ export function AdminWorkspace({
         </div>
       </aside>
 
-      <main className="flex-1 p-6 sm:p-10 lg:p-12 overflow-x-hidden print:p-0">
+      <main className="relative flex-1 p-6 sm:p-10 lg:p-12 overflow-x-hidden print:p-0">
+        <WorkplaceWatermark tone="light" />
+        <div className="relative z-10">
         <div className="pb-6 border-b border-[#101010]/10 mb-8 flex flex-wrap items-center justify-between gap-4 print:hidden">
           <h1 className="font-editorial text-[36px] font-medium">
             {pageTitleMap[activeTab]}
@@ -1538,7 +1541,7 @@ export function AdminWorkspace({
                       <a
                         href={buildWhatsAppChatUrl(
                           selectedOrder.whatsappPhone,
-                          `Hello ${selectedOrder.customerName}, regarding your Royal Threads order ${selectedOrder.orderNumber}:`
+                          `Hello ${selectedOrder.customerName}, regarding your Premier Collection order ${selectedOrder.orderNumber}:`
                         )}
                         target="_blank"
                         rel="noreferrer"
@@ -2104,11 +2107,11 @@ export function AdminWorkspace({
             account={account}
             prefillTo={lastInviteMeta?.email || ''}
             prefillSubject={
-              lastInviteMeta ? 'Your Royal Threads Staff Invitation' : ''
+              lastInviteMeta ? 'Your Premier Collection Staff Invitation' : ''
             }
             prefillBody={
               lastInviteMeta
-                ? `Hello ${lastInviteMeta.name},\n\nYou have been invited to join the Royal Threads ${lastInviteMeta.dept} team. Use the button below to activate your staff account and set your password. This invitation link is single-use and time-limited.`
+                ? `Hello ${lastInviteMeta.name},\n\nYou have been invited to join the Premier Collection ${lastInviteMeta.dept} team. Use the button below to activate your staff account and set your password. This invitation link is single-use and time-limited.`
                 : ''
             }
             prefillCtaUrl={lastInviteMeta?.url || ''}
@@ -2236,6 +2239,7 @@ export function AdminWorkspace({
             showNotice={showNotice}
           />
         )}
+        </div>
       </main>
     </div>
   );

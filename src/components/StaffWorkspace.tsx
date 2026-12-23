@@ -44,6 +44,7 @@ import { getCategoryLabel } from '../lib/assets';
 import { formatDateTime, todayIsoDate, toMillis } from '../lib/exportUtils';
 import { formatMoney } from '../lib/validation';
 import { RoyalThreadsLogo } from './RoyalThreadsLogo';
+import { WorkplaceWatermark } from './WorkplaceWatermark';
 import { WalkInSaleForm } from './boutique/WalkInSaleForm';
 import { StockRequestsPanel } from './boutique/StockRequestsPanel';
 import {
@@ -576,7 +577,7 @@ export function StaffWorkspace({
               onClick={() => handleSelectNav('dashboard')}
               className="text-left cursor-pointer"
             >
-              <RoyalThreadsLogo compact />
+              <RoyalThreadsLogo compact showSubtitle />
               <p className="text-[9px] uppercase tracking-[0.26em] text-[#D8B66D] mt-1">
                 Staff Workplace
               </p>
@@ -586,9 +587,9 @@ export function StaffWorkspace({
               type="button"
               onClick={() => handleSelectNav('dashboard')}
               className="mx-auto w-9 h-9 rounded-[12px] border border-[#D8B66D]/50 bg-[#D8B66D]/10 text-[#E8D097] font-serif text-sm cursor-pointer"
-              title="Royal Threads Staff"
+              title="Premier Collection Staff"
             >
-              RT
+              PC
             </button>
           )}
           <button
@@ -656,7 +657,8 @@ export function StaffWorkspace({
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="relative flex-1 min-w-0 flex flex-col">
+        <WorkplaceWatermark tone="dark" />
         {/* Top Welcome / Utility Header */}
         <header className="sticky top-0 z-30 h-20 bg-[#0C0C0C]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
@@ -728,7 +730,7 @@ export function StaffWorkspace({
         </header>
 
         {/* Active Section Body */}
-        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <main className="relative z-10 flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
           {loading && effectiveTab === 'dashboard' && (
             <p className="text-xs uppercase tracking-[0.22em] text-[#D8B66D]">
               Loading live boutique data...
@@ -742,7 +744,7 @@ export function StaffWorkspace({
               <div className="rounded-[24px] border border-[#D8B66D]/35 bg-gradient-to-r from-[#1A160D] via-[#121212] to-[#121212] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.26em] text-[#D8B66D]">
-                    Royal Threads · Wear Confidence. Wear Royalty.
+                    Premier Collection · Style. Quality. Confidence.
                   </p>
                   <h2 className="mt-2 font-serif text-2xl sm:text-3xl text-white">
                     Ready to assist our next client?

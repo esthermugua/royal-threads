@@ -246,7 +246,7 @@ export function mergeCategoriesWithDefaults(
     bySlug.set(cat.slug, {
       slug: cat.slug,
       title: cat.name,
-      subtitle: cat.subtitle || fallbackDef?.subtitle || 'Curated Royal Threads selection',
+      subtitle: cat.subtitle || fallbackDef?.subtitle || 'Curated Premier Collection selection',
       imageUrl: resolvedImage,
       featuredPhoto: Boolean(resolvedImage),
       variationType: cat.variationType || fallbackDef?.variationType || 'clothing',

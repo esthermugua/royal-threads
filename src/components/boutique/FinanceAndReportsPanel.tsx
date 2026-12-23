@@ -829,7 +829,7 @@ export const FinanceAndReportsPanel: React.FC<FinanceAndReportsPanelProps> = ({
         <div className="rounded-lg border border-white/10 bg-[#121212] p-5 print:border-0 print:bg-white print:text-black">
           <div className="mb-4 border-b border-white/10 pb-3 print:border-black/20">
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#D8B66D] print:text-black">
-              ROYAL THREADS — Printable Report
+              PREMIER COLLECTION — Printable Report
             </p>
             <h3 className="mt-1 font-serif text-xl font-medium text-white print:text-black">
               {REPORT_LABELS[reportKey]}

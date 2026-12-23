@@ -100,7 +100,7 @@ export function buildWhatsAppChatUrl(
 export const OFFICIAL_WHATSAPP_NUMBER = '+254729445172';
 export const OFFICIAL_WHATSAPP_DISPLAY = '+254 729 445 172';
 export const DEFAULT_WHATSAPP_SUPPORT_MESSAGE =
-  'Hello ROYAL THREADS Customer Support. I need assistance.';
+  'Hello PREMIER COLLECTION Customer Support. I need assistance.';
 
 export function resolveSupportWhatsAppNumber(configured?: string | null): string {
   const cleaned = (configured || '').trim();

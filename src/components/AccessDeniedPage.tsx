@@ -44,7 +44,7 @@ export function AccessDeniedPage({
           </h1>
           <p className="mt-4 text-sm text-white/75 leading-relaxed">
             {reason ||
-              'You do not have permission to access the Royal Threads Administrator Workplace. This control centre is exclusively restricted to the authorised Super Administrator account.'}
+              'You do not have permission to access the Premier Collection Administrator Workplace. This control centre is exclusively restricted to the authorised Super Administrator account.'}
           </p>
           {email && (
             <p className="mt-4 rounded-[15px] border border-white/10 bg-[#080808] px-4 py-2.5 text-xs text-white/65">

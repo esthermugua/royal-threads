@@ -509,7 +509,7 @@ export async function approveStaffApplication(input: {
     department: application.department,
     message:
       input.decisionMessage?.trim() ||
-      `Your ROYAL THREADS staff application (${application.referenceCode}) has been approved. Complete account activation at: ${activationUrl}`,
+      `Your PREMIER COLLECTION staff application (${application.referenceCode}) has been approved. Complete account activation at: ${activationUrl}`,
   });
 
   return {
@@ -568,7 +568,7 @@ export async function rejectStaffApplication(input: {
     variables: {
       name: application.fullName,
       referenceCode: application.referenceCode,
-      details: input.decisionMessage?.trim() || 'We appreciate your interest in joining ROYAL THREADS.',
+      details: input.decisionMessage?.trim() || 'We appreciate your interest in joining PREMIER COLLECTION.',
       actionUrl: window.location.origin,
     },
     relatedRef: `rejected_${application.referenceCode}`,
@@ -582,7 +582,7 @@ export async function rejectStaffApplication(input: {
     department: application.department,
     message:
       input.decisionMessage?.trim() ||
-      `Thank you for applying to ROYAL THREADS (${application.referenceCode}). At this time we are unable to proceed with your application.`,
+      `Thank you for applying to PREMIER COLLECTION (${application.referenceCode}). At this time we are unable to proceed with your application.`,
   });
 
   return {

@@ -29,7 +29,7 @@ export function CartPage({
     <main className="min-h-[70vh] bg-[#F6F5F2] text-[#101010] py-12 lg:py-20">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
         <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#9A7A35] mb-2">
-          ROYAL THREADS
+          PREMIER COLLECTION
         </p>
         <h1 className="font-editorial text-[38px] sm:text-[48px] font-medium leading-tight mb-8">
           Shopping Cart

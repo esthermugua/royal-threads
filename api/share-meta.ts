@@ -26,10 +26,10 @@ type VercelReq = IncomingMessage & {
   query?: Record<string, string | string[] | undefined>;
 };
 
-const DEFAULT_TITLE = "ROYAL THREADS | Men's Fashion House";
+const DEFAULT_TITLE = "PREMIER COLLECTION | Men's Fashion Store";
 const DEFAULT_DESCRIPTION =
-  "Discover premium men's fashion at ROYAL THREADS — your destination for style, confidence and royalty.";
-const BRAND_NAME = 'ROYAL THREADS';
+  "PREMIER COLLECTION — men's fashion store for everyday and formal style. Quality clothing, footwear, and accessories. Style. Quality. Confidence.";
+const BRAND_NAME = 'PREMIER COLLECTION';
 const DEFAULT_OG_IMAGE_PATH = '/og-preview.jpg';
 
 const PRIVATE_PREFIXES = [
@@ -233,31 +233,31 @@ export default async function handler(req: VercelReq, res: ServerResponse) {
 
   if (isPrivatePath(cleanPath)) {
     title = `Secure Portal | ${BRAND_NAME}`;
-    description = 'Private portal for ROYAL THREADS accounts and boutique operations.';
+    description = 'Private portal for PREMIER COLLECTION accounts and store operations.';
     robots = 'noindex, nofollow, noarchive';
     canonicalUrl = null;
     ogImage = null;
   } else if (cleanPath === '/categories') {
     title = `Men's Fashion Categories | ${BRAND_NAME}`;
     description =
-      "Explore men's clothing categories at ROYAL THREADS Kenya: formal shirts, casual shirts, suits, blazers, trousers, jeans, footwear, and accessories.";
+      "Explore t-shirts, polo shirts, shirts, jeans, trousers, hoodies, jackets, sneakers, shoes, sandals, watches, belts, wallets, bags, caps, and more at PREMIER COLLECTION.";
   } else if (cleanPath === '/about') {
-    title = `About ${BRAND_NAME} | Men's Fashion House`;
+    title = `About ${BRAND_NAME} | Men's Fashion Store`;
     description =
-      'Learn about ROYAL THREADS — a luxury men’s fashion house in Kenya dedicated to confident tailoring, quality essentials, and attentive service.';
+      'Learn about PREMIER COLLECTION — a complete men’s fashion store for everyday and formal style. Style. Quality. Confidence.';
   } else if (cleanPath === '/contact') {
     title = `Contact Us | ${BRAND_NAME}`;
     description =
-      'Contact ROYAL THREADS for sizing guidance, order inquiries, styling assistance, and WhatsApp customer support across Kenya.';
+      'Contact PREMIER COLLECTION for sizing guidance, order inquiries, availability checks, and WhatsApp customer support.';
   } else if (cleanPath === '/privacy') {
     title = `Privacy Policy | ${BRAND_NAME}`;
-    description = 'Read how ROYAL THREADS protects customer data, account security, and order details.';
+    description = 'Read how PREMIER COLLECTION protects customer data, account security, and order details.';
   } else if (cleanPath === '/terms') {
     title = `Terms & Conditions | ${BRAND_NAME}`;
-    description = 'Review the terms and conditions for browsing and ordering from ROYAL THREADS.';
+    description = 'Review the terms and conditions for browsing and ordering from PREMIER COLLECTION.';
   } else if (cleanPath === '/returns') {
     title = `Returns & Refunds | ${BRAND_NAME}`;
-    description = 'Understand the ROYAL THREADS return, exchange, and refund process for unworn menswear.';
+    description = 'Understand the PREMIER COLLECTION return, exchange, and refund process for unworn menswear, footwear, and accessories.';
   } else if (cleanPath === '/shop') {
     const qs = new URLSearchParams();
     if (categoryParam) qs.set('category', categoryParam);
@@ -277,7 +277,7 @@ export default async function handler(req: VercelReq, res: ServerResponse) {
       const label = brandParam.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
       title = `${label} | ${BRAND_NAME}`;
       description = truncateText(
-        `Explore ${label} men's clothing and accessories at ${BRAND_NAME} Kenya.`,
+        `Explore ${label} men's clothing, footwear, and accessories at ${BRAND_NAME}.`,
         158
       );
     } else {
@@ -289,7 +289,7 @@ export default async function handler(req: VercelReq, res: ServerResponse) {
     const product = productId ? await fetchPublishedProduct(productId) : null;
     if (!product) {
       title = `Product Unavailable | ${BRAND_NAME}`;
-      description = 'This product is currently unavailable or unpublished at ROYAL THREADS.';
+      description = 'This product is currently unavailable or unpublished at PREMIER COLLECTION.';
       robots = 'noindex, follow';
       canonicalUrl = `${baseUrl}/shop`;
     } else {
@@ -338,7 +338,7 @@ export default async function handler(req: VercelReq, res: ServerResponse) {
   </head>
   <body style="background:#080808;color:#FFFFFF;font-family:Inter,Arial,sans-serif;padding:40px;text-align:center;">
     <h1 style="font-family:Georgia,serif;letter-spacing:0.15em;">${escapeHtml(BRAND_NAME)}</h1>
-    <p style="color:#D8B66D;text-transform:uppercase;letter-spacing:0.2em;font-size:12px;">Men's Fashion House</p>
+    <p style="color:#D8B66D;text-transform:uppercase;letter-spacing:0.2em;font-size:12px;">Men's Fashion Store</p>
     <p style="max-width:520px;margin:16px auto;color:#D4D0C7;line-height:1.6;">${escapeHtml(description)}</p>
     ${canonicalUrl ? `<p><a href="${escapeHtml(canonicalUrl)}" style="color:#D8B66D;">Visit ${escapeHtml(BRAND_NAME)}</a></p>` : ''}
   </body>

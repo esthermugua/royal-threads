@@ -56,7 +56,7 @@ export function SearchOverlay({
       className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex flex-col"
       role="dialog"
       aria-modal="true"
-      aria-label="Search Royal Threads"
+      aria-label="Search Premier Collection"
     >
       <div className="bg-[#0E0E0E] rounded-b-[28px] border-b border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.65)] px-6 lg:px-12 py-8">
         <div className="max-w-4xl mx-auto">

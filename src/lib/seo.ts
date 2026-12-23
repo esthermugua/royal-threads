@@ -7,13 +7,13 @@ import type {
   StoreSettings,
 } from '../types/store';
 
-export const BRAND_NAME = 'ROYAL THREADS';
-export const BRAND_SLOGAN = 'Wear Confidence. Wear Royalty.';
-export const DEFAULT_TITLE = "ROYAL THREADS | Men's Fashion House";
+export const BRAND_NAME = 'PREMIER COLLECTION';
+export const BRAND_SLOGAN = 'Style. Quality. Confidence.';
+export const DEFAULT_TITLE = "PREMIER COLLECTION | Men's Fashion Store";
 export const DEFAULT_DESCRIPTION =
-  "Discover premium men's fashion at ROYAL THREADS — your destination for style, confidence and royalty.";
+  "PREMIER COLLECTION — men's fashion store for everyday and formal style. Quality clothing, footwear, and accessories. Style. Quality. Confidence.";
 export const DEFAULT_KEYWORDS =
-  "ROYAL THREADS, ROYAL THREADS Kenya, men's fashion in Kenya, men's clothing shop in Kenya, tailored suits Kenya, formal shirts Kenya, men's trousers, men's footwear, online boutique Kenya";
+  "PREMIER COLLECTION, PREMIER COLLECTION Kenya, men's fashion store, men's clothing Kenya, t-shirts, polo shirts, shirts, jeans, trousers, hoodies, sweaters, jackets, coats, sneakers, formal shoes, casual shoes, sandals, watches, belts, wallets, bags, caps, socks, men's accessories";
 
 const JSONLD_SCRIPT_ID = 'rt-structured-data';
 
@@ -149,7 +149,7 @@ function buildBaseGraph(origin: string, settings: StoreSettings | null): Record<
     '@type': ['Organization', 'OnlineStore'],
     '@id': `${origin}/#organization`,
     name: BRAND_NAME,
-    alternateName: 'Royal Threads Kenya',
+    alternateName: 'Premier Collection Kenya',
     slogan: BRAND_SLOGAN,
     url: `${origin}/`,
     areaServed: {
@@ -271,7 +271,7 @@ export function applySeoMetadata({
   } else if (route.page === 'categories') {
     title = `Men's Fashion Categories | ${BRAND_NAME}`;
     description =
-      "Explore men's clothing categories at ROYAL THREADS Kenya: formal shirts, casual shirts, suits, blazers, trousers, jeans, sneakers, formal shoes, and accessories.";
+      "Explore men's fashion categories at PREMIER COLLECTION: t-shirts, polo shirts, shirts, jeans, trousers, hoodies, jackets, sneakers, formal & casual shoes, sandals, watches, belts, wallets, bags, caps, and accessories.";
     canonicalUrl = `${origin}/categories`;
     graph.push(
       buildBreadcrumbList([
@@ -322,29 +322,29 @@ export function applySeoMetadata({
       }
       crumbs.push({ name: brandLabel, url: canonicalUrl });
     } else if (route.collection === 'royal-collection') {
-      title = `The Royal Collection | ${BRAND_NAME} Kenya`;
+      title = `The Premier Collection | ${BRAND_NAME}`;
       description =
-        "Signature menswear from The Royal Collection at ROYAL THREADS Kenya. Refined tailoring, elevated essentials, and transparent KES pricing.";
-      crumbs.push({ name: 'The Royal Collection', url: canonicalUrl });
+        "Featured everyday and formal men's pieces from PREMIER COLLECTION with transparent KES pricing.";
+      crumbs.push({ name: 'The Premier Collection', url: canonicalUrl });
     } else if (route.filter === 'new') {
       title = `New Arrivals — Men's Fashion | ${BRAND_NAME}`;
       description =
-        "Discover the latest men's fashion arrivals at ROYAL THREADS Kenya. Fresh shirts, trousers, suits, outerwear, and footwear with live stock availability.";
+        "Discover the latest arrivals at PREMIER COLLECTION — t-shirts, shirts, jeans, trousers, hoodies, jackets, sneakers, shoes, and accessories.";
       crumbs.push({ name: 'New Arrivals', url: canonicalUrl });
     } else if (route.filter === 'offers') {
       title = `Special Offers & Promotions | ${BRAND_NAME}`;
       description =
-        "Browse approved seasonal offers and discounted men's fashion pieces available at ROYAL THREADS Kenya.";
+        "Browse approved seasonal offers and discounted men's fashion pieces available at PREMIER COLLECTION.";
       crumbs.push({ name: 'Special Offers', url: canonicalUrl });
     } else if (route.filter === 'bestsellers') {
       title = `Best Sellers — Men's Clothing | ${BRAND_NAME}`;
       description =
-        "Shop customer-favourite men's fashion pieces at ROYAL THREADS Kenya, updated directly from live boutique orders.";
+        "Shop customer-favourite men's clothing, footwear, and accessories at PREMIER COLLECTION, updated from live orders.";
       crumbs.push({ name: 'Best Sellers', url: canonicalUrl });
     } else {
       title = `Shop Men's Fashion in Kenya | ${BRAND_NAME}`;
       description =
-        "Browse the full ROYAL THREADS marketplace for men's shirts, suits, blazers, trousers, jeans, sneakers, formal shoes, and accessories in Kenya.";
+        "Browse PREMIER COLLECTION for t-shirts, polo shirts, shirts, jeans, trousers, hoodies, jackets, sneakers, shoes, sandals, watches, belts, wallets, bags, caps, and formal wear.";
     }
 
     graph.push(buildBreadcrumbList(crumbs));
@@ -433,9 +433,9 @@ export function applySeoMetadata({
       );
     }
   } else if (route.page === 'about') {
-    title = `About ${BRAND_NAME} | Luxury Men's Fashion Kenya`;
+    title = `About ${BRAND_NAME} | Men's Fashion Store`;
     description =
-      'Learn about ROYAL THREADS — a modern luxury men’s fashion boutique in Kenya dedicated to confident tailoring, quality essentials, and attentive service.';
+      'Learn about PREMIER COLLECTION — a complete men’s fashion store for everyday and formal style. Style. Quality. Confidence.';
     canonicalUrl = `${origin}/about`;
     graph.push(
       buildBreadcrumbList([
@@ -446,7 +446,7 @@ export function applySeoMetadata({
   } else if (route.page === 'contact') {
     title = `Contact Us | ${BRAND_NAME} Kenya`;
     description =
-      'Get in touch with ROYAL THREADS for sizing guidance, order inquiries, styling assistance, and customer support across Kenya.';
+      'Get in touch with PREMIER COLLECTION for sizing guidance, order inquiries, availability checks, and WhatsApp customer support across Kenya.';
     canonicalUrl = `${origin}/contact`;
     graph.push(
       buildBreadcrumbList([
@@ -457,17 +457,17 @@ export function applySeoMetadata({
   } else if (route.page === 'privacy') {
     title = `Privacy Policy | ${BRAND_NAME}`;
     description =
-      'Read how ROYAL THREADS handles customer data, account security, order details, and optional analytics consent.';
+      'Read how PREMIER COLLECTION handles customer data, account security, order details, and optional analytics consent.';
     canonicalUrl = `${origin}/privacy`;
   } else if (route.page === 'terms') {
     title = `Terms & Conditions | ${BRAND_NAME}`;
     description =
-      'Review the terms and conditions for browsing, purchasing, and maintaining an account with ROYAL THREADS.';
+      'Review the terms and conditions for browsing, purchasing, and maintaining an account with PREMIER COLLECTION.';
     canonicalUrl = `${origin}/terms`;
   } else if (route.page === 'returns') {
     title = `Returns & Refunds | ${BRAND_NAME}`;
     description =
-      'Understand the ROYAL THREADS return, exchange, and refund process for unworn men’s clothing and footwear.';
+      'Understand the PREMIER COLLECTION return, exchange, and refund process for unworn men’s clothing, footwear, and accessories.';
     canonicalUrl = `${origin}/returns`;
   }
 

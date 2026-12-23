@@ -830,7 +830,7 @@ export const FIELD_LIMITS = {
 export const EMAIL_REGEX = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 // ---------------------------------------------------------------------------
-// Centralized ROYAL THREADS Email System Types
+// Centralized PREMIER COLLECTION Email System Types
 // ---------------------------------------------------------------------------
 export type EmailAccountType = 'customer' | 'staff' | 'admin';
 

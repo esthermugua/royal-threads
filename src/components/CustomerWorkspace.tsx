@@ -31,6 +31,7 @@ import {
 } from '../lib/validation';
 import { OrderProgressTracker } from './OrderProgressTracker';
 import { RoyalThreadsLogo } from './RoyalThreadsLogo';
+import { WorkplaceWatermark } from './WorkplaceWatermark';
 import { WhatsAppIcon } from './WhatsAppSupport';
 import {
   ORDER_STATUS_LABELS,
@@ -195,9 +196,9 @@ export function CustomerWorkspace({
   return (
     <div className="min-h-screen bg-[#F6F5F2] text-[#101010] flex flex-col lg:flex-row">
       {/* Sidebar */}
-      <aside className="lg:w-72 bg-[#080808] text-white shrink-0 flex flex-col border-b lg:border-b-0 lg:border-r border-white/10">
+      <aside className="relative z-20 lg:w-72 bg-[#080808] text-white shrink-0 flex flex-col border-b lg:border-b-0 lg:border-r border-white/10">
         <div className="px-6 py-6 border-b border-white/10">
-          <RoyalThreadsLogo compact onClick={() => onNavigate({ page: 'home' })} />
+          <RoyalThreadsLogo compact showSubtitle onClick={() => onNavigate({ page: 'home' })} />
           <p className="mt-4 text-[11px] tracking-[0.2em] uppercase text-[#D8B66D]">
             Customer Account
           </p>
@@ -258,7 +259,9 @@ export function CustomerWorkspace({
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-6 sm:p-10 lg:p-12 max-w-[1100px]">
+      <main className="relative flex-1 p-6 sm:p-10 lg:p-12 max-w-[1100px]">
+        <WorkplaceWatermark tone="light" />
+        <div className="relative z-10">
         <div className="flex items-center justify-between gap-4 pb-6 border-b border-[#101010]/10 mb-8">
           <div>
             <h1 className="font-editorial text-[36px] font-medium capitalize">
@@ -321,7 +324,7 @@ export function CustomerWorkspace({
             <div className="rounded-[24px] bg-white border border-[#101010]/8 p-8 shadow-[0_8px_24px_rgba(0,0,0,0.03)]">
               <h2 className="font-editorial text-2xl mb-3">Share a Boutique Review</h2>
               <p className="text-sm text-[#666666] mb-6">
-                Feedback is reviewed by our team before appearing publicly on Royal Threads.
+                Feedback is reviewed by our team before appearing publicly on Premier Collection.
               </p>
               {reviewMsg && (
                 <p className={`mb-4 rounded-[18px] text-xs px-4 py-3 border ${reviewMsg.type === 'ok' ? 'border-[#6D8B5E]/35 bg-[#F4F8F2] text-[#2F5327]' : 'border-[#A84444]/30 bg-[#FBF4F4] text-[#7F2C2C]'}`}>
@@ -352,7 +355,7 @@ export function CustomerWorkspace({
                   rows={3}
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
-                  placeholder="Share your experience with Royal Threads..."
+                  placeholder="Share your experience with Premier Collection..."
                   className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
                 />
                 <button
@@ -520,6 +523,7 @@ export function CustomerWorkspace({
             </button>
           </form>
         )}
+        </div>
       </main>
     </div>
   );

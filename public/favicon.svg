@@ -1,13 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#080808" />
-  <path
-    d="M12 43L17 21L26.5 31L32 16L37.5 31L47 21L52 43H12Z"
-    stroke="#D8B66D"
-    stroke-width="2.6"
-    stroke-linejoin="round"
-  />
-  <line x1="12" y1="49" x2="52" y2="49" stroke="#D8B66D" stroke-width="2.6" stroke-linecap="round" />
-  <circle cx="32" cy="12.5" r="2.4" fill="#D8B66D" />
-  <circle cx="16.2" cy="18" r="1.9" fill="#D8B66D" />
-  <circle cx="47.8" cy="18" r="1.9" fill="#D8B66D" />
+  <rect width="64" height="64" rx="12" fill="#080808" />
+  <rect x="6" y="6" width="52" height="52" rx="8" stroke="#D8B66D" stroke-width="2" />
+  <text x="32" y="40" text-anchor="middle" fill="#D8B66D" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" letter-spacing="2">PC</text>
 </svg>

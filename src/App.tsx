@@ -866,7 +866,7 @@ function RoyalThreadsApp() {
           <PolicyPage
             title="Privacy Policy"
             paragraphs={[
-              'Royal Threads collects only the information necessary to provide customer accounts, process orders, answer support inquiries, and deliver newsletter updates requested by subscribers.',
+              'Premier Collection collects only the information necessary to provide customer accounts, process orders, answer support inquiries, and deliver newsletter updates requested by subscribers.',
               'Account records and contact inquiries are isolated per authorized role using Firebase Authentication and Firestore Security Rules. We never sell personal information to third parties.',
               'To request account updates or removal of your personal details, please reach out through our Contact Us page.',
             ]}
@@ -877,8 +877,8 @@ function RoyalThreadsApp() {
           <PolicyPage
             title="Terms & Conditions"
             paragraphs={[
-              'All prices, stock availability, and promotional offers shown on Royal Threads reflect live published catalogue records at the time of browsing.',
-              'Customers agree to provide accurate account and delivery information. Royal Threads reserves the right to suspend accounts involved in unauthorized access or fraudulent activity.',
+              'All prices, stock availability, and promotional offers shown on Premier Collection reflect live published catalogue records at the time of browsing.',
+              'Customers agree to provide accurate account and delivery information. Premier Collection reserves the right to suspend accounts involved in unauthorized access or fraudulent activity.',
               'Public registration grants customer access only. Staff and administrator accounts are provisioned exclusively through protected authorization processes.',
             ]}
           />

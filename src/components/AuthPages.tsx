@@ -50,7 +50,7 @@ function AuthSplitShell({
         {!imgFailed ? (
           <img
             src={CAMPAIGN_IMAGES.hero}
-            alt="Royal Threads men's tailoring campaign"
+            alt="Premier Collection men's tailoring campaign"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
             className="absolute inset-0 w-full h-full object-cover object-[74%_20%] opacity-55"
@@ -77,7 +77,7 @@ function AuthSplitShell({
 
         <div className="relative z-10 hidden lg:block max-w-md py-12">
           <p className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#D8B66D] mb-4">
-            Men&apos;s Fashion House
+            Men&apos;s Fashion Store
           </p>
           <h2 className="font-editorial text-[52px] font-medium leading-[1.06] text-white">
             Own Your Style.
@@ -87,14 +87,14 @@ function AuthSplitShell({
             designed for confident everyday and formal presence.
           </p>
           <p className="mt-8 pt-6 border-t border-white/15 font-editorial italic text-xl text-[#D8B66D]">
-            Wear Confidence. Wear Royalty.
+            Style. Quality. Confidence.
           </p>
         </div>
 
         <div className="relative z-10 lg:hidden pt-10">
           <p className="font-editorial text-3xl text-white">Own Your Style.</p>
           <p className="mt-1 font-editorial italic text-base text-[#D8B66D]">
-            Wear Confidence. Wear Royalty.
+            Style. Quality. Confidence.
           </p>
         </div>
       </div>
@@ -245,15 +245,15 @@ export function LoginPage({
     } catch (err) {
       if (err instanceof Error && err.message === 'ACCOUNT_SUSPENDED') {
         setErrorMsg(
-          'Your account is currently suspended. Please contact Royal Threads support.'
+          'Your account is currently suspended. Please contact Premier Collection support.'
         );
       } else if (err instanceof Error && err.message === 'ACCOUNT_DISABLED') {
         setErrorMsg(
-          'Your account has been disabled. Please contact Royal Threads support.'
+          'Your account has been disabled. Please contact Premier Collection support.'
         );
       } else if (err instanceof Error && err.message === 'NO_ROLE_ASSIGNED') {
         setErrorMsg(
-          'Your sign-in succeeded, but no active Royal Threads account profile was found. Please register or contact support.'
+          'Your sign-in succeeded, but no active Premier Collection account profile was found. Please register or contact support.'
         );
       } else {
         setErrorMsg(mapAuthError(err));
@@ -266,13 +266,13 @@ export function LoginPage({
   return (
     <AuthSplitShell onNavigate={onNavigate}>
       <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#9A7A35] mb-2">
-        Royal Threads
+        Premier Collection
       </p>
       <h1 className="font-editorial text-[36px] font-medium text-[#101010] leading-tight">
         Welcome Back
       </h1>
       <p className="mt-2 text-sm text-[#666666]">
-        Sign in to continue to your Royal Threads account.
+        Sign in to continue to your Premier Collection account.
       </p>
 
       {errorMsg && (
@@ -485,7 +485,7 @@ export function RegisterPage({
         Customer Account
       </p>
       <h1 className="font-editorial text-[34px] font-medium text-[#101010] leading-tight">
-        Create Your Royal Threads Account
+        Create Your Premier Collection Account
       </h1>
       <p className="mt-2 text-sm text-[#666666]">
         Join our fashion community and discover your signature style.
@@ -726,7 +726,7 @@ export function VerifyEmailPage({
       <p className="mt-3 text-sm text-[#666666] leading-relaxed">
         We have sent a verification link to{' '}
         <span className="font-medium text-[#101010]">{email || 'your registered email address'}</span>.
-        Please verify your email to activate your Royal Threads account.
+        Please verify your email to activate your Premier Collection account.
       </p>
 
       {feedback && (
@@ -1240,7 +1240,7 @@ export function StaffInvitePage({
                 onChange={(e) => setUseExistingAccount(e.target.checked)}
                 className="accent-[#101010]"
               />
-              <span>I already have a Royal Threads account with this email</span>
+              <span>I already have a Premier Collection account with this email</span>
             </label>
           )}
 

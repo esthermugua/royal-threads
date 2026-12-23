@@ -78,11 +78,11 @@ function buildStatusMessage(payload: {
 
   if (payload.status === 'received') {
     return [
-      'ROYAL THREADS',
+      'PREMIER COLLECTION',
       '',
       `Dear ${payload.customerName || 'Customer'},`,
       '',
-      'Thank you for shopping with ROYAL THREADS!',
+      'Thank you for shopping with PREMIER COLLECTION!',
       'Your order has been successfully received.',
       '',
       'ORDER DETAILS',
@@ -94,23 +94,23 @@ function buildStatusMessage(payload: {
       '',
       'Our team will review your order and keep you updated.',
       '',
-      'Thank you for choosing ROYAL THREADS.',
-      'Wear Confidence. Wear Royalty.',
+      'Thank you for choosing PREMIER COLLECTION.',
+      'Style. Quality. Confidence.',
     ]
       .filter((line, idx, arr) => !(line === '' && arr[idx - 1] === ''))
       .join('\n');
   }
 
   return [
-    'ROYAL THREADS — ORDER UPDATE',
+    'PREMIER COLLECTION — ORDER UPDATE',
     '',
     `Dear ${payload.customerName || 'Customer'},`,
     `Your order ${payload.orderNumber} status has been updated to: ${label}.`,
     totalStr ? `Order total: ${totalStr}` : '',
     payload.deliveryLocation ? `Delivery location: ${payload.deliveryLocation}` : '',
     '',
-    'Thank you for choosing ROYAL THREADS.',
-    'Wear Confidence. Wear Royalty.',
+    'Thank you for choosing PREMIER COLLECTION.',
+    'Style. Quality. Confidence.',
   ]
     .filter(Boolean)
     .join('\n');
@@ -351,14 +351,14 @@ app.post('/api/staff-recruitment/notify', async (req: Request, res: Response) =>
     typeof body.message === 'string' ? body.message.slice(0, 600) : '';
 
   const textMap: Record<string, string> = {
-    application_submitted: `ROYAL THREADS ADMIN ALERT\nNew staff application ${ref} received from ${name} for ${dept}. Please review it in the Administrator Workplace.`,
+    application_submitted: `PREMIER COLLECTION ADMIN ALERT\nNew staff application ${ref} received from ${name} for ${dept}. Please review it in the Administrator Workplace.`,
     application_approved:
       customMsg ||
-      `ROYAL THREADS\nHello ${name}, your staff application (${ref}) for ${dept} has been approved. Check your email or contact the administrator for your activation link.`,
+      `PREMIER COLLECTION\nHello ${name}, your staff application (${ref}) for ${dept} has been approved. Check your email or contact the administrator for your activation link.`,
     application_rejected:
       customMsg ||
-      `ROYAL THREADS\nHello ${name}, thank you for applying (${ref}). At this time we are unable to proceed with your application.`,
-    staff_deactivated: `ROYAL THREADS\nHello ${name}, your staff workspace access has been deactivated by the administrator. Historical business records remain preserved.`,
+      `PREMIER COLLECTION\nHello ${name}, thank you for applying (${ref}). At this time we are unable to proceed with your application.`,
+    staff_deactivated: `PREMIER COLLECTION\nHello ${name}, your staff workspace access has been deactivated by the administrator. Historical business records remain preserved.`,
   };
 
   try {
@@ -505,7 +505,7 @@ app.get('/api/admin/verify', async (req: Request, res: Response) => {
     if (identity.email !== AUTHORIZED_ADMIN_EMAIL) {
       res.status(403).json({
         authorized: false,
-        error: 'Access denied. This workspace is restricted to the authorized Royal Threads administrator.',
+        error: 'Access denied. This workspace is restricted to the authorized Premier Collection administrator.',
       });
       return;
     }
@@ -728,7 +728,7 @@ app.post('/api/admin/send-setup-email', async (req: Request, res: Response) => {
       res.status(403).json({
         status: 'forbidden',
         error:
-          'Setup and recovery emails through this endpoint are strictly restricted to the authorized Royal Threads administrator email.',
+          'Setup and recovery emails through this endpoint are strictly restricted to the authorized Premier Collection administrator email.',
       });
       return;
     }
@@ -744,7 +744,7 @@ app.post('/api/admin/send-setup-email', async (req: Request, res: Response) => {
     ) {
       res.status(403).json({
         status: 'forbidden',
-        error: 'Access denied. Only the verified Royal Threads administrator may trigger this action.',
+        error: 'Access denied. Only the verified Premier Collection administrator may trigger this action.',
       });
       return;
     }
@@ -821,7 +821,7 @@ app.post('/api/admin/send-setup-email', async (req: Request, res: Response) => {
 });
 
 // ---------------------------------------------------------------------------
-// Centralized ROYAL THREADS Email System Routes
+// Centralized PREMIER COLLECTION Email System Routes
 // ---------------------------------------------------------------------------
 
 // Honest provider configuration, quotas, and capability status (Admin only)
@@ -1330,7 +1330,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Royal Threads server running on port ${PORT}`);
+    console.log(`Premier Collection server running on port ${PORT}`);
   });
 }
 

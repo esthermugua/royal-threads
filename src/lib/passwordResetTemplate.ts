@@ -3,7 +3,7 @@ export const ROYAL_THREADS_PASSWORD_RESET_HTML = `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Reset Your ROYAL THREADS Password</title>
+    <title>Reset Your PREMIER COLLECTION Password</title>
   </head>
   <body style="margin:0;padding:0;background-color:#080808;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#FFFFFF;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#080808;padding:40px 16px;">
@@ -13,10 +13,10 @@ export const ROYAL_THREADS_PASSWORD_RESET_HTML = `<!doctype html>
             <tr>
               <td style="background-color:#080808;padding:34px 36px;text-align:center;border-bottom:1px solid #D8B66D;">
                 <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:28px;letter-spacing:6px;color:#FFFFFF;font-weight:normal;">
-                  ROYAL THREADS
+                  PREMIER COLLECTION
                 </p>
                 <p style="margin:8px 0 0;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#D8B66D;">
-                  Men&rsquo;s Fashion House &middot; Secure Account Access
+                  Men&rsquo;s Fashion Store &middot; Secure Account Access
                 </p>
               </td>
             </tr>
@@ -32,7 +32,7 @@ export const ROYAL_THREADS_PASSWORD_RESET_HTML = `<!doctype html>
                   Hello,
                 </p>
                 <p style="margin:0 0 24px;font-size:14px;line-height:1.7;color:#D4D4D4;">
-                  We received a request to set up or reset the password for your <strong style="color:#FFFFFF;">ROYAL THREADS</strong> account (<span style="color:#D8B66D;">%EMAIL%</span>). Click the button below to create a strong, private password securely.
+                  We received a request to set up or reset the password for your <strong style="color:#FFFFFF;">PREMIER COLLECTION</strong> account (<span style="color:#D8B66D;">%EMAIL%</span>). Click the button below to create a strong, private password securely.
                 </p>
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0;">
                   <tr>
@@ -52,7 +52,7 @@ export const ROYAL_THREADS_PASSWORD_RESET_HTML = `<!doctype html>
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #2A2A2A;padding-top:20px;">
                   <tr>
                     <td style="padding-top:20px;font-size:12px;line-height:1.65;color:#A8A8A8;">
-                      <strong style="color:#FFFFFF;">Security Notice:</strong> This link is time-limited and single-use. ROYAL THREADS will never send or ask for your password by email, WhatsApp, or phone. If you did not request this email, you may safely ignore it.
+                      <strong style="color:#FFFFFF;">Security Notice:</strong> This link is time-limited and single-use. PREMIER COLLECTION will never send or ask for your password by email, WhatsApp, or phone. If you did not request this email, you may safely ignore it.
                     </td>
                   </tr>
                 </table>
@@ -61,10 +61,10 @@ export const ROYAL_THREADS_PASSWORD_RESET_HTML = `<!doctype html>
             <tr>
               <td style="background-color:#080808;padding:24px 36px;text-align:center;border-top:1px solid #262626;">
                 <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:15px;color:#D8B66D;">
-                  Wear Confidence. Wear Royalty.
+                  Style. Quality. Confidence.
                 </p>
                 <p style="margin:8px 0 0;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#777777;">
-                  &copy; ROYAL THREADS &middot; Automated Security Email
+                  &copy; PREMIER COLLECTION &middot; Automated Security Email
                 </p>
               </td>
             </tr>

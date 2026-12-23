@@ -153,7 +153,7 @@ export function AdminSharingCentrePanel({
         shortLabel: `${new URL(url).host}/categories`,
         title: `Men's Fashion Categories | ${OFFICIAL_BRAND_NAME}`,
         description:
-          "Browse formal shirts, suits, blazers, trousers, jeans, footwear, and accessories at ROYAL THREADS.",
+          "Browse formal shirts, suits, blazers, trousers, jeans, footwear, and accessories at PREMIER COLLECTION.",
         image: `${baseOrigin}${OFFICIAL_OG_IMAGE_PATH}`,
         whatsappText: `Browse men's fashion categories at ${OFFICIAL_BRAND_NAME}:\n${url}`,
       };
@@ -227,10 +227,10 @@ export function AdminSharingCentrePanel({
     if (!qrDataUrl) return;
     const slugName =
       targetType === 'home'
-        ? 'royal-threads-website-qr'
+        ? 'premier-collection-website-qr'
         : targetType === 'product'
-          ? `royal-threads-product-qr`
-          : `royal-threads-${targetType}-qr`;
+          ? `premier-collection-product-qr`
+          : `premier-collection-${targetType}-qr`;
     const link = document.createElement('a');
     link.href = qrDataUrl;
     link.download = `${slugName}.png`;
@@ -264,7 +264,7 @@ export function AdminSharingCentrePanel({
                 the existing crown monogram and campaign hero image as link-preview fallback. Once you
                 upload your exact logo file into{' '}
                 <code className="px-1.5 py-0.5 rounded bg-black/5 font-mono text-[11px]">
-                  /public/brand/royal-threads-logo.png
+                  /public/brand/premier-collection-logo.png
                 </code>
                 , every page, workplace, receipt, favicon, and preview card can switch to your exact
                 unmodified image.
@@ -284,7 +284,7 @@ export function AdminSharingCentrePanel({
                 Website Sharing Centre
               </h2>
               <p className="text-xs text-[#666666] mt-1 max-w-xl">
-                Share the official ROYAL THREADS website, specific published products, or menswear
+                Share the official PREMIER COLLECTION website, specific published products, or menswear
                 categories with automatic link previews and scannable QR codes.
               </p>
             </div>

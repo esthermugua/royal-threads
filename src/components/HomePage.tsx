@@ -113,7 +113,7 @@ export function HomePage({
         {!heroImgFailed ? (
           <img
             src={CAMPAIGN_IMAGES.hero}
-            alt="Gentleman dressed in a tailored black three-piece suit from Royal Threads"
+            alt="Men's fashion look from Premier Collection"
             referrerPolicy="no-referrer"
             onError={() => setHeroImgFailed(true)}
             className="absolute inset-0 w-full h-full object-cover object-[72%_20%] sm:object-right"
@@ -134,13 +134,13 @@ export function HomePage({
         <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-12 py-20 lg:py-28">
           <div className="max-w-2xl">
             <p className="text-[12px] font-medium tracking-[0.26em] uppercase text-[#D8B66D] mb-5">
-              Royal Threads Boutique
+              Premier Collection · Men&apos;s Fashion Store
             </p>
             <h1 className="font-editorial text-[42px] sm:text-[56px] lg:text-[68px] font-medium leading-[1.06] tracking-[0.01em] text-white uppercase">
-              Wear Confidence. Wear Royalty.
+              Style. Quality. Confidence.
             </h1>
             <p className="mt-6 text-[15px] sm:text-[17px] text-[#D8D8D8] leading-relaxed max-w-lg font-normal">
-              Discover fashion that expresses your personality, elegance and confidence.
+              Complete men&apos;s fashion for everyday and formal style — clothing, footwear, and accessories.
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
@@ -296,7 +296,7 @@ export function HomePage({
             {activeBrands.length === 0 ? (
               <div className="rounded-[20px] border border-white/10 bg-[#141414] px-6 py-8 text-center">
                 <p className="text-sm text-[#B8B8B8]">
-                  Brand collections will appear here as labels are added by Royal Threads.
+                  Brand collections will appear here as labels are added by Premier Collection.
                 </p>
               </div>
             ) : (
@@ -394,7 +394,7 @@ export function HomePage({
               <p className="text-sm text-[#666666] max-w-md mx-auto leading-relaxed mb-8">
                 Our catalogue currently holds no published arrivals. Join the
                 newsletter below to receive word as soon as new pieces are added
-                to the boutique.
+                to the store.
               </p>
               <button
                 type="button"
@@ -468,7 +468,7 @@ export function HomePage({
                 Rankings Update With Verified Orders
               </h3>
               <p className="text-sm text-[#9A9A9A] max-w-md mx-auto leading-relaxed">
-                Royal Threads never displays artificial rankings. Once verified
+                Premier Collection never displays artificial rankings. Once verified
                 customer purchases are recorded, our most requested pieces will
                 appear here automatically.
               </p>
@@ -496,7 +496,7 @@ export function HomePage({
         {!featuredImgFailed ? (
           <img
             src={CAMPAIGN_IMAGES.featuredCollection}
-            alt="Royal Threads tailoring gallery with evening jackets, white shirts, and knitwear"
+            alt="Premier Collection menswear gallery with jackets, shirts, trousers, and knitwear"
             referrerPolicy="no-referrer"
             onError={() => setFeaturedImgFailed(true)}
             className="absolute inset-0 w-full h-full object-cover object-center"
@@ -513,13 +513,13 @@ export function HomePage({
         <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 lg:px-12 py-20 lg:py-24">
           <div className="max-w-xl">
             <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#D8B66D] mb-4">
-              Signature Capsule
+              Signature Range
             </p>
             <h2 className="font-editorial text-[38px] sm:text-[52px] font-medium text-white leading-[1.08]">
-              The Royal Collection
+              The Premier Collection
             </h2>
             <p className="mt-5 text-[15px] sm:text-base text-[#D4D4D4] leading-relaxed">
-              Discover timeless pieces that define confidence and individuality.
+              From casual tees, jeans, hoodies, and sneakers to crisp shirts, formal shoes, watches, and suits — built for everyday confidence.
             </p>
             <div className="mt-9">
               <button
@@ -628,19 +628,19 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 7. WHY ROYAL THREADS */}
+      {/* 7. WHY PREMIER COLLECTION */}
       <section className="bg-[#F6F5F2] text-[#101010] py-20 lg:py-24">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#777777] mb-3">
-              The Art of Dressing Well
+              Men&apos;s Fashion Store
             </p>
             <h2 className="font-editorial text-[34px] sm:text-[44px] font-medium text-[#101010] leading-tight">
-              Why Royal Threads
+              Why Premier Collection
             </h2>
             <p className="mt-4 text-[15px] text-[#555555] leading-relaxed">
-              From everyday essentials to exceptional occasions, find your
-              signature look at Royal Threads.
+              From everyday essentials to smart and formal occasions, find your
+              complete look at Premier Collection.
             </p>
           </div>
 
@@ -648,18 +648,18 @@ export function HomePage({
             {[
               {
                 icon: Award,
-                title: 'Premium Style',
-                copy: 'Thoughtful menswear silhouettes shaped for poised everyday wear and formal occasions.',
+                title: 'Complete Wardrobe',
+                copy: 'T-shirts, polos, shirts, jeans, trousers, hoodies, sweaters, jackets, coats, and formal wear.',
               },
               {
                 icon: Shirt,
-                title: 'Quality Selection',
-                copy: 'Focused curation across shirts, trousers, suits, outerwear, knitwear, and footwear.',
+                title: 'Footwear & Accessories',
+                copy: 'Sneakers, formal and casual shoes, sandals, watches, belts, wallets, bags, caps, socks, and underwear.',
               },
               {
                 icon: ShieldCheck,
-                title: 'Customer Satisfaction',
-                copy: 'Clear sizing information, real product details, and responsive direct client support.',
+                title: 'Quality & Confidence',
+                copy: 'Clear sizing information, real product details, and responsive direct WhatsApp support.',
               },
               {
                 icon: Package,
@@ -731,7 +731,7 @@ export function HomePage({
               </h3>
               <p className="text-sm text-[#9A9A9A] max-w-md mx-auto leading-relaxed mb-7">
                 We publish genuine, verified customer feedback only. Sign in to
-                your Royal Threads account if you would like to submit a review
+                your Premier Collection account if you would like to submit a review
                 for verification.
               </p>
               <button
@@ -791,11 +791,11 @@ export function HomePage({
             Private Dispatch
           </p>
           <h2 className="font-editorial text-[34px] sm:text-[46px] font-medium text-white leading-tight">
-            Stay With Royal Threads
+            Stay With Premier Collection
           </h2>
           <p className="mt-4 text-sm sm:text-[15px] text-[#A8A8A8] leading-relaxed">
-            Subscribe to receive early notice of new arrivals, seasonal edits,
-            and approved boutique offers.
+            Subscribe to receive early notice of new arrivals, seasonal drops,
+            and approved store offers.
           </p>
 
           <form
@@ -833,12 +833,12 @@ export function HomePage({
           {newsletterState === 'subscribed' && (
             <p className="mt-4 text-sm text-[#D8B66D] inline-flex items-center gap-2">
               <Check className="w-4 h-4" />
-              <span>Thank you. You are now subscribed to Royal Threads updates.</span>
+              <span>Thank you. You are now subscribed to Premier Collection updates.</span>
             </p>
           )}
           {newsletterState === 'duplicate' && (
             <p className="mt-4 text-sm text-[#E5C98B]">
-              This email address is already subscribed to Royal Threads.
+              This email address is already subscribed to Premier Collection.
             </p>
           )}
           {newsletterState === 'invalid' && (

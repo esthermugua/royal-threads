@@ -60,7 +60,7 @@ export function ProductCard({
         {!imgError && product.imageUrl ? (
           <img
             src={product.imageUrl}
-            alt={`${product.name} — ${getCategoryLabel(product.category)} | ROYAL THREADS`}
+            alt={`${product.name} — ${getCategoryLabel(product.category)} | PREMIER COLLECTION`}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"

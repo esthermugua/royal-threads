@@ -118,8 +118,8 @@ export function buildRoyalThreadsEmailHtml(input: {
           <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #E5E2DC;">
             <tr>
               <td style="background:#080808;padding:28px 32px;text-align:center;border-bottom:2px solid #D8B66D;">
-                <div style="font-family:Georgia,serif;font-size:24px;letter-spacing:0.22em;color:#FFFFFF;font-weight:600;">ROYAL THREADS</div>
-                <div style="font-size:10px;letter-spacing:0.25em;color:#D8B66D;text-transform:uppercase;margin-top:6px;">Men&rsquo;s Fashion House</div>
+                <div style="font-family:Georgia,serif;font-size:24px;letter-spacing:0.22em;color:#FFFFFF;font-weight:600;">PREMIER COLLECTION</div>
+                <div style="font-size:10px;letter-spacing:0.25em;color:#D8B66D;text-transform:uppercase;margin-top:6px;">Men&rsquo;s Fashion Store</div>
               </td>
             </tr>
             <tr>
@@ -132,12 +132,12 @@ export function buildRoyalThreadsEmailHtml(input: {
                     ? `<p style="margin:0 0 24px;"><a href="${escapeHtml(safeUrl)}" style="display:inline-block;padding:13px 26px;background:#D8B66D;color:#080808;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">${safeCta}</a></p>`
                     : ''
                 }
-                <p style="margin:24px 0 0;font-size:12px;color:#777777;font-style:italic;">Wear Confidence. Wear Royalty.</p>
+                <p style="margin:24px 0 0;font-size:12px;color:#777777;font-style:italic;">Style. Quality. Confidence.</p>
               </td>
             </tr>
             <tr>
               <td style="background:#101010;padding:18px 32px;text-align:center;font-size:11px;color:#9A9A9A;">
-                &copy; ${new Date().getFullYear()} Royal Threads. All rights reserved.
+                &copy; ${new Date().getFullYear()} Premier Collection. All rights reserved.
               </td>
             </tr>
           </table>

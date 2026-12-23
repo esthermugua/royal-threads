@@ -485,11 +485,11 @@ export function StaffManagementPanel({
   };
 
   const inviteShareText = createdInvite
-    ? `Hello${createdInvite.name ? ` ${createdInvite.name}` : ''},\n\nYou have been invited to apply for a staff position with ROYAL THREADS (${createdInvite.dept}).\nReference: ${createdInvite.referenceCode}\n\nPlease complete your staff application using this private link:\n${createdInvite.url}\n\nNote: Staff access is granted only after administrator review and approval.\n\nROYAL THREADS — Wear Confidence. Wear Royalty.`
+    ? `Hello${createdInvite.name ? ` ${createdInvite.name}` : ''},\n\nYou have been invited to apply for a staff position with PREMIER COLLECTION (${createdInvite.dept}).\nReference: ${createdInvite.referenceCode}\n\nPlease complete your staff application using this private link:\n${createdInvite.url}\n\nNote: Staff access is granted only after administrator review and approval.\n\nPREMIER COLLECTION — Style. Quality. Confidence.`
     : '';
 
   const activationShareText = issuedActivation
-    ? `Hello ${issuedActivation.name},\n\nCongratulations! Your ROYAL THREADS staff application (${issuedActivation.appRef}) for ${issuedActivation.dept} has been approved.\n\nPlease activate your Staff Workplace account using this one-time link:\n${issuedActivation.url}\n\nROYAL THREADS — Wear Confidence. Wear Royalty.`
+    ? `Hello ${issuedActivation.name},\n\nCongratulations! Your PREMIER COLLECTION staff application (${issuedActivation.appRef}) for ${issuedActivation.dept} has been approved.\n\nPlease activate your Staff Workplace account using this one-time link:\n${issuedActivation.url}\n\nPREMIER COLLECTION — Style. Quality. Confidence.`
     : '';
 
   const kpiCards: { id: SectionTab; label: string; count: number; accent?: boolean }[] = [
@@ -629,7 +629,7 @@ export function StaffManagementPanel({
             <a
               href={buildMailtoShareUrl(
                 issuedActivation.email,
-                `ROYAL THREADS Staff Approval (${issuedActivation.appRef})`,
+                `PREMIER COLLECTION Staff Approval (${issuedActivation.appRef})`,
                 activationShareText
               )}
               className="rounded-full px-4 py-2 bg-[#D8B66D] text-[#080808] text-xs font-semibold inline-flex items-center gap-1.5"
@@ -858,7 +858,7 @@ export function StaffManagementPanel({
                 <a
                   href={buildMailtoShareUrl(
                     createdInvite.email,
-                    `ROYAL THREADS Staff Application Invitation (${createdInvite.referenceCode})`,
+                    `PREMIER COLLECTION Staff Application Invitation (${createdInvite.referenceCode})`,
                     inviteShareText
                   )}
                   onClick={() => {

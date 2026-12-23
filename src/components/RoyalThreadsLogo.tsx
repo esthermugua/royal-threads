@@ -21,6 +21,7 @@ export function RoyalThreadsLogo({
 }: RoyalThreadsLogoProps) {
   const textColor = tone === 'dark' ? 'text-[#080808]' : 'text-white';
   const subtitleColor = tone === 'dark' ? 'text-[#8C6D2F]' : 'text-[#D8B66D]';
+  const dividerColor = tone === 'dark' ? 'bg-[#8C6D2F]/60' : 'bg-[#D8B66D]/70';
 
   const content = (
     <span className={`inline-flex items-center gap-3 select-none whitespace-nowrap shrink-0 ${className}`}>
@@ -33,40 +34,33 @@ export function RoyalThreadsLogo({
           }`}
         />
       ) : (
-        <svg
-          width={compact ? 26 : 32}
-          height={compact ? 26 : 32}
-          viewBox="0 0 36 36"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
+        <span
           aria-hidden="true"
-          className="shrink-0"
+          className={`inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-sm border ${
+            tone === 'dark'
+              ? 'border-[#8C6D2F] text-[#8C6D2F]'
+              : 'border-[#D8B66D]/80 text-[#D8B66D]'
+          } font-editorial text-xs font-semibold tracking-wider shrink-0`}
         >
-          <path
-            d="M6 25L9 12L14.5 18L18 9L21.5 18L27 12L30 25H6Z"
-            stroke="#D8B66D"
-            strokeWidth="1.4"
-            strokeLinejoin="round"
-          />
-          <line x1="6" y1="28.5" x2="30" y2="28.5" stroke="#D8B66D" strokeWidth="1.4" />
-          <circle cx="18" cy="7" r="1.4" fill="#D8B66D" />
-          <circle cx="8.5" cy="10.2" r="1.1" fill="#D8B66D" />
-          <circle cx="27.5" cy="10.2" r="1.1" fill="#D8B66D" />
-        </svg>
+          PC
+        </span>
       )}
       <span className="flex flex-col leading-none">
         <span
-          className={`font-editorial font-semibold tracking-[0.18em] ${textColor} whitespace-nowrap ${
-            compact ? 'text-[16px] sm:text-[17px]' : 'text-[18px] sm:text-[21px]'
+          className={`font-editorial font-semibold tracking-[0.15em] ${textColor} whitespace-nowrap ${
+            compact ? 'text-[14px] sm:text-[15px]' : 'text-[16px] sm:text-[19px]'
           }`}
         >
           {OFFICIAL_BRAND_NAME}
         </span>
         {showSubtitle && (
-          <span
-            className={`mt-1 text-[9px] font-medium tracking-[0.26em] uppercase ${subtitleColor}`}
-          >
-            {OFFICIAL_BRAND_SUBTITLE}
+          <span className="mt-1 flex items-center gap-2">
+            <span className={`h-px w-3 ${dividerColor}`} aria-hidden="true" />
+            <span
+              className={`text-[8.5px] font-medium tracking-[0.22em] uppercase ${subtitleColor}`}
+            >
+              {OFFICIAL_BRAND_SUBTITLE}
+            </span>
           </span>
         )}
       </span>
@@ -79,7 +73,7 @@ export function RoyalThreadsLogo({
         type="button"
         onClick={onClick}
         className="inline-flex items-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D8B66D] whitespace-nowrap shrink-0 cursor-pointer"
-        aria-label="Royal Threads Home"
+        aria-label="Premier Collection Home"
       >
         {content}
       </button>

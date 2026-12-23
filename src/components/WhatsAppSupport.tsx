@@ -25,22 +25,22 @@ const SUPPORT_TOPICS = [
   {
     label: 'Products, Sizes & Colours',
     message:
-      'Hello ROYAL THREADS Customer Support. I have a question about a product, size, or colour.',
+      'Hello PREMIER COLLECTION Customer Support. I have a question about a product, size, or colour.',
   },
   {
     label: 'Stock Availability',
     message:
-      'Hello ROYAL THREADS Customer Support. I would like to confirm item availability.',
+      'Hello PREMIER COLLECTION Customer Support. I would like to confirm item availability.',
   },
   {
     label: 'Orders & Delivery',
     message:
-      'Hello ROYAL THREADS Customer Support. I need assistance with my order or delivery.',
+      'Hello PREMIER COLLECTION Customer Support. I need assistance with my order or delivery.',
   },
   {
     label: 'Payments Assistance',
     message:
-      'Hello ROYAL THREADS Customer Support. I need help with payment details or confirmation.',
+      'Hello PREMIER COLLECTION Customer Support. I need help with payment details or confirmation.',
   },
 ];
 
@@ -81,7 +81,7 @@ export function FloatingWhatsAppButton({
 
           <div className="p-4 space-y-2.5">
             <p className="text-[11px] text-[#555555] leading-relaxed">
-              Chat directly with our boutique team on WhatsApp for help with products, sizing,
+              Chat directly with our support team on WhatsApp for help with products, sizing,
               colours, stock, orders, deliveries, or payments.
             </p>
 

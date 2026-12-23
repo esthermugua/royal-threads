@@ -65,31 +65,32 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: PageRoute) => vo
       <section className="bg-[#080808] text-white py-20 lg:py-28">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <p className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#D8B66D] mb-4">
-            Men&apos;s Fashion House
+            Men&apos;s Fashion Store
           </p>
           <h1 className="font-editorial text-[44px] sm:text-[60px] font-medium leading-tight">
-            About Royal Threads
+            About Premier Collection
           </h1>
           <p className="mt-6 text-base text-[#CCCCCC] leading-relaxed">
-            Wear Confidence. Wear Royalty. Royal Threads exists to bring composed
-            tailoring, everyday wardrobe staples, and formal presence into one
-            straightforward online boutique.
+            Style. Quality. Confidence. Premier Collection is a complete men&apos;s
+            fashion store bringing everyday essentials, footwear, accessories, and
+            formal wear together in one dependable online store.
           </p>
         </div>
       </section>
 
       <section className="max-w-4xl mx-auto px-6 py-20 space-y-10 text-[15px] text-[#444444] leading-relaxed">
         <p>
-          From sharp cotton shirts and smart trousers to structured suits, layered
-          knitwear, and leather footwear, every department at Royal Threads is
-          organized to help men dress with clarity for work, celebration, and
-          daily life.
+          From t-shirts, polo shirts, casual and formal shirts, jeans, trousers,
+          hoodies, sweaters, jackets, and coats to sneakers, formal and casual
+          shoes, sandals, watches, belts, wallets, bags, caps, socks, and
+          underwear, every department at Premier Collection is organized to help
+          men dress well for work, weekends, and special occasions.
         </p>
         <p>
           Our storefront displays verified published inventory, real pricing, and
           genuine approved customer feedback. If you need sizing guidance or order
-          assistance, our client support team is ready to help through our Contact
-          Us page.
+          assistance, our customer support team is ready to help through our Contact
+          Us page or official WhatsApp support.
         </p>
         <div className="pt-4">
           <button
@@ -151,10 +152,10 @@ export function ContactPage({ settings }: { settings: StoreSettings | null }) {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5 space-y-6">
           <h2 className="font-editorial text-3xl text-[#101010]">
-            Direct Boutique Assistance
+            Direct Store Assistance
           </h2>
           <p className="text-sm text-[#555555] leading-relaxed">
-            Reach out with questions about garments, sizing, orders, or general
+            Reach out with questions about clothing, footwear, accessories, sizing, orders, or general
             inquiries. Messages are delivered directly to our support inbox.
           </p>
           <div className="space-y-4 pt-2 text-sm text-[#333333]">
@@ -170,7 +171,7 @@ export function ContactPage({ settings }: { settings: StoreSettings | null }) {
             )}
             <div className="flex items-center gap-3">
               <MapPin className="w-4 h-4 text-[#9E7D38]" />
-              <span>International Online Men&apos;s Fashion Boutique</span>
+              <span>Online Men&apos;s Fashion Store</span>
             </div>
           </div>
 
@@ -265,7 +266,7 @@ export function PolicyPage({
     <main className="bg-[#F6F5F2] text-[#101010] py-16 lg:py-24">
       <div className="max-w-3xl mx-auto px-6">
         <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#9A7A35] mb-3">
-          Royal Threads Policy
+          Premier Collection Policy
         </p>
         <h1 className="font-editorial text-[40px] sm:text-[50px] font-medium mb-8">
           {title}

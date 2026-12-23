@@ -617,7 +617,7 @@ export const CategoriesAndBrandsPanel: React.FC<CategoriesAndBrandsPanelProps> =
           <div className="rounded-xl border border-white/10 bg-[#121212] overflow-hidden">
             {brands.length === 0 ? (
               <div className="p-8 text-center text-sm text-white/55">
-                No brands added yet. Add verified brands carried by ROYAL THREADS using the form above.
+                No brands added yet. Add verified brands carried by PREMIER COLLECTION using the form above.
               </div>
             ) : (
               <div className="divide-y divide-white/5">

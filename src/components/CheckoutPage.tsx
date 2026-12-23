@@ -192,7 +192,7 @@ export function CheckoutPage({
               Order Received
             </p>
             <h1 className="mt-2 font-serif text-3xl font-light sm:text-4xl">
-              Thank You for Shopping With Royal Threads
+              Thank You for Shopping With Premier Collection
             </h1>
             <p className="mt-3 max-w-md text-sm text-[#777777]">
               Your order has been securely recorded. Keep your order number and WhatsApp phone
@@ -297,7 +297,7 @@ export function CheckoutPage({
             <a
               href={buildWhatsAppChatUrl(
                 boutiqueWa,
-                `Hello ROYAL THREADS Customer Support. I just placed order ${orderResult.orderNumber} (${formatMoney(orderResult.totalAmount, orderResult.currency)}) and need assistance.`
+                `Hello PREMIER COLLECTION Customer Support. I just placed order ${orderResult.orderNumber} (${formatMoney(orderResult.totalAmount, orderResult.currency)}) and need assistance.`
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -503,7 +503,7 @@ export function CheckoutPage({
                 <h2 className="font-serif text-2xl font-light">Payment Method</h2>
                 <p className="mt-1 text-xs text-[#777777]">
                   Orders are created as <strong className="text-[#101010]">Unpaid</strong> until
-                  payment is verified by Royal Threads. No fake charges are processed here.
+                  payment is verified by Premier Collection. No fake charges are processed here.
                 </p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {availablePayments.map((method) => (

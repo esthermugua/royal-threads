@@ -221,14 +221,14 @@ export function StaffApplicationPage({
                 <AlertCircle className="w-5 h-5 text-[#E8A0A0] shrink-0 mt-0.5" />
                 <div className="text-sm text-[#F0D2D2] leading-relaxed">
                   {state === 'expired'
-                    ? 'This staff invitation link has expired. Please contact the ROYAL THREADS administrator for a fresh invitation.'
+                    ? 'This staff invitation link has expired. Please contact the PREMIER COLLECTION administrator for a fresh invitation.'
                     : state === 'revoked'
                       ? 'This staff invitation link has been revoked by the administrator and can no longer accept applications.'
                       : state === 'rejected'
                         ? 'This recruitment invitation is no longer active.'
                         : state === 'limit_reached'
                           ? 'This invitation link has already reached its submission limit. If you already applied, your application is awaiting administrator review.'
-                          : 'This invitation link is invalid or incomplete. Public staff registration is not permitted — please request an official invitation link from the ROYAL THREADS administrator.'}
+                          : 'This invitation link is invalid or incomplete. Public staff registration is not permitted — please request an official invitation link from the PREMIER COLLECTION administrator.'}
                 </div>
               </div>
               <button
@@ -251,7 +251,7 @@ export function StaffApplicationPage({
                   </h2>
                 </div>
                 <p className="text-sm text-white/80 leading-relaxed">
-                  Thank you for submitting your employment details to ROYAL THREADS.
+                  Thank you for submitting your employment details to PREMIER COLLECTION.
                   Your application is now in the administrator&apos;s{' '}
                   <strong className="text-white">Pending Staff Applications</strong> queue
                   for review.
@@ -275,7 +275,7 @@ export function StaffApplicationPage({
                 onClick={() => onNavigate({ page: 'home' })}
                 className="px-7 py-3 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#E8D39C] transition-colors"
               >
-                Return to Royal Threads
+                Return to Premier Collection
               </button>
             </div>
           )}
@@ -447,7 +447,7 @@ export function StaffApplicationPage({
 
               <p className="text-[11px] text-white/50 text-center">
                 Submitting this form does not create a staff account. All applications
-                require formal approval from the ROYAL THREADS administrator.
+                require formal approval from the PREMIER COLLECTION administrator.
               </p>
             </form>
           )}

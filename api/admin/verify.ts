@@ -174,7 +174,7 @@ export default async function handler(req: VercelReq, res: VercelRes) {
     if (identity.email !== allowedAdminEmail) {
       sendJson(res, 403, {
         authorized: false,
-        error: 'Access denied. This workspace is restricted to the authorized Royal Threads administrator.',
+        error: 'Access denied. This workspace is restricted to the authorized Premier Collection administrator.',
       });
       return;
     }

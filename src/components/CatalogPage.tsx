@@ -95,7 +95,7 @@ export function CatalogPage({
     : activeBrandObj
       ? activeBrandObj.name
       : initialCollection === 'royal-collection'
-        ? 'The Royal Collection'
+        ? 'The Premier Collection'
         : initialFilter === 'new'
           ? 'New Arrivals'
           : initialFilter === 'offers'
@@ -210,7 +210,7 @@ export function CatalogPage({
       <section className="bg-[#080808] text-white py-14 lg:py-20 border-b border-white/10">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#D8B66D] mb-3">
-            Royal Threads Boutique
+            Premier Collection Store
           </p>
           <h1 className="font-editorial text-[40px] sm:text-[54px] font-medium leading-tight">
             {activeHeading}

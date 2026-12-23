@@ -60,7 +60,7 @@ export function AppUpdateBanner() {
           New Update Available
         </p>
         <p className="mt-1 text-xs text-white/80 leading-relaxed">
-          A newer version of ROYAL THREADS{latestVersion ? ` (${latestVersion})` : ''} is ready.
+          A newer version of PREMIER COLLECTION{latestVersion ? ` (${latestVersion})` : ''} is ready.
           Save any open form before refreshing.
         </p>
         <div className="mt-3 flex items-center gap-2">

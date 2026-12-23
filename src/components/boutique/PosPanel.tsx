@@ -284,10 +284,10 @@ export const PosPanel: React.FC<PosPanelProps> = ({
               <div className="mb-2">
                 <RoyalThreadsLogo compact showSubtitle className="print:hidden" />
                 <p className="hidden print:block font-editorial text-lg font-semibold tracking-[0.18em] text-black">
-                  ROYAL THREADS
+                  PREMIER COLLECTION
                 </p>
                 <p className="hidden print:block text-[9px] uppercase tracking-[0.24em] text-black/70">
-                  Men&apos;s Fashion House · Wear Confidence. Wear Royalty.
+                  Men&apos;s Fashion Store · Style. Quality. Confidence.
                 </p>
               </div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D8B66D] print:text-black">
@@ -389,7 +389,7 @@ export const PosPanel: React.FC<PosPanelProps> = ({
             </p>
           </div>
           <p className="mt-4 text-center text-[11px] uppercase tracking-[0.2em] text-white/50 print:text-black/60">
-            Thank you for shopping at ROYAL THREADS · Wear Confidence. Wear Royalty.
+            Thank you for shopping at PREMIER COLLECTION · Style. Quality. Confidence.
           </p>
         </div>
       )}

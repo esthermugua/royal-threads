@@ -16,7 +16,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   static getDerivedStateFromError(error: Error): State {
-    let readable = 'We encountered an unexpected issue while loading Royal Threads.';
+    let readable = 'We encountered an unexpected issue while loading Premier Collection.';
     try {
       const parsed = JSON.parse(error.message) as { error?: string };
       if (parsed && parsed.error) {

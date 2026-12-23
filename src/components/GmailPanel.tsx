@@ -66,7 +66,7 @@ export function GmailPanel({
 
   const [to, setTo] = useState(prefillTo);
   const [subject, setSubject] = useState(prefillSubject);
-  const [heading, setHeading] = useState(prefillSubject || 'Message from Royal Threads');
+  const [heading, setHeading] = useState(prefillSubject || 'Message from Premier Collection');
   const [bodyText, setBodyText] = useState(prefillBody);
   const [ctaUrl, setCtaUrl] = useState(prefillCtaUrl);
   const [ctaLabel, setCtaLabel] = useState(prefillCtaUrl ? 'Accept Invitation' : '');
@@ -156,12 +156,12 @@ export function GmailPanel({
       const htmlBody = buildRoyalThreadsEmailHtml({
         heading: heading.trim() || subject.trim(),
         bodyText: bodyText.trim(),
-        ctaLabel: ctaUrl.trim() ? ctaLabel.trim() || 'Open Royal Threads' : undefined,
+        ctaLabel: ctaUrl.trim() ? ctaLabel.trim() || 'Open Premier Collection' : undefined,
         ctaUrl: ctaUrl.trim() || undefined,
       });
       await sendGmailMessage(accessToken, { to, subject, htmlBody });
       setConfirmOpen(false);
-      setSendStatus({ type: 'ok', text: `Branded Royal Threads email sent to ${to}.` });
+      setSendStatus({ type: 'ok', text: `Branded Premier Collection email sent to ${to}.` });
       void loadInbox(accessToken);
     } catch (err) {
       setConfirmOpen(false);
@@ -187,7 +187,7 @@ export function GmailPanel({
         </h2>
         <p className="mt-3 text-sm text-[#555555] leading-relaxed">
           Connect your Google Workspace Gmail account to read recent client
-          inquiries and send branded Royal Threads emails — including staff
+          inquiries and send branded Premier Collection emails — including staff
           invitations, account notices, and support replies.
         </p>
         {connectError && (
@@ -220,7 +220,7 @@ export function GmailPanel({
 
       {/* Branded Email Composer */}
       <form onSubmit={handleRequestSend} className="bg-white border border-[#101010]/10 p-6 lg:p-8 space-y-4">
-        <h2 className="font-editorial text-2xl">Send Branded Royal Threads Email</h2>
+        <h2 className="font-editorial text-2xl">Send Branded Premier Collection Email</h2>
         {sendStatus && (
           <div
             className={`px-4 py-3 text-xs border flex items-center gap-2 ${
@@ -275,7 +275,7 @@ export function GmailPanel({
           required
           value={bodyText}
           onChange={(e) => setBodyText(e.target.value)}
-          placeholder="Write your message. It will be wrapped in the official Royal Threads black-and-gold email template."
+          placeholder="Write your message. It will be wrapped in the official Premier Collection black-and-gold email template."
           className="w-full border border-[#D4D0C7] px-3 py-2.5 text-sm"
         />
         <button
@@ -350,7 +350,7 @@ export function GmailPanel({
               </button>
             </div>
             <p className="text-sm text-[#555555] leading-relaxed mb-4">
-              Send this branded Royal Threads email through your connected Gmail account?
+              Send this branded Premier Collection email through your connected Gmail account?
             </p>
             <div className="bg-[#F6F5F2] border border-[#101010]/10 p-4 text-xs space-y-1.5 mb-6">
               <p><span className="font-semibold">To:</span> {to}</p>

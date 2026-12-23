@@ -131,7 +131,7 @@ export function Header({
       action: () => navTo({ page: 'shop', collection: 'royal-collection' }),
     },
     { label: 'Track Order', action: () => navTo({ page: 'track-order' }) },
-    { label: 'About Royal Threads', action: () => navTo({ page: 'about' }) },
+    { label: 'About Premier Collection', action: () => navTo({ page: 'about' }) },
     { label: 'Contact', action: () => navTo({ page: 'contact' }) },
     { label: 'My Account', action: () => navTo({ page: 'account' }) },
     {

@@ -25,10 +25,10 @@ export function Footer({ onNavigate, settings }: FooterProps) {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <RoyalThreadsLogo onClick={() => onNavigate({ page: 'home' })} />
+            <RoyalThreadsLogo showSubtitle onClick={() => onNavigate({ page: 'home' })} />
             <p className="mt-5 text-sm text-[#A5A5A5] leading-relaxed max-w-sm">
-              Online fashion boutique dedicated to refined tailoring, occasion wear, and
-              everyday essentials — Wear Confidence. Wear Royalty.
+              Men&apos;s fashion store for everyday and formal style — clothing, footwear, and
+              accessories. Style. Quality. Confidence.
             </p>
             <div className="mt-6 space-y-2.5 text-sm text-[#CCCCCC]">
               <div className="flex items-center gap-2.5">
@@ -53,7 +53,7 @@ export function Footer({ onNavigate, settings }: FooterProps) {
               </div>
               <div className="flex items-center gap-2.5">
                 <MapPin className="w-4 h-4 text-[#D8B66D] shrink-0" strokeWidth={1.5} />
-                <span>International Online Boutique</span>
+                <span>Online Men&apos;s Fashion Store</span>
               </div>
               <div className="pt-2">
                 <a
@@ -142,7 +142,7 @@ export function Footer({ onNavigate, settings }: FooterProps) {
                   onClick={() => onNavigate({ page: 'about' })}
                   className="hover:text-white transition-colors"
                 >
-                  About Royal Threads
+                  About Premier Collection
                 </button>
               </li>
               <li>
@@ -151,7 +151,7 @@ export function Footer({ onNavigate, settings }: FooterProps) {
                   onClick={() => onNavigate({ page: 'shop', collection: 'royal-collection' })}
                   className="hover:text-white transition-colors"
                 >
-                  The Royal Collection
+                  The Premier Collection
                 </button>
               </li>
               <li>
@@ -298,7 +298,7 @@ export function Footer({ onNavigate, settings }: FooterProps) {
         </div>
 
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8C8C8C]">
-          <p>&copy; {year} Royal Threads. All rights reserved.</p>
+          <p>&copy; {year} Premier Collection. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
             <button
               type="button"
