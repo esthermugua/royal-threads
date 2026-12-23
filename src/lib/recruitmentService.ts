@@ -11,6 +11,7 @@ import {
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from './firebase';
 import { generateAuditLogId, generateRandomTokenHex } from './authService';
+import { dispatchCentralEmail } from './emailService';
 import { isValidEmailFormat, normalizeEmail, sha256Hex } from './validation';
 import {
   FIELD_LIMITS,
@@ -343,6 +344,31 @@ export async function submitStaffApplication(input: {
     handleFirestoreError(error, OperationType.WRITE, `staff_applications/${applicationId}`);
   }
 
+  // Non-blocking centralized emails (Applicant acknowledgment + Admin alert)
+  void dispatchCentralEmail({
+    templateKey: 'staff_application_received',
+    recipientEmail: normalizeEmail(input.email),
+    recipientName: input.fullName.trim(),
+    variables: {
+      name: input.fullName.trim(),
+      referenceCode,
+      department: inv.department,
+      actionUrl: `${window.location.origin}/apply`,
+    },
+    relatedRef: referenceCode,
+  });
+  void dispatchCentralEmail({
+    templateKey: 'admin_new_staff_application',
+    recipientEmail: 'admin@royalthreads.com',
+    variables: {
+      name: input.fullName.trim(),
+      referenceCode,
+      department: inv.department,
+      actionUrl: `${window.location.origin}/admin/staff`,
+    },
+    relatedRef: `admin_${referenceCode}`,
+  });
+
   // Non-blocking server alert if WhatsApp Cloud API is configured
   void triggerRecruitmentNotification({
     event: 'application_submitted',
@@ -462,6 +488,19 @@ export async function approveStaffApplication(input: {
   }
 
   const activationUrl = `${window.location.origin}/invite?token=${encodeURIComponent(rawToken)}`;
+  void dispatchCentralEmail({
+    templateKey: 'staff_application_approved',
+    recipientEmail: normalizeEmail(application.email),
+    recipientName: application.fullName,
+    variables: {
+      name: application.fullName,
+      referenceCode: application.referenceCode,
+      department: application.department,
+      actionUrl: activationUrl,
+    },
+    relatedRef: `approved_${application.referenceCode}`,
+  });
+
   const notify = await triggerRecruitmentNotification({
     event: 'application_approved',
     recipientPhone: application.phoneNumber,
@@ -521,6 +560,19 @@ export async function rejectStaffApplication(input: {
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, `staff_applications/${application.id}`);
   }
+
+  void dispatchCentralEmail({
+    templateKey: 'staff_application_rejected',
+    recipientEmail: normalizeEmail(application.email),
+    recipientName: application.fullName,
+    variables: {
+      name: application.fullName,
+      referenceCode: application.referenceCode,
+      details: input.decisionMessage?.trim() || 'We appreciate your interest in joining ROYAL THREADS.',
+      actionUrl: window.location.origin,
+    },
+    relatedRef: `rejected_${application.referenceCode}`,
+  });
 
   const notify = await triggerRecruitmentNotification({
     event: 'application_rejected',

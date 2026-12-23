@@ -3,11 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { auth, db } from './lib/firebase';
 import {
+  logAccountAuditEvent,
   resolveTrustedAccount,
   signOutAccount,
   type ResolvedAccount,
@@ -52,6 +53,7 @@ import { CustomerWorkspace } from './components/CustomerWorkspace';
 import { StaffWorkspace } from './components/StaffWorkspace';
 import { AdminWorkspace } from './components/AdminWorkspace';
 import { StaffApplicationPage } from './components/StaffApplicationPage';
+import { AccessDeniedPage } from './components/AccessDeniedPage';
 import { BagDrawer } from './components/BagDrawer';
 import { SearchOverlay } from './components/SearchOverlay';
 import type {
@@ -110,6 +112,11 @@ function RoyalThreadsApp() {
   const [authReady, setAuthReady] = useState(false);
   const [account, setAccount] = useState<ResolvedAccount | null>(null);
   const [pendingEmail, setPendingEmail] = useState<string | undefined>();
+  const [adminServerCheck, setAdminServerCheck] = useState<
+    'idle' | 'verifying' | 'verified' | 'denied'
+  >('idle');
+  const [adminServerError, setAdminServerError] = useState<string | undefined>();
+  const loggedDeniedRef = useRef<string | null>(null);
 
   // Storefront data
   const [products, setProducts] = useState<Product[]>([]);
@@ -261,6 +268,99 @@ function RoyalThreadsApp() {
     return unsub;
   }, [account?.uid, account?.role, navigate]);
 
+  // Immediate real-time revocation if administrator profile is suspended/disabled
+  useEffect(() => {
+    if (!account || account.role !== 'admin') return;
+    const unsub = onSnapshot(
+      doc(db, 'admin_profiles', account.uid),
+      (snap) => {
+        if (!snap.exists()) {
+          void signOutAccount().then(() => {
+            setAccount(null);
+            navigate({ page: 'login' }, true);
+          });
+          return;
+        }
+        const data = snap.data() as { accountStatus?: string };
+        if (data.accountStatus && data.accountStatus !== 'active') {
+          clearGmailSession();
+          void signOutAccount().then(() => {
+            setAccount(null);
+            navigate({ page: 'login' }, true);
+          });
+        }
+      },
+      () => undefined
+    );
+    return unsub;
+  }, [account?.uid, account?.role, navigate]);
+
+  // Server-side cryptographic verification whenever accessing Administrator Workplace
+  useEffect(() => {
+    if (!authReady || route.page !== 'admin' || !account || account.role !== 'admin') {
+      if (route.page !== 'admin') {
+        setAdminServerCheck('idle');
+        setAdminServerError(undefined);
+      }
+      return;
+    }
+
+    let cancelled = false;
+    setAdminServerCheck('verifying');
+    setAdminServerError(undefined);
+
+    (async () => {
+      try {
+        const user = auth.currentUser;
+        if (!user) {
+          if (!cancelled) {
+            setAdminServerCheck('denied');
+            setAdminServerError('No active authentication session.');
+          }
+          return;
+        }
+        const idToken = await user.getIdToken();
+        const res = await fetch('/api/admin/verify', {
+          headers: { Authorization: `Bearer ${idToken}` },
+        });
+        const json = (await res.json().catch(() => ({}))) as {
+          authorized?: boolean;
+          error?: string;
+        };
+        if (cancelled) return;
+        if (res.ok && json.authorized) {
+          setAdminServerCheck('verified');
+        } else {
+          setAdminServerCheck('denied');
+          setAdminServerError(
+            json.error || 'Access denied by administrator verification service.'
+          );
+          const key = `${account.uid}:server_denied`;
+          if (loggedDeniedRef.current !== key) {
+            loggedDeniedRef.current = key;
+            void logAccountAuditEvent(
+              account.uid,
+              'admin_access_denied',
+              'Server verification denied Administrator Workplace access.',
+              account.uid
+            );
+          }
+        }
+      } catch {
+        if (!cancelled) {
+          setAdminServerCheck('denied');
+          setAdminServerError(
+            'Unable to verify administrator privileges with the server right now.'
+          );
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [authReady, route.page, account?.uid, account?.role]);
+
   // Protect workspace routes strictly against unauthorized roles/sessions
   useEffect(() => {
     if (!authReady) return;
@@ -297,7 +397,17 @@ function RoyalThreadsApp() {
       } else if (route.page === 'staff' && account.role !== 'staff') {
         navigate(dashboardRouteForRole(account.role), true);
       } else if (route.page === 'admin' && account.role !== 'admin') {
-        navigate(dashboardRouteForRole(account.role), true);
+        // Do NOT silently redirect — render Access Denied and record audit event
+        const key = `${account.uid}:${route.tab || 'dashboard'}`;
+        if (loggedDeniedRef.current !== key) {
+          loggedDeniedRef.current = key;
+          void logAccountAuditEvent(
+            account.uid,
+            'admin_access_denied',
+            `Unauthorized role (${account.role}) attempted to access /admin/${route.tab || 'dashboard'}.`,
+            account.uid
+          );
+        }
       }
     }
   }, [authReady, account, route, navigate]);
@@ -306,6 +416,14 @@ function RoyalThreadsApp() {
     (resolved: ResolvedAccount) => {
       setAccount(resolved);
       setPendingEmail(resolved.email);
+      if (resolved.role === 'admin' && resolved.emailVerified) {
+        void logAccountAuditEvent(
+          resolved.uid,
+          'admin_login',
+          'Exclusive Super Administrator signed in successfully.',
+          resolved.uid
+        );
+      }
       if (!resolved.emailVerified) {
         navigate({ page: 'verify-email' });
       } else {
@@ -316,13 +434,23 @@ function RoyalThreadsApp() {
   );
 
   const handleSignOut = useCallback(async () => {
+    if (account?.role === 'admin') {
+      await logAccountAuditEvent(
+        account.uid,
+        'admin_logout',
+        'Exclusive Super Administrator signed out.',
+        account.uid
+      );
+    }
+    loggedDeniedRef.current = null;
     clearGmailSession();
     await signOutAccount();
     setAccount(null);
+    setAdminServerCheck('idle');
     setPendingEmail(undefined);
     setBagRaw(readGuestBag());
     navigate({ page: 'home' });
-  }, [navigate]);
+  }, [account, navigate]);
 
   // Bag operations (cloud synced when signed in, localStorage for guests)
   const bagItems: BagLineItem[] = bagRaw.map((item) => ({
@@ -524,7 +652,39 @@ function RoyalThreadsApp() {
       );
     }
 
-    if (route.page === 'admin' && account.role === 'admin') {
+    if (route.page === 'admin') {
+      if (account.role !== 'admin') {
+        return (
+          <AccessDeniedPage
+            email={account.email}
+            returnRoute={dashboardRouteForRole(account.role)}
+            returnLabel="Return to My Workspace"
+            onNavigate={navigate}
+            onSignOut={handleSignOut}
+          />
+        );
+      }
+      if (adminServerCheck === 'idle' || adminServerCheck === 'verifying') {
+        return (
+          <div className="min-h-screen bg-[#080808] text-white flex items-center justify-center">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#D8B66D]">
+              Verifying administrator privileges...
+            </p>
+          </div>
+        );
+      }
+      if (adminServerCheck === 'denied') {
+        return (
+          <AccessDeniedPage
+            email={account.email}
+            returnRoute={{ page: 'home' }}
+            returnLabel="Return to Storefront"
+            reason={adminServerError}
+            onNavigate={navigate}
+            onSignOut={handleSignOut}
+          />
+        );
+      }
       return (
         <AdminWorkspace
           account={account}

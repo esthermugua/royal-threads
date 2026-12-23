@@ -147,7 +147,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'shop', filter: 'all' })}
-                className="px-8 py-4 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E5C98B] transition-colors flex items-center justify-center gap-2.5 whitespace-nowrap"
+                className="px-8 py-4 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E5C98B] transition-all duration-200 flex items-center justify-center gap-2.5 whitespace-nowrap shadow-[0_8px_24px_rgba(216,182,109,0.22)] hover:-translate-y-0.5"
               >
                 <span>Shop Now</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.8} />
@@ -157,7 +157,7 @@ export function HomePage({
                 onClick={() =>
                   onNavigate({ page: 'shop', collection: 'royal-collection' })
                 }
-                className="px-8 py-4 border border-white/40 text-white text-xs font-semibold tracking-[0.16em] uppercase hover:border-[#D8B66D] hover:text-[#D8B66D] transition-colors whitespace-nowrap"
+                className="px-8 py-4 rounded-full border border-white/35 bg-white/[0.04] backdrop-blur-xs text-white text-xs font-semibold tracking-[0.16em] uppercase hover:border-[#D8B66D] hover:text-[#D8B66D] transition-all duration-200 whitespace-nowrap"
               >
                 Explore Collections
               </button>
@@ -200,7 +200,7 @@ export function HomePage({
                   key={dept.slug}
                   type="button"
                   onClick={() => onNavigate({ page: 'shop', category: dept.slug })}
-                  className="group relative aspect-[3/4] w-full overflow-hidden bg-[#181818] text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D8B66D]"
+                  className="group relative aspect-[3/4] w-full rounded-[20px] overflow-hidden bg-[#181818] border border-white/[0.08] hover:border-[#D8B66D]/50 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,0,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B66D]"
                 >
                   {dept.imageUrl && !failed ? (
                     <img
@@ -247,10 +247,10 @@ export function HomePage({
                 key={dept.slug}
                 type="button"
                 onClick={() => onNavigate({ page: 'shop', category: dept.slug })}
-                className="group relative border border-white/12 bg-[#0B0B0B] hover:border-[#D8B66D]/60 transition-colors p-5 text-left flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D8B66D]"
+                className="group relative rounded-[20px] border border-white/10 bg-[#141414] hover:border-[#D8B66D]/55 hover:-translate-y-0.5 transition-all duration-200 p-5 text-left flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B66D]"
               >
                 <div>
-                  <span className="inline-flex h-8 w-8 items-center justify-center border border-[#D8B66D]/35 bg-[#15130E] text-[10px] font-semibold tracking-[0.14em] text-[#D8B66D] mb-3">
+                  <span className="inline-flex h-9 w-9 rounded-[12px] items-center justify-center border border-[#D8B66D]/30 bg-[#1A1610] text-[10px] font-semibold tracking-[0.14em] text-[#D8B66D] mb-3">
                     {dept.title
                       .split(/\s+/)
                       .slice(0, 2)
@@ -294,7 +294,7 @@ export function HomePage({
             </div>
 
             {activeBrands.length === 0 ? (
-              <div className="border border-white/10 bg-[#0B0B0B] px-6 py-8 text-center">
+              <div className="rounded-[20px] border border-white/10 bg-[#141414] px-6 py-8 text-center">
                 <p className="text-sm text-[#B8B8B8]">
                   Brand collections will appear here as labels are added by Royal Threads.
                 </p>
@@ -306,17 +306,17 @@ export function HomePage({
                     key={brand.id}
                     type="button"
                     onClick={() => onNavigate({ page: 'shop', brand: brand.slug })}
-                    className="group border border-white/12 bg-[#0B0B0B] hover:border-[#D8B66D] transition-colors p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[112px]"
+                    className="group rounded-[20px] border border-white/10 bg-[#141414] hover:border-[#D8B66D]/60 hover:-translate-y-0.5 transition-all duration-200 p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[112px]"
                   >
                     {brand.logoUrl ? (
                       <img
                         src={brand.logoUrl}
                         alt={brand.name}
                         referrerPolicy="no-referrer"
-                        className="h-10 max-w-full object-contain"
+                        className="h-10 max-w-full object-contain rounded-[10px]"
                       />
                     ) : (
-                      <span className="h-10 w-10 border border-[#D8B66D]/40 bg-[#15130E] flex items-center justify-center text-xs font-semibold text-[#D8B66D] tracking-[0.14em]">
+                      <span className="h-10 w-10 rounded-full border border-[#D8B66D]/40 bg-[#1A1610] flex items-center justify-center text-xs font-semibold text-[#D8B66D] tracking-[0.14em]">
                         {brand.name.slice(0, 2).toUpperCase()}
                       </span>
                     )}
@@ -360,16 +360,16 @@ export function HomePage({
           {productsLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
               {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="animate-pulse">
-                  <div className="aspect-[3/4] bg-[#E6E2DA]" />
-                  <div className="mt-4 h-3 w-20 bg-[#E6E2DA]" />
-                  <div className="mt-2 h-6 w-3/4 bg-[#E6E2DA]" />
-                  <div className="mt-2 h-4 w-1/3 bg-[#E6E2DA]" />
+                <div key={i} className="animate-pulse rounded-[20px] p-3 bg-white border border-black/[0.06]">
+                  <div className="aspect-[3/4] rounded-[16px] bg-[#E6E2DA]" />
+                  <div className="mt-4 h-3 w-20 rounded-full bg-[#E6E2DA]" />
+                  <div className="mt-2 h-6 w-3/4 rounded-full bg-[#E6E2DA]" />
+                  <div className="mt-2 h-4 w-1/3 rounded-full bg-[#E6E2DA]" />
                 </div>
               ))}
             </div>
           ) : productsError ? (
-            <div className="border border-[#101010]/15 bg-white p-10 text-center">
+            <div className="rounded-[24px] border border-[#101010]/10 bg-white p-10 text-center shadow-[0_12px_32px_rgba(0,0,0,0.04)]">
               <p className="font-editorial text-2xl text-[#101010] mb-2">
                 Unable to load catalogue
               </p>
@@ -377,15 +377,15 @@ export function HomePage({
               <button
                 type="button"
                 onClick={onRetryProducts}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#101010] text-white text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#101010] text-white text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Try Again</span>
               </button>
             </div>
           ) : newArrivals.length === 0 ? (
-            <div className="border border-[#101010]/12 bg-white px-8 py-16 text-center">
-              <div className="w-12 h-12 mx-auto mb-5 border border-[#D8B66D] flex items-center justify-center text-[#9E7D38]">
+            <div className="rounded-[24px] border border-[#101010]/10 bg-white px-8 py-16 text-center shadow-[0_12px_32px_rgba(0,0,0,0.04)]">
+              <div className="w-12 h-12 rounded-full mx-auto mb-5 border border-[#D8B66D]/60 bg-[#FAF6ED] flex items-center justify-center text-[#9E7D38]">
                 <ShoppingBag className="w-5 h-5" strokeWidth={1.4} />
               </div>
               <h3 className="font-editorial text-[28px] text-[#101010] mb-3">
@@ -403,7 +403,7 @@ export function HomePage({
                     .getElementById('newsletter-section')
                     ?.scrollIntoView({ behavior: 'smooth' })
                 }
-                className="px-7 py-3.5 bg-[#101010] text-white text-xs font-semibold tracking-[0.15em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
+                className="px-7 py-3.5 rounded-full bg-[#101010] text-white text-xs font-semibold tracking-[0.15em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
               >
                 Join Mailing List
               </button>
@@ -451,19 +451,19 @@ export function HomePage({
           {productsLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
               {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="animate-pulse">
-                  <div className="aspect-[3/4] bg-[#1C1C1C]" />
-                  <div className="mt-4 h-3 w-20 bg-[#1C1C1C]" />
-                  <div className="mt-2 h-6 w-3/4 bg-[#1C1C1C]" />
+                <div key={i} className="animate-pulse rounded-[20px] p-3 bg-[#151515] border border-white/[0.06]">
+                  <div className="aspect-[3/4] rounded-[16px] bg-[#1F1F1F]" />
+                  <div className="mt-4 h-3 w-20 rounded-full bg-[#1F1F1F]" />
+                  <div className="mt-2 h-6 w-3/4 rounded-full bg-[#1F1F1F]" />
                 </div>
               ))}
             </div>
           ) : productsError ? (
-            <div className="border border-white/12 bg-[#0B0B0B] p-10 text-center">
+            <div className="rounded-[24px] border border-white/10 bg-[#141414] p-10 text-center">
               <p className="text-sm text-[#B8B8B8]">{productsError}</p>
             </div>
           ) : bestSellers.length === 0 ? (
-            <div className="border border-white/12 bg-[#0B0B0B] px-8 py-14 text-center">
+            <div className="rounded-[24px] border border-white/10 bg-[#141414] px-8 py-14 text-center">
               <h3 className="font-editorial text-[26px] text-white mb-2.5">
                 Rankings Update With Verified Orders
               </h3>
@@ -527,7 +527,7 @@ export function HomePage({
                 onClick={() =>
                   onNavigate({ page: 'shop', collection: 'royal-collection' })
                 }
-                className="px-8 py-4 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E5C98B] transition-colors inline-flex items-center gap-2.5 whitespace-nowrap"
+                className="px-8 py-4 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E5C98B] transition-all duration-200 inline-flex items-center gap-2.5 whitespace-nowrap shadow-[0_8px_24px_rgba(216,182,109,0.22)] hover:-translate-y-0.5"
               >
                 <span>Discover the Collection</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.8} />
@@ -559,13 +559,13 @@ export function HomePage({
           </div>
 
           {promotionsLoading ? (
-            <div className="h-36 border border-white/10 bg-[#121212] animate-pulse" />
+            <div className="h-36 rounded-[24px] border border-white/10 bg-[#141414] animate-pulse" />
           ) : promotionsError ? (
-            <div className="border border-white/10 bg-[#121212] p-8 text-sm text-[#A5A5A5]">
+            <div className="rounded-[24px] border border-white/10 bg-[#141414] p-8 text-sm text-[#A5A5A5]">
               {promotionsError}
             </div>
           ) : activeOffers.length === 0 ? (
-            <div className="border border-[#D8B66D]/25 bg-[#111111] px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="rounded-[24px] border border-[#D8B66D]/25 bg-[#141414] px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
                 <h3 className="font-editorial text-[26px] text-white">
                   No Active Seasonal Offers Right Now
@@ -583,7 +583,7 @@ export function HomePage({
                     .getElementById('newsletter-section')
                     ?.scrollIntoView({ behavior: 'smooth' })
                 }
-                className="self-start md:self-auto px-6 py-3 border border-[#D8B66D] text-[#D8B66D] text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors whitespace-nowrap shrink-0"
+                className="self-start md:self-auto px-6 py-3 rounded-full border border-[#D8B66D] text-[#D8B66D] text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors whitespace-nowrap shrink-0"
               >
                 Get Notified
               </button>
@@ -593,7 +593,7 @@ export function HomePage({
               {activeOffers.map((promo) => (
                 <div
                   key={promo.id}
-                  className="border border-[#D8B66D]/40 bg-[#121212] p-8 flex flex-col justify-between gap-6"
+                  className="rounded-[24px] border border-[#D8B66D]/35 bg-[#141414] p-8 flex flex-col justify-between gap-6 shadow-[0_12px_32px_rgba(0,0,0,0.3)]"
                 >
                   <div>
                     <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#D8B66D] mb-2">
@@ -606,7 +606,7 @@ export function HomePage({
                       {promo.subtitle}
                     </p>
                     {promo.code && (
-                      <p className="mt-4 text-xs tracking-[0.14em] uppercase text-[#D8B66D]">
+                      <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#D8B66D]/30 bg-[#1B1710] px-4 py-1.5 text-xs tracking-[0.14em] uppercase text-[#D8B66D]">
                         Use Code: <span className="font-semibold text-white">{promo.code}</span>
                       </p>
                     )}
@@ -615,7 +615,7 @@ export function HomePage({
                     <button
                       type="button"
                       onClick={() => onNavigate({ page: 'shop', filter: 'offers' })}
-                      className="px-6 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#E5C98B] transition-colors inline-flex items-center gap-2"
+                      className="px-6 py-3 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#E5C98B] transition-colors inline-flex items-center gap-2"
                     >
                       <span>{promo.ctaLabel || 'Shop Offer'}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -644,7 +644,7 @@ export function HomePage({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-[#101010]/12 divide-y sm:divide-y-0 sm:divide-x divide-[#101010]/12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 icon: Award,
@@ -669,12 +669,17 @@ export function HomePage({
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="px-6 py-10 lg:px-8 lg:py-12">
-                  <Icon
-                    className="w-6 h-6 text-[#9E7D38] mb-5"
-                    strokeWidth={1.4}
-                    aria-hidden="true"
-                  />
+                <div
+                  key={item.title}
+                  className="rounded-[20px] bg-white border border-black/[0.06] px-7 py-9 shadow-[0_8px_28px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D8B66D]/50"
+                >
+                  <div className="w-11 h-11 rounded-full bg-[#FAF5E9] border border-[#D8B66D]/30 flex items-center justify-center mb-5">
+                    <Icon
+                      className="w-5 h-5 text-[#9E7D38]"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                  </div>
                   <h3 className="font-editorial text-[24px] font-medium text-[#101010] mb-2.5">
                     {item.title}
                   </h3>
@@ -712,15 +717,15 @@ export function HomePage({
           {reviewsLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[0, 1, 2].map((i) => (
-                <div key={i} className="h-44 border border-white/10 bg-[#151515] animate-pulse" />
+                <div key={i} className="h-44 rounded-[20px] border border-white/10 bg-[#151515] animate-pulse" />
               ))}
             </div>
           ) : reviewsError ? (
-            <div className="border border-white/10 bg-[#0B0B0B] p-8 text-sm text-[#A5A5A5]">
+            <div className="rounded-[24px] border border-white/10 bg-[#141414] p-8 text-sm text-[#A5A5A5]">
               {reviewsError}
             </div>
           ) : reviews.length === 0 ? (
-            <div className="border border-white/12 bg-[#0B0B0B] px-8 py-14 text-center">
+            <div className="rounded-[24px] border border-white/10 bg-[#141414] px-8 py-14 text-center">
               <h3 className="font-editorial text-[26px] text-white mb-2.5">
                 Awaiting First Verified Reviews
               </h3>
@@ -732,7 +737,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'account' })}
-                className="px-7 py-3 border border-white/30 text-white text-xs font-semibold tracking-[0.14em] uppercase hover:border-[#D8B66D] hover:text-[#D8B66D] transition-colors"
+                className="px-7 py-3 rounded-full border border-white/25 text-white text-xs font-semibold tracking-[0.14em] uppercase hover:border-[#D8B66D] hover:text-[#D8B66D] transition-colors"
               >
                 Go to My Account
               </button>
@@ -742,7 +747,7 @@ export function HomePage({
               {reviews.slice(0, 6).map((review) => (
                 <article
                   key={review.id}
-                  className="border border-white/10 bg-[#0B0B0B] p-8 flex flex-col justify-between"
+                  className="rounded-[20px] border border-white/10 bg-[#141414] p-8 flex flex-col justify-between"
                 >
                   <div>
                     <div
@@ -814,12 +819,12 @@ export function HomePage({
               placeholder="Enter your email address"
               autoComplete="email"
               maxLength={254}
-              className="flex-1 bg-[#121212] border border-white/20 px-5 py-3.5 text-sm text-white placeholder:text-[#777777] focus:outline-none focus:border-[#D8B66D] transition-colors"
+              className="flex-1 rounded-[15px] bg-[#141414] border border-white/15 px-5 py-3.5 text-sm text-white placeholder:text-[#777777] focus:outline-none focus:border-[#D8B66D] transition-colors"
             />
             <button
               type="submit"
               disabled={newsletterState === 'submitting'}
-              className="px-8 py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E5C98B] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+              className="px-8 py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E5C98B] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
             >
               {newsletterState === 'submitting' ? 'Subscribing...' : 'Subscribe'}
             </button>

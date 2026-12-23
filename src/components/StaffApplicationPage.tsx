@@ -194,7 +194,7 @@ export function StaffApplicationPage({
       </header>
 
       <main className="flex-1 px-6 py-12 lg:py-16 flex items-start justify-center">
-        <div className="w-full max-w-2xl bg-[#121212] border border-white/10 p-6 sm:p-10">
+        <div className="w-full max-w-2xl rounded-[28px] bg-[#141414] border border-white/10 p-6 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
           <p className="text-[11px] font-semibold tracking-[0.24em] uppercase text-[#D8B66D] mb-2">
             Invitation-Only Recruitment
           </p>
@@ -217,7 +217,7 @@ export function StaffApplicationPage({
             state === 'rejected' ||
             state === 'limit_reached') && (
             <div className="mt-6 space-y-6">
-              <div className="border border-[#C97878]/35 bg-[#2A1414] p-5 flex items-start gap-3">
+              <div className="rounded-[18px] border border-[#C97878]/35 bg-[#2A1414] p-5 flex items-start gap-3">
                 <AlertCircle className="w-5 h-5 text-[#E8A0A0] shrink-0 mt-0.5" />
                 <div className="text-sm text-[#F0D2D2] leading-relaxed">
                   {state === 'expired'
@@ -234,7 +234,7 @@ export function StaffApplicationPage({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'home' })}
-                className="px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.16em]"
+                className="px-7 py-3 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#E8D39C] transition-colors"
               >
                 Return to Storefront
               </button>
@@ -243,7 +243,7 @@ export function StaffApplicationPage({
 
           {state === 'submitted' && (
             <div className="mt-6 space-y-6">
-              <div className="border border-[#D8B66D]/40 bg-[#1B1811] p-6 space-y-3">
+              <div className="rounded-[20px] border border-[#D8B66D]/35 bg-[#1B1811] p-6 space-y-3">
                 <div className="flex items-center gap-2.5 text-[#D8B66D]">
                   <CheckCircle2 className="w-6 h-6" />
                   <h2 className="font-editorial text-2xl text-white">
@@ -273,7 +273,7 @@ export function StaffApplicationPage({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'home' })}
-                className="px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.16em]"
+                className="px-7 py-3 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#E8D39C] transition-colors"
               >
                 Return to Royal Threads
               </button>
@@ -282,7 +282,7 @@ export function StaffApplicationPage({
 
           {state === 'ready' && invitation && (
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
-              <div className="border border-[#D8B66D]/30 bg-[#18150F] p-4 flex items-start gap-3">
+              <div className="rounded-[18px] border border-[#D8B66D]/30 bg-[#18150F] p-4 flex items-start gap-3">
                 <ShieldCheck className="w-5 h-5 text-[#D8B66D] shrink-0 mt-0.5" />
                 <div className="text-xs text-white/80 space-y-1">
                   <p className="text-white font-semibold uppercase tracking-[0.12em]">
@@ -299,7 +299,7 @@ export function StaffApplicationPage({
               </div>
 
               {errorMsg && (
-                <div className="border border-[#C97878]/40 bg-[#2A1414] px-4 py-3 text-xs text-[#F0D2D2]">
+                <div className="rounded-[18px] border border-[#C97878]/40 bg-[#2A1414] px-4 py-3 text-xs text-[#F0D2D2]">
                   {errorMsg}
                 </div>
               )}
@@ -315,7 +315,7 @@ export function StaffApplicationPage({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. David Mwangi"
-                    className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
+                    className="w-full rounded-[15px] bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
                   />
                 </div>
                 <div>
@@ -329,7 +329,7 @@ export function StaffApplicationPage({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className={`w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D] ${
+                    className={`w-full rounded-[15px] bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D] ${
                       lockedEmail ? 'opacity-70 cursor-not-allowed' : ''
                     }`}
                   />
@@ -347,7 +347,7 @@ export function StaffApplicationPage({
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
                     placeholder="+254 7XX XXX XXX"
-                    className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
+                    className="w-full rounded-[15px] bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
                   />
                 </div>
                 <div>
@@ -360,7 +360,7 @@ export function StaffApplicationPage({
                     value={residentialLocation}
                     onChange={(e) => setResidentialLocation(e.target.value)}
                     placeholder="Estate / Town / City"
-                    className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
+                    className="w-full rounded-[15px] bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
                   />
                 </div>
               </div>
@@ -373,7 +373,7 @@ export function StaffApplicationPage({
                   <select
                     value={availability}
                     onChange={(e) => setAvailability(e.target.value)}
-                    className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D8B66D]"
+                    className="w-full rounded-[15px] bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D8B66D]"
                   >
                     <option value="Immediate">Immediate</option>
                     <option value="Within 1 Week">Within 1 Week</option>
@@ -390,7 +390,7 @@ export function StaffApplicationPage({
                     value={nationalIdRef}
                     onChange={(e) => setNationalIdRef(e.target.value)}
                     placeholder="Last 4 digits or reference"
-                    className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
+                    className="w-full rounded-[15px] bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
                   />
                 </div>
               </div>
@@ -405,7 +405,7 @@ export function StaffApplicationPage({
                   value={employmentHistory}
                   onChange={(e) => setEmploymentHistory(e.target.value)}
                   placeholder="Share previous retail, fashion boutique, customer service, or sales experience..."
-                  className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
+                  className="w-full rounded-[15px] bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
                 />
               </div>
 
@@ -418,7 +418,7 @@ export function StaffApplicationPage({
                   value={emergencyContact}
                   onChange={(e) => setEmergencyContact(e.target.value)}
                   placeholder="Name & phone number"
-                  className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
+                  className="w-full rounded-[15px] bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
                 />
               </div>
 
@@ -433,14 +433,14 @@ export function StaffApplicationPage({
                   value={additionalDetails}
                   onChange={(e) => setAdditionalDetails(e.target.value)}
                   placeholder="Any additional information relevant to your application..."
-                  className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
+                  className="w-full rounded-[15px] bg-[#0A0A0A] border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D8B66D]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 transition-colors"
+                className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 transition-colors"
               >
                 {busy ? 'Submitting Application...' : 'Submit Staff Application'}
               </button>

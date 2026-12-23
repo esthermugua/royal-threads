@@ -822,3 +822,87 @@ export const FIELD_LIMITS = {
 } as const;
 
 export const EMAIL_REGEX = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+// ---------------------------------------------------------------------------
+// Centralized ROYAL THREADS Email System Types
+// ---------------------------------------------------------------------------
+export type EmailAccountType = 'customer' | 'staff' | 'admin';
+
+export type EmailCategory =
+  | 'verification'
+  | 'onboarding'
+  | 'recovery'
+  | 'security'
+  | 'orders'
+  | 'payments'
+  | 'recruitment'
+  | 'operations'
+  | 'inventory'
+  | 'system';
+
+export type EmailDeliveryStatus =
+  | 'queued'
+  | 'accepted'
+  | 'delivered'
+  | 'bounced'
+  | 'failed'
+  | 'not_configured'
+  | 'skipped';
+
+export interface EmailTemplateOverride {
+  templateKey: string;
+  enabled: boolean;
+  subject: string;
+  heading: string;
+  body: string;
+  ctaLabel: string;
+  footerNote?: string;
+  updatedByUid?: string;
+  updatedAt?: Timestamp | null;
+}
+
+export interface EmailBrandingSettings {
+  brandName: string;
+  slogan: string;
+  accentColor: string;
+  fromDisplayName: string;
+  replyToEmail: string;
+  supportEmail: string;
+  footerNote: string;
+  dailyQuotaLimit: number;
+  updatedAt?: Timestamp | null;
+}
+
+export interface EmailLogRecord {
+  id: string;
+  templateKey: string;
+  accountType: EmailAccountType;
+  category: EmailCategory;
+  recipientEmail: string;
+  recipientName?: string;
+  subject: string;
+  status: EmailDeliveryStatus;
+  provider?: 'resend' | 'sendgrid' | 'none';
+  providerMessageId?: string;
+  idempotencyKey?: string;
+  relatedRef?: string;
+  attemptCount: number;
+  errorMessage?: string;
+  actorUid?: string;
+  createdAt?: Timestamp | null;
+  updatedAt?: Timestamp | null;
+  deliveredAt?: Timestamp | null;
+}
+
+export interface EmailProviderStatus {
+  providerConfigured: boolean;
+  providerName: 'resend' | 'sendgrid' | 'none';
+  fromAddress: string;
+  webhookConfigured: boolean;
+  firebaseAdminConfigured: boolean;
+  missingRequirements: string[];
+  dailyQuotaLimit: number;
+  sentLast24h: number;
+  adminEmailConfigured: string;
+}
+

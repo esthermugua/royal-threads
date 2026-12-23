@@ -64,7 +64,7 @@ export function ProductDetailPage({
           <button
             type="button"
             onClick={() => onNavigate({ page: 'shop', filter: 'all' })}
-            className="px-7 py-3 bg-[#101010] text-white text-xs font-semibold tracking-[0.14em] uppercase"
+            className="px-7 py-3 rounded-full bg-[#101010] text-white text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
           >
             Browse Marketplace
           </button>
@@ -122,7 +122,7 @@ export function ProductDetailPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-7 space-y-4">
-            <div className="relative bg-[#EAE7E1] aspect-[3/4] overflow-hidden group">
+            <div className="relative rounded-[24px] bg-[#EAE7E1] aspect-[3/4] overflow-hidden group shadow-[0_12px_32px_rgba(0,0,0,0.05)]">
               {!imgErr && activeImg ? (
                 <>
                   <img
@@ -137,7 +137,7 @@ export function ProductDetailPage({
                     type="button"
                     onClick={() => setZoomOpen(true)}
                     aria-label="Zoom image"
-                    className="absolute bottom-4 right-4 flex items-center gap-1.5 bg-[#080808]/80 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#D8B66D] hover:text-[#080808]"
+                    className="absolute bottom-4 right-4 rounded-full flex items-center gap-1.5 bg-[#080808]/80 backdrop-blur-xs px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#D8B66D] hover:text-[#080808]"
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
                     Zoom
@@ -160,9 +160,9 @@ export function ProductDetailPage({
                       setActiveImg(url);
                       setImgErr(false);
                     }}
-                    className={`h-24 w-20 overflow-hidden border transition ${
+                    className={`h-24 w-20 rounded-[14px] overflow-hidden border transition ${
                       activeImg === url
-                        ? 'border-[#101010] ring-1 ring-[#D8B66D]'
+                        ? 'border-[#101010] ring-2 ring-[#D8B66D]'
                         : 'border-black/10 opacity-75 hover:opacity-100'
                     }`}
                   >
@@ -178,13 +178,13 @@ export function ProductDetailPage({
             )}
           </div>
 
-          <div className="lg:col-span-5 lg:sticky lg:top-28 bg-white border border-[#101010]/10 p-8 lg:p-10">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 rounded-[24px] bg-white border border-[#101010]/8 p-8 lg:p-10 shadow-[0_14px_40px_rgba(0,0,0,0.04)]">
             <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#9A7A35]">
               {CATEGORY_LABELS[product.category]}
               {product.gender ? ` · ${GENDER_LABELS[product.gender]}` : ''} ·{' '}
               {available ? 'In Stock' : 'Sold Out'}
             </p>
-            <h1 className="mt-2 font-editorial text-[36px] sm:text-[42px] font-medium leading-tight">
+            <h1 className="mt-2 font-editorial text-[34px] sm:text-[40px] font-medium leading-tight">
               {product.name}
             </h1>
             <div className="mt-3 flex items-baseline gap-3">
@@ -216,10 +216,10 @@ export function ProductDetailPage({
                         setColour(c);
                         setSelectionError(null);
                       }}
-                      className={`px-4 py-2 text-xs font-medium border transition-colors ${
+                      className={`px-4 py-2 rounded-full text-xs font-medium border transition-colors ${
                         colour === c
                           ? 'border-[#101010] bg-[#101010] text-[#D8B66D]'
-                          : 'border-[#D4D0C7] text-[#333333] hover:border-[#101010]'
+                          : 'border-[#D4D0C7] text-[#333333] hover:border-[#D8B66D]'
                       }`}
                     >
                       {c}
@@ -243,10 +243,10 @@ export function ProductDetailPage({
                         setSize(s);
                         setSelectionError(null);
                       }}
-                      className={`px-4 py-2.5 text-xs font-medium border transition-colors min-w-[48px] ${
+                      className={`px-4 py-2.5 rounded-full text-xs font-medium border transition-colors min-w-[48px] ${
                         size === s
                           ? 'border-[#101010] bg-[#101010] text-white'
-                          : 'border-[#D4D0C7] text-[#333333] hover:border-[#101010]'
+                          : 'border-[#D4D0C7] text-[#333333] hover:border-[#D8B66D]'
                       }`}
                     >
                       {s}
@@ -257,7 +257,7 @@ export function ProductDetailPage({
             )}
 
             {selectionError && (
-              <p className="mt-4 border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+              <p className="mt-4 rounded-[18px] border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-700">
                 {selectionError}
               </p>
             )}
@@ -270,11 +270,11 @@ export function ProductDetailPage({
             </div>
 
             <div className="mt-4 flex items-center gap-4">
-              <div className="inline-flex items-center border border-[#D4D0C7]">
+              <div className="inline-flex items-center rounded-full border border-[#D4D0C7] overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="w-10 h-11 flex items-center justify-center hover:bg-[#F6F5F2]"
+                  className="w-10 h-11 flex items-center justify-center hover:bg-[#F6F5F2] transition-colors"
                   aria-label="Decrease quantity"
                 >
                   <Minus className="w-3.5 h-3.5" />
@@ -283,7 +283,7 @@ export function ProductDetailPage({
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.min(Math.max(1, product.stockCount), 20, q + 1))}
-                  className="w-10 h-11 flex items-center justify-center hover:bg-[#F6F5F2]"
+                  className="w-10 h-11 flex items-center justify-center hover:bg-[#F6F5F2] transition-colors"
                   aria-label="Increase quantity"
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -294,7 +294,7 @@ export function ProductDetailPage({
                 type="button"
                 disabled={!available}
                 onClick={handleAdd}
-                className="flex-1 h-11 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:bg-[#DDD9D0] disabled:text-[#777777] transition-colors flex items-center justify-center gap-2"
+                className="flex-1 h-11 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:bg-[#DDD9D0] disabled:text-[#777777] transition-colors flex items-center justify-center gap-2"
               >
                 {added && <Check className="w-4 h-4" />}
                 <span>{!available ? 'Sold Out' : added ? 'Added to Bag' : 'Add to Bag'}</span>
@@ -305,7 +305,7 @@ export function ProductDetailPage({
               type="button"
               disabled={!available}
               onClick={handleBuyNow}
-              className="mt-3 w-full h-11 bg-[#101010] text-white text-xs font-semibold tracking-[0.18em] uppercase hover:bg-[#191919] disabled:bg-[#DDD9D0] disabled:text-[#777777] transition-colors"
+              className="mt-3 w-full h-11 rounded-full bg-[#101010] text-white text-xs font-semibold tracking-[0.18em] uppercase hover:bg-[#191919] disabled:bg-[#DDD9D0] disabled:text-[#777777] transition-colors"
             >
               Proceed to Checkout
             </button>
@@ -353,14 +353,14 @@ export function ProductDetailPage({
             type="button"
             onClick={() => setZoomOpen(false)}
             aria-label="Close zoom view"
-            className="absolute top-6 right-6 p-2 text-white/80 hover:text-[#D8B66D]"
+            className="absolute top-6 right-6 p-2 rounded-full text-white/80 hover:text-[#D8B66D] hover:bg-white/10 transition-colors"
           >
             <X className="w-7 h-7" />
           </button>
           <img
             src={activeImg}
             alt={product.name}
-            className="max-h-[90vh] max-w-[90vw] object-contain"
+            className="max-h-[90vh] max-w-[90vw] rounded-[20px] object-contain"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

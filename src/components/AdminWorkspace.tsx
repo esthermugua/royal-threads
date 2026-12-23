@@ -31,7 +31,6 @@ import {
   UserCheck,
   Users,
 } from 'lucide-react';
-import { GmailPanel } from './GmailPanel';
 import { PosPanel } from './boutique/PosPanel';
 import { StockManagementPanel } from './boutique/StockManagementPanel';
 import { PurchasesAndSuppliersPanel } from './boutique/PurchasesAndSuppliersPanel';
@@ -40,6 +39,8 @@ import { AdminWalkInVerificationPanel } from './boutique/AdminWalkInVerification
 import { StockRequestsPanel } from './boutique/StockRequestsPanel';
 import { CategoriesAndBrandsPanel } from './boutique/CategoriesAndBrandsPanel';
 import { StaffManagementPanel } from './boutique/StaffManagementPanel';
+import { AdminSecurityPanel } from './boutique/AdminSecurityPanel';
+import { EmailManagementPanel } from './boutique/EmailManagementPanel';
 import {
   CAMPAIGN_IMAGES,
   DEFAULT_MENS_CATEGORIES,
@@ -684,7 +685,7 @@ export function AdminWorkspace({
                     key={item.id}
                     type="button"
                     onClick={() => onNavigate({ page: 'admin', tab: item.id })}
-                    className={`px-3.5 py-2 text-left text-xs font-medium tracking-[0.04em] flex items-center gap-2.5 whitespace-nowrap ${
+                    className={`rounded-[15px] px-3.5 py-2 text-left text-xs font-medium tracking-[0.04em] flex items-center gap-2.5 whitespace-nowrap transition-colors ${
                       active
                         ? 'bg-[#D8B66D] text-[#080808]'
                         : 'text-white/80 hover:bg-white/5 hover:text-[#D8B66D]'
@@ -703,14 +704,14 @@ export function AdminWorkspace({
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home' })}
-            className="w-full py-2.5 border border-white/20 text-xs uppercase tracking-[0.12em] hover:border-[#D8B66D] hover:text-[#D8B66D]"
+            className="w-full rounded-full py-2.5 border border-white/20 text-xs uppercase tracking-[0.12em] hover:border-[#D8B66D] hover:text-[#D8B66D] transition-colors"
           >
             View Live Storefront
           </button>
           <button
             type="button"
             onClick={() => void onSignOut()}
-            className="w-full py-2.5 text-xs uppercase tracking-[0.12em] text-[#A8A8A8] hover:text-white flex items-center justify-center gap-2"
+            className="w-full rounded-full py-2.5 text-xs uppercase tracking-[0.12em] text-[#A8A8A8] hover:text-white flex items-center justify-center gap-2 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
@@ -726,14 +727,14 @@ export function AdminWorkspace({
           <button
             type="button"
             onClick={() => void onSignOut()}
-            className="lg:hidden px-4 py-2 border border-[#101010]/20 text-xs"
+            className="lg:hidden rounded-full px-4 py-2 border border-[#101010]/20 text-xs hover:border-[#D8B66D] transition-colors"
           >
             Sign Out
           </button>
         </div>
 
         {notice && (
-          <div className="mb-6 border border-[#D8B66D] bg-[#FBF9F4] px-4 py-3 text-xs text-[#4A412A] flex items-center gap-2 print:hidden">
+          <div className="mb-6 rounded-[18px] border border-[#D8B66D] bg-[#FBF9F4] px-4 py-3 text-xs text-[#4A412A] flex items-center gap-2 print:hidden">
             <Check className="w-4 h-4 text-[#9A7A35] shrink-0" />
             <span>{notice}</span>
           </div>
@@ -752,7 +753,7 @@ export function AdminWorkspace({
                 { label: 'Pending FIFO Sales', value: pendingFifoCount },
                 { label: 'Registered Customers', value: customers.length },
               ].map((kpi) => (
-                <div key={kpi.label} className="bg-white border border-[#101010]/10 p-6">
+                <div key={kpi.label} className="rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
                   <p className="text-xs uppercase tracking-[0.1em] text-[#777777]">{kpi.label}</p>
                   <p className="mt-2 font-editorial text-4xl tabular-nums">{kpi.value}</p>
                 </div>
@@ -763,7 +764,7 @@ export function AdminWorkspace({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'admin', tab: 'pos' })}
-                className="bg-[#0D0D0D] text-white p-5 text-left hover:border-[#D8B66D] border border-transparent"
+                className="rounded-[20px] bg-[#0D0D0D] text-white p-6 text-left hover:border-[#D8B66D] border border-transparent transition-colors"
               >
                 <p className="text-[11px] uppercase tracking-[0.16em] text-[#D8B66D]">Boutique Counter</p>
                 <p className="mt-1 font-editorial text-2xl">Record Walk-In Sale</p>
@@ -772,7 +773,7 @@ export function AdminWorkspace({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'admin', tab: 'purchases' })}
-                className="bg-[#0D0D0D] text-white p-5 text-left hover:border-[#D8B66D] border border-transparent"
+                className="rounded-[20px] bg-[#0D0D0D] text-white p-6 text-left hover:border-[#D8B66D] border border-transparent transition-colors"
               >
                 <p className="text-[11px] uppercase tracking-[0.16em] text-[#D8B66D]">Restock</p>
                 <p className="mt-1 font-editorial text-2xl">Record Stock Purchase</p>
@@ -781,7 +782,7 @@ export function AdminWorkspace({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'admin', tab: 'profit' })}
-                className="bg-[#0D0D0D] text-white p-5 text-left hover:border-[#D8B66D] border border-transparent"
+                className="rounded-[20px] bg-[#0D0D0D] text-white p-6 text-left hover:border-[#D8B66D] border border-transparent transition-colors"
               >
                 <p className="text-[11px] uppercase tracking-[0.16em] text-[#D8B66D]">Finances</p>
                 <p className="mt-1 font-editorial text-2xl">Profit &amp; Loss (FIFO)</p>
@@ -792,7 +793,7 @@ export function AdminWorkspace({
             </div>
 
             {waServerStatus && !waServerStatus.configured && (
-              <div className="border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 flex items-start gap-2.5">
+              <div className="rounded-[18px] border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 flex items-start gap-2.5">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold uppercase tracking-[0.12em]">
@@ -810,7 +811,7 @@ export function AdminWorkspace({
         )}
 
         {activeTab === 'stock' && (
-          <div className="rounded-lg bg-[#0D0D0D] p-5 text-white">
+          <div className="rounded-[24px] bg-[#0D0D0D] p-5 text-white">
             <StockManagementPanel
               products={products}
               variants={variants}
@@ -825,7 +826,7 @@ export function AdminWorkspace({
         )}
 
         {activeTab === 'purchases' && (
-          <div className="rounded-lg bg-[#0D0D0D] p-5 text-white">
+          <div className="rounded-[24px] bg-[#0D0D0D] p-5 text-white">
             <PurchasesAndSuppliersPanel
               mode="purchases"
               products={products}
@@ -843,7 +844,7 @@ export function AdminWorkspace({
         )}
 
         {activeTab === 'suppliers' && (
-          <div className="rounded-lg bg-[#0D0D0D] p-5 text-white">
+          <div className="rounded-[24px] bg-[#0D0D0D] p-5 text-white">
             <PurchasesAndSuppliersPanel
               mode="suppliers"
               products={products}
@@ -858,7 +859,7 @@ export function AdminWorkspace({
         )}
 
         {activeTab === 'pos' && (
-          <div className="rounded-lg bg-[#0D0D0D] p-5 text-white print:bg-white print:p-0 print:text-black">
+          <div className="rounded-[24px] bg-[#0D0D0D] p-5 text-white print:bg-white print:p-0 print:text-black">
             <PosPanel
               products={products}
               variants={variants}
@@ -875,7 +876,7 @@ export function AdminWorkspace({
         )}
 
         {activeTab === 'walk-in-sales' && (
-          <div className="rounded-lg bg-[#0D0D0D] p-5 text-white">
+          <div className="rounded-[24px] bg-[#0D0D0D] p-5 text-white">
             <AdminWalkInVerificationPanel
               sales={physicalSales}
               categories={categories}
@@ -890,7 +891,7 @@ export function AdminWorkspace({
         )}
 
         {activeTab === 'stock-requests' && (
-          <div className="rounded-lg bg-[#0D0D0D] p-5 text-white">
+          <div className="rounded-[24px] bg-[#0D0D0D] p-5 text-white">
             <StockRequestsPanel
               mode="admin"
               requests={stockRequests}
@@ -904,7 +905,7 @@ export function AdminWorkspace({
         )}
 
         {(activeTab === 'categories' || activeTab === 'brands') && (
-          <div className="rounded-lg bg-[#0D0D0D] p-5 text-white">
+          <div className="rounded-[24px] bg-[#0D0D0D] p-5 text-white">
             <CategoriesAndBrandsPanel
               key={activeTab}
               initialSection={activeTab}
@@ -922,7 +923,7 @@ export function AdminWorkspace({
           activeTab === 'expenses' ||
           activeTab === 'valuation' ||
           activeTab === 'reports') && (
-          <div className="rounded-lg bg-[#0D0D0D] p-5 text-white print:bg-white print:p-0 print:text-black">
+          <div className="rounded-[24px] bg-[#0D0D0D] p-5 text-white print:bg-white print:p-0 print:text-black">
             <FinanceAndReportsPanel
               view={activeTab}
               products={products}
@@ -945,7 +946,7 @@ export function AdminWorkspace({
           <div className="space-y-8">
             <form
               onSubmit={handleSaveProduct}
-              className="bg-white border border-[#101010]/10 p-6 lg:p-8 space-y-4"
+              className="rounded-[24px] bg-white border border-[#101010]/10 p-6 lg:p-8 space-y-4 shadow-sm"
             >
               <div className="flex items-center justify-between">
                 <h2 className="font-editorial text-2xl">
@@ -968,18 +969,18 @@ export function AdminWorkspace({
                   value={prodName}
                   onChange={(e) => setProdName(e.target.value)}
                   placeholder="Product name"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm md:col-span-2"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm md:col-span-2"
                 />
                 <input
                   value={prodCode}
                   onChange={(e) => setProdCode(e.target.value)}
                   placeholder="SKU / Product Code (opt)"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
                 <select
                   value={prodCat}
                   onChange={(e) => setProdCat(e.target.value as CategorySlug)}
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 >
                   {(categories.length ? mergeCategoriesWithDefaults(categories) : DEFAULT_MENS_CATEGORIES).map((c) => (
                     <option key={c.slug} value={c.slug}>
@@ -992,7 +993,7 @@ export function AdminWorkspace({
                 <select
                   value={prodBrandId}
                   onChange={(e) => setProdBrandId(e.target.value)}
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 >
                   <option value="">No Brand Linked (Optional)</option>
                   {brands.map((b) => (
@@ -1004,7 +1005,7 @@ export function AdminWorkspace({
                 <select
                   value={prodGender}
                   onChange={(e) => setProdGender(e.target.value as ProductGender)}
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 >
                   {(['men', 'women', 'unisex'] as ProductGender[]).map((g) => (
                     <option key={g} value={g}>
@@ -1018,7 +1019,7 @@ export function AdminWorkspace({
                   value={prodReorder}
                   onChange={(e) => setProdReorder(e.target.value)}
                   placeholder="Low stock alert threshold"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
               </div>
 
@@ -1031,7 +1032,7 @@ export function AdminWorkspace({
                   value={prodPrice}
                   onChange={(e) => setProdPrice(e.target.value)}
                   placeholder="Price (KES)"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   type="number"
@@ -1040,14 +1041,14 @@ export function AdminWorkspace({
                   value={prodPrevPrice}
                   onChange={(e) => setProdPrevPrice(e.target.value)}
                   placeholder="Previous price (opt)"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   value={prodCurrency}
                   maxLength={3}
                   onChange={(e) => setProdCurrency(e.target.value.toUpperCase())}
                   placeholder="KES"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   required
@@ -1056,12 +1057,12 @@ export function AdminWorkspace({
                   value={prodStock}
                   onChange={(e) => setProdStock(e.target.value)}
                   placeholder="Stock qty"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
                 <select
                   value={prodStatus}
                   onChange={(e) => setProdStatus(e.target.value as ProductStatus)}
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 >
                   <option value="published">Published</option>
                   <option value="draft">Draft</option>
@@ -1074,19 +1075,19 @@ export function AdminWorkspace({
                   value={prodSizes}
                   onChange={(e) => setProdSizes(e.target.value)}
                   placeholder="Sizes (e.g. XS, S, M, L, XL)"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   value={prodColours}
                   onChange={(e) => setProdColours(e.target.value)}
                   placeholder="Colours (e.g. Black, Gold, Ivory)"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   value={prodCollection}
                   onChange={(e) => setProdCollection(e.target.value)}
                   placeholder="Collection (e.g. royal-collection)"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
               </div>
 
@@ -1095,22 +1096,22 @@ export function AdminWorkspace({
                   value={prodMaterial}
                   onChange={(e) => setProdMaterial(e.target.value)}
                   placeholder="Material / fabric (optional)"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   value={prodCare}
                   onChange={(e) => setProdCare(e.target.value)}
                   placeholder="Care instructions (optional)"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
               </div>
 
-              <div className="space-y-2 border border-dashed border-[#D4D0C7] bg-[#FBF9F4] p-4">
+              <div className="space-y-2 rounded-[20px] border border-dashed border-[#D4D0C7] bg-[#FBF9F4] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A412A]">
                     Product Photography
                   </span>
-                  <label className="inline-flex cursor-pointer items-center gap-2 bg-[#101010] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D8B66D] hover:bg-[#191919]">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#101010] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D8B66D] hover:bg-[#191919] transition-colors">
                     <Upload className="w-3.5 h-3.5" />
                     {uploadingImg ? 'Uploading...' : 'Upload From Device'}
                     <input
@@ -1127,14 +1128,14 @@ export function AdminWorkspace({
                   value={prodImage}
                   onChange={(e) => setProdImage(e.target.value)}
                   placeholder="Main image HTTPS URL or /src/assets/..."
-                  className="w-full border border-[#D4D0C7] bg-white px-3 py-2.5 text-sm"
+                  className="w-full rounded-[15px] border border-[#D4D0C7] bg-white px-3.5 py-2.5 text-sm"
                 />
                 <textarea
                   rows={2}
                   value={prodGallery}
                   onChange={(e) => setProdGallery(e.target.value)}
                   placeholder="Additional gallery image URLs (one per line, optional)"
-                  className="w-full border border-[#D4D0C7] bg-white px-3 py-2 text-xs"
+                  className="w-full rounded-[15px] border border-[#D4D0C7] bg-white px-3.5 py-2 text-xs"
                 />
               </div>
 
@@ -1144,17 +1145,17 @@ export function AdminWorkspace({
                 value={prodDesc}
                 onChange={(e) => setProdDesc(e.target.value)}
                 placeholder="Product description"
-                className="w-full border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
               />
               <button
                 type="submit"
-                className="px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em]"
+                className="rounded-full px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#E8D39C] transition-colors"
               >
                 {editingProductId ? 'Update Product' : 'Save Product'}
               </button>
             </form>
 
-            <div className="bg-white border border-[#101010]/10 p-6 overflow-x-auto">
+            <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 overflow-x-auto shadow-sm">
               {products.length === 0 ? (
                 <p className="text-sm text-[#666666] py-6 text-center">No products created yet.</p>
               ) : (
@@ -1189,7 +1190,7 @@ export function AdminWorkspace({
                               await loadAll();
                               await onStoreDataChanged();
                             }}
-                            className="border border-[#D4D0C7] px-2 py-1 text-xs"
+                            className="rounded-full border border-[#D4D0C7] px-3 py-1 text-xs"
                           >
                             <option value="published">published</option>
                             <option value="draft">draft</option>
@@ -1238,10 +1239,10 @@ export function AdminWorkspace({
                     key={st}
                     type="button"
                     onClick={() => setOrderStatusFilter(st)}
-                    className={`px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] border ${
+                    className={`rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] border transition-colors ${
                       orderStatusFilter === st
                         ? 'bg-[#101010] text-[#D8B66D] border-[#101010]'
-                        : 'bg-white text-[#444444] border-[#101010]/15'
+                        : 'bg-white text-[#444444] border-[#101010]/15 hover:border-[#D8B66D]'
                     }`}
                   >
                     {st === 'all' ? 'All Orders' : ORDER_STATUS_LABELS[st]}
@@ -1251,7 +1252,7 @@ export function AdminWorkspace({
             </div>
 
             <div className="grid gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-7 bg-white border border-[#101010]/10 p-6">
+              <div className="lg:col-span-7 rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
                 {filteredOrders.length === 0 ? (
                   <p className="text-sm text-[#666666] py-8 text-center">
                     No orders match this filter.
@@ -1294,7 +1295,7 @@ export function AdminWorkspace({
                 )}
               </div>
 
-              <div className="lg:col-span-5 bg-white border border-[#101010]/10 p-6">
+              <div className="lg:col-span-5 rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
                 {!selectedOrder ? (
                   <p className="text-sm text-[#777777] py-12 text-center">
                     Select an order to view items, update fulfillment &amp; payment status, or
@@ -1316,14 +1317,14 @@ export function AdminWorkspace({
                         )}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 bg-[#101010] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D8B66D]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#101010] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D8B66D] hover:bg-[#191919] transition-colors"
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
                         Chat
                       </a>
                     </div>
 
-                    <div className="text-xs space-y-1 bg-[#F6F5F2] p-3">
+                    <div className="rounded-[15px] text-xs space-y-1 bg-[#F6F5F2] p-3.5">
                       <p>
                         <strong>Address:</strong> {selectedOrder.shippingAddress},{' '}
                         {selectedOrder.town}, {selectedOrder.county}, {selectedOrder.country}
@@ -1360,7 +1361,7 @@ export function AdminWorkspace({
                         <select
                           value={ordStatusDraft}
                           onChange={(e) => setOrdStatusDraft(e.target.value as OrderStatus)}
-                          className="w-full border border-[#D4D0C7] px-2.5 py-2 text-xs"
+                          className="w-full rounded-[15px] border border-[#D4D0C7] px-3 py-2 text-xs"
                         >
                           {(Object.keys(ORDER_STATUS_LABELS) as OrderStatus[]).map((st) => (
                             <option key={st} value={st}>
@@ -1376,7 +1377,7 @@ export function AdminWorkspace({
                         <select
                           value={ordPayDraft}
                           onChange={(e) => setOrdPayDraft(e.target.value as PaymentStatus)}
-                          className="w-full border border-[#D4D0C7] px-2.5 py-2 text-xs"
+                          className="w-full rounded-[15px] border border-[#D4D0C7] px-3 py-2 text-xs"
                         >
                           {(Object.keys(PAYMENT_STATUS_LABELS) as PaymentStatus[]).map((ps) => (
                             <option key={ps} value={ps}>
@@ -1391,13 +1392,13 @@ export function AdminWorkspace({
                       value={ordRefDraft}
                       onChange={(e) => setOrdRefDraft(e.target.value)}
                       placeholder="Delivery / tracking reference (optional)"
-                      className="w-full border border-[#D4D0C7] px-3 py-2 text-xs"
+                      className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-xs"
                     />
                     <input
                       value={ordAgentDraft}
                       onChange={(e) => setOrdAgentDraft(e.target.value)}
                       placeholder="Rider / courier name (optional)"
-                      className="w-full border border-[#D4D0C7] px-3 py-2 text-xs"
+                      className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-xs"
                     />
                     {staff.length > 0 && (
                       <div>
@@ -1419,7 +1420,7 @@ export function AdminWorkspace({
                             showNotice(`Assigned ${selectedOrder.orderNumber} to ${targetStaff.fullName} and sent notification.`);
                             await loadAll();
                           }}
-                          className="w-full border border-[#D4D0C7] px-2.5 py-2 text-xs"
+                          className="w-full rounded-[15px] border border-[#D4D0C7] px-3 py-2 text-xs"
                         >
                           <option value="">Unassigned</option>
                           {staff.filter((s) => s.accountStatus === 'active').map((s) => (
@@ -1435,7 +1436,7 @@ export function AdminWorkspace({
                       value={ordNoteDraft}
                       onChange={(e) => setOrdNoteDraft(e.target.value)}
                       placeholder="Status note"
-                      className="w-full border border-[#D4D0C7] px-3 py-2 text-xs"
+                      className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-xs"
                     />
                     <label className="flex items-center gap-2 text-xs">
                       <input
@@ -1449,7 +1450,7 @@ export function AdminWorkspace({
                     <button
                       type="submit"
                       disabled={savingOrder}
-                      className="w-full py-2.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em]"
+                      className="w-full rounded-full py-2.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#E8D39C] transition-colors"
                     >
                       {savingOrder ? 'Saving...' : 'Save Order Update'}
                     </button>
@@ -1468,7 +1469,7 @@ export function AdminWorkspace({
                             showNotice(err instanceof Error ? err.message : 'Unable to release stock.');
                           }
                         }}
-                        className="w-full py-2 border border-[#D8B66D] text-[#7A5E21] text-xs font-semibold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-1.5"
+                        className="w-full rounded-full py-2 border border-[#D8B66D] text-[#7A5E21] text-xs font-semibold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-1.5"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         Release Stock Back to Inventory
@@ -1501,7 +1502,7 @@ export function AdminWorkspace({
 
         {activeTab === 'inventory' && (
           <div className="space-y-8">
-            <div className="bg-white border border-[#101010]/10 p-6 overflow-x-auto">
+            <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 overflow-x-auto shadow-sm">
               <h2 className="font-editorial text-2xl mb-4">Stock Levels</h2>
               {products.length === 0 ? (
                 <p className="text-sm text-[#666666] py-8 text-center">
@@ -1538,7 +1539,7 @@ export function AdminWorkspace({
                                 await onStoreDataChanged();
                               }
                             }}
-                            className="w-24 border border-[#D4D0C7] px-2 py-1 text-xs tabular-nums"
+                            className="w-24 rounded-[12px] border border-[#D4D0C7] px-2.5 py-1 text-xs tabular-nums"
                           />
                         </td>
                         <td className="py-3 pr-4 tabular-nums">{p.salesCount}</td>
@@ -1558,7 +1559,7 @@ export function AdminWorkspace({
               )}
             </div>
 
-            <div className="bg-white border border-[#101010]/10 p-6">
+            <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
               <h2 className="font-editorial text-2xl mb-4">Inventory Movements ({movements.length})</h2>
               {movements.length === 0 ? (
                 <p className="text-sm text-[#666666]">No stock movements logged yet.</p>
@@ -1589,7 +1590,7 @@ export function AdminWorkspace({
         {activeTab === 'whatsapp' && (
           <div className="space-y-6">
             <div
-              className={`border p-5 text-xs ${
+              className={`rounded-[18px] border p-5 text-xs ${
                 waServerStatus?.configured
                   ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
                   : 'border-amber-200 bg-amber-50 text-amber-900'
@@ -1608,13 +1609,13 @@ export function AdminWorkspace({
               </p>
             </div>
 
-            <div className="bg-white border border-[#101010]/10 p-6 overflow-x-auto">
+            <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 overflow-x-auto shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-editorial text-2xl">Notification Logs ({waLogs.length})</h2>
                 <button
                   type="button"
                   onClick={() => void loadAll()}
-                  className="inline-flex items-center gap-1.5 border border-black/15 px-3 py-1.5 text-xs"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-black/15 px-4 py-1.5 text-xs hover:border-[#D8B66D] transition-colors"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   Refresh
@@ -1660,7 +1661,7 @@ export function AdminWorkspace({
                                 await loadAll();
                                 showNotice(`Retried WhatsApp alert for ${log.orderNumber}.`);
                               }}
-                              className="border border-black/20 px-2.5 py-1 hover:border-[#D8B66D]"
+                              className="rounded-full border border-black/20 px-3 py-1 hover:border-[#D8B66D] transition-colors"
                             >
                               Retry
                             </button>
@@ -1676,7 +1677,7 @@ export function AdminWorkspace({
         )}
 
         {activeTab === 'customers' && (
-          <div className="bg-white border border-[#101010]/10 p-6 overflow-x-auto">
+          <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 overflow-x-auto shadow-sm">
             {customers.length === 0 ? (
               <p className="text-sm text-[#666666] py-8 text-center">
                 No registered customers yet.
@@ -1706,7 +1707,7 @@ export function AdminWorkspace({
                             await loadAll();
                             showNotice(`Customer status updated to ${next}.`);
                           }}
-                          className="px-3 py-1 border border-[#101010]/20 text-xs hover:border-[#D8B66D]"
+                          className="rounded-full px-4 py-1 border border-[#101010]/20 text-xs hover:border-[#D8B66D] transition-colors"
                         >
                           {c.accountStatus === 'active' ? 'Suspend' : 'Reactivate'}
                         </button>
@@ -1736,7 +1737,7 @@ export function AdminWorkspace({
           <div className="space-y-8">
             <form
               onSubmit={handleCreatePromo}
-              className="bg-white border border-[#101010]/10 p-6 space-y-4"
+              className="rounded-[24px] bg-white border border-[#101010]/10 p-6 space-y-4 shadow-sm"
             >
               <h2 className="font-editorial text-2xl">Publish Approved Offer</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1745,20 +1746,20 @@ export function AdminWorkspace({
                   value={promoTitle}
                   onChange={(e) => setPromoTitle(e.target.value)}
                   placeholder="Offer title"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   required
                   value={promoDiscount}
                   onChange={(e) => setPromoDiscount(e.target.value)}
                   placeholder="Label (e.g. 15% Off)"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   value={promoCode}
                   onChange={(e) => setPromoCode(e.target.value)}
                   placeholder="Code (optional)"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   type="number"
@@ -1766,7 +1767,7 @@ export function AdminWorkspace({
                   value={promoDays}
                   onChange={(e) => setPromoDays(e.target.value)}
                   placeholder="Duration days"
-                  className="border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                  className="rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
                 />
               </div>
               <input
@@ -1774,7 +1775,7 @@ export function AdminWorkspace({
                 value={promoSub}
                 onChange={(e) => setPromoSub(e.target.value)}
                 placeholder="Short offer description"
-                className="w-full border border-[#D4D0C7] px-3 py-2.5 text-sm"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2.5 text-sm"
               />
               <label className="inline-flex items-center gap-2 text-xs">
                 <input
@@ -1788,14 +1789,14 @@ export function AdminWorkspace({
               <div>
                 <button
                   type="submit"
-                  className="px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em]"
+                  className="rounded-full px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#E8D39C] transition-colors"
                 >
                   Publish Offer
                 </button>
               </div>
             </form>
 
-            <div className="bg-white border border-[#101010]/10 p-6">
+            <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
               <h2 className="font-editorial text-2xl mb-4">Active Offers ({promotions.length})</h2>
               <ul className="divide-y divide-[#101010]/10">
                 {promotions.map((pr) => (
@@ -1823,7 +1824,7 @@ export function AdminWorkspace({
               </ul>
             </div>
 
-            <div className="bg-white border border-[#101010]/10 p-6">
+            <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
               <h2 className="font-editorial text-2xl mb-4">
                 Customer Reviews Moderation ({reviews.length})
               </h2>
@@ -1853,7 +1854,7 @@ export function AdminWorkspace({
                             await loadAll();
                             await onStoreDataChanged();
                           }}
-                          className="px-3 py-1.5 bg-[#101010] text-white text-xs"
+                          className="rounded-full px-4 py-1.5 bg-[#101010] text-white text-xs"
                         >
                           Approve
                         </button>
@@ -1864,7 +1865,7 @@ export function AdminWorkspace({
                             await loadAll();
                             await onStoreDataChanged();
                           }}
-                          className="px-3 py-1.5 border border-[#A84444]/40 text-xs text-[#7F2C2C]"
+                          className="rounded-full px-4 py-1.5 border border-[#A84444]/40 text-xs text-[#7F2C2C]"
                         >
                           Reject
                         </button>
@@ -1879,7 +1880,7 @@ export function AdminWorkspace({
 
         {activeTab === 'finance' && (
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="bg-white border border-[#101010]/10 p-8 space-y-2">
+            <div className="rounded-[20px] bg-white border border-[#101010]/10 p-8 space-y-2 shadow-sm">
               <p className="text-xs uppercase tracking-[0.12em] text-[#777777]">
                 Confirmed Paid Revenue (KES)
               </p>
@@ -1890,7 +1891,7 @@ export function AdminWorkspace({
                 From {paidOrders.length} order(s) marked as paid.
               </p>
             </div>
-            <div className="bg-white border border-[#101010]/10 p-8 space-y-2">
+            <div className="rounded-[20px] bg-white border border-[#101010]/10 p-8 space-y-2 shadow-sm">
               <p className="text-xs uppercase tracking-[0.12em] text-[#777777]">
                 Non-Cancelled Order Volume (KES)
               </p>
@@ -1905,7 +1906,8 @@ export function AdminWorkspace({
         )}
 
         {activeTab === 'email' && (
-          <GmailPanel
+          <EmailManagementPanel
+            account={account}
             prefillTo={lastInviteMeta?.email || ''}
             prefillSubject={
               lastInviteMeta ? 'Your Royal Threads Staff Invitation' : ''
@@ -1916,20 +1918,21 @@ export function AdminWorkspace({
                 : ''
             }
             prefillCtaUrl={lastInviteMeta?.url || ''}
+            showNotice={showNotice}
           />
         )}
 
         {activeTab === 'settings' && (
           <form
             onSubmit={handleSaveSettings}
-            className="bg-white border border-[#101010]/10 p-8 space-y-4 max-w-2xl"
+            className="rounded-[24px] bg-white border border-[#101010]/10 p-8 space-y-4 max-w-2xl shadow-sm"
           >
             <input
               required
               value={setBrand}
               onChange={(e) => setSetBrand(e.target.value)}
               placeholder="Brand name"
-              className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm"
+              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
             />
             <input
               required
@@ -1937,20 +1940,20 @@ export function AdminWorkspace({
               value={setEmail}
               onChange={(e) => setSetEmail(e.target.value)}
               placeholder="Support email"
-              className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm"
+              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
             />
             <div className="grid gap-4 sm:grid-cols-2">
               <input
                 value={setPhone}
                 onChange={(e) => setSetPhone(e.target.value)}
                 placeholder="Support phone"
-                className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
               />
               <input
                 value={setWhatsapp}
                 onChange={(e) => setSetWhatsapp(e.target.value)}
                 placeholder="Boutique WhatsApp (+254...)"
-                className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
               />
             </div>
             <div>
@@ -1962,7 +1965,7 @@ export function AdminWorkspace({
                 min={0}
                 value={setDeliveryFee}
                 onChange={(e) => setSetDeliveryFee(e.target.value)}
-                className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
               />
             </div>
             <div>
@@ -1992,18 +1995,18 @@ export function AdminWorkspace({
               value={setShip}
               onChange={(e) => setSetShip(e.target.value)}
               placeholder="Shipping / delivery note shown at checkout"
-              className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm"
+              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
             />
             <textarea
               rows={2}
               value={setReturn}
               onChange={(e) => setSetReturn(e.target.value)}
               placeholder="Return policy note"
-              className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm"
+              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm"
             />
             <button
               type="submit"
-              className="px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em]"
+              className="rounded-full px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#E8D39C] transition-colors"
             >
               Save Settings
             </button>
@@ -2011,28 +2014,12 @@ export function AdminWorkspace({
         )}
 
         {activeTab === 'security' && (
-          <div className="bg-white border border-[#101010]/10 p-6">
-            <h2 className="font-editorial text-2xl mb-4">
-              Account Audit Logs ({auditLogs.length})
-            </h2>
-            {auditLogs.length === 0 ? (
-              <p className="text-sm text-[#666666]">No audit events recorded yet.</p>
-            ) : (
-              <ul className="divide-y divide-[#101010]/10 text-sm">
-                {auditLogs.map((log) => (
-                  <li key={log.id} className="py-3 flex flex-wrap justify-between gap-2">
-                    <div>
-                      <p className="font-medium">{log.action}</p>
-                      <p className="text-xs text-[#666666]">{log.details}</p>
-                    </div>
-                    <p className="text-xs text-[#888888] tabular-nums">
-                      {log.createdAt ? log.createdAt.toDate().toLocaleString() : '—'}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+          <AdminSecurityPanel
+            account={account}
+            auditLogs={auditLogs}
+            onRefreshLogs={loadAll}
+            showNotice={showNotice}
+          />
         )}
       </main>
     </div>

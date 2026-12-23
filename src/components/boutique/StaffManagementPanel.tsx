@@ -513,7 +513,7 @@ export function StaffManagementPanel({
               setSection(card.id);
               setStatusFilter('all');
             }}
-            className={`text-left border p-4 transition-colors ${
+            className={`rounded-[20px] text-left border p-4 transition-colors ${
               section === card.id
                 ? 'bg-[#101010] border-[#D8B66D] text-white'
                 : 'bg-white border-[#101010]/10 hover:border-[#D8B66D]'
@@ -538,7 +538,7 @@ export function StaffManagementPanel({
       </div>
 
       {/* Action Toolbar */}
-      <div className="bg-white border border-[#101010]/10 p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-[20px] bg-white border border-[#101010]/10 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -546,7 +546,7 @@ export function StaffManagementPanel({
               setShowInviteForm((s) => !s);
               if (!showInviteForm) setCreatedInvite(null);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#E8D39C]"
+            className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#E8D39C] transition-colors"
           >
             <UserPlus className="w-4 h-4" />
             <span>{showInviteForm ? 'Close Invite Form' : 'Invite New Staff'}</span>
@@ -557,7 +557,7 @@ export function StaffManagementPanel({
               setSection('audit');
               setStatusFilter('all');
             }}
-            className={`px-4 py-2.5 text-xs uppercase tracking-[0.12em] border ${
+            className={`rounded-full px-4 py-2.5 text-xs uppercase tracking-[0.12em] border transition-colors ${
               section === 'audit'
                 ? 'bg-[#101010] text-white border-[#101010]'
                 : 'border-[#101010]/20 text-[#333333] hover:border-[#101010]'
@@ -570,7 +570,7 @@ export function StaffManagementPanel({
         <button
           type="button"
           onClick={() => void Promise.all([loadApplications(), onRefresh()])}
-          className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#101010]/20 text-xs hover:border-[#101010]"
+          className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 border border-[#101010]/20 text-xs hover:border-[#101010] transition-colors"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Refresh</span>
@@ -579,7 +579,7 @@ export function StaffManagementPanel({
 
       {/* Issued Activation Link Banner (post-approval) */}
       {issuedActivation && (
-        <div className="border-2 border-[#D8B66D] bg-[#FBF8F0] p-5 space-y-3">
+        <div className="rounded-[20px] border-2 border-[#D8B66D] bg-[#FBF8F0] p-5 space-y-3">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C6A22]">
@@ -607,12 +607,12 @@ export function StaffManagementPanel({
             <input
               readOnly
               value={issuedActivation.url}
-              className="flex-1 min-w-[240px] bg-white border border-[#D4D0C7] px-3 py-2 text-xs"
+              className="flex-1 min-w-[240px] rounded-[15px] bg-white border border-[#D4D0C7] px-3.5 py-2 text-xs"
             />
             <button
               type="button"
               onClick={() => handleCopy('activation', issuedActivation.url)}
-              className="px-4 py-2 bg-[#101010] text-white text-xs inline-flex items-center gap-1.5"
+              className="rounded-full px-4 py-2 bg-[#101010] text-white text-xs inline-flex items-center gap-1.5"
             >
               <Copy className="w-3.5 h-3.5" />
               <span>{copiedId === 'activation' ? 'Copied' : 'Copy Link'}</span>
@@ -621,7 +621,7 @@ export function StaffManagementPanel({
               href={buildWhatsAppShareUrl(issuedActivation.phone, activationShareText)}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 bg-[#25D366] text-[#080808] text-xs font-semibold inline-flex items-center gap-1.5"
+              className="rounded-full px-4 py-2 bg-[#25D366] text-[#080808] text-xs font-semibold inline-flex items-center gap-1.5"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>WhatsApp</span>
@@ -632,7 +632,7 @@ export function StaffManagementPanel({
                 `ROYAL THREADS Staff Approval (${issuedActivation.appRef})`,
                 activationShareText
               )}
-              className="px-4 py-2 bg-[#D8B66D] text-[#080808] text-xs font-semibold inline-flex items-center gap-1.5"
+              className="rounded-full px-4 py-2 bg-[#D8B66D] text-[#080808] text-xs font-semibold inline-flex items-center gap-1.5"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>Email</span>
@@ -645,7 +645,7 @@ export function StaffManagementPanel({
       {showInviteForm && (
         <form
           onSubmit={handleCreateInvite}
-          className="bg-white border border-[#D8B66D]/60 p-6 space-y-5"
+          className="rounded-[24px] bg-white border border-[#D8B66D]/60 p-6 space-y-5 shadow-sm"
         >
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -674,7 +674,7 @@ export function StaffManagementPanel({
                 value={invName}
                 onChange={(e) => setInvName(e.target.value)}
                 placeholder="Candidate full name"
-                className="w-full border border-[#D4D0C7] px-3 py-2 text-sm"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-sm"
               />
             </div>
             <div>
@@ -686,7 +686,7 @@ export function StaffManagementPanel({
                 value={invEmail}
                 onChange={(e) => setInvEmail(e.target.value)}
                 placeholder="Locks invite to this email"
-                className="w-full border border-[#D4D0C7] px-3 py-2 text-sm"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-sm"
               />
             </div>
             <div>
@@ -697,7 +697,7 @@ export function StaffManagementPanel({
                 value={invPhone}
                 onChange={(e) => setInvPhone(e.target.value)}
                 placeholder="+254 7XX XXX XXX"
-                className="w-full border border-[#D4D0C7] px-3 py-2 text-sm"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-sm"
               />
             </div>
             <div>
@@ -709,7 +709,7 @@ export function StaffManagementPanel({
                 value={invDept}
                 onChange={(e) => setInvDept(e.target.value)}
                 placeholder="e.g. Boutique Sales"
-                className="w-full border border-[#D4D0C7] px-3 py-2 text-sm"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-sm"
               />
             </div>
             <div>
@@ -720,7 +720,7 @@ export function StaffManagementPanel({
                 value={invJobTitle}
                 onChange={(e) => setInvJobTitle(e.target.value)}
                 placeholder="e.g. Sales Associate"
-                className="w-full border border-[#D4D0C7] px-3 py-2 text-sm"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-sm"
               />
             </div>
             <div>
@@ -730,7 +730,7 @@ export function StaffManagementPanel({
               <select
                 value={invReplacesUid}
                 onChange={(e) => setInvReplacesUid(e.target.value)}
-                className="w-full border border-[#D4D0C7] px-3 py-2 text-sm bg-white"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-sm bg-white"
               >
                 <option value="">New Position (Not a replacement)</option>
                 {activeStaffList.map((st) => (
@@ -750,7 +750,7 @@ export function StaffManagementPanel({
                 max={30}
                 value={invDays}
                 onChange={(e) => setInvDays(e.target.value)}
-                className="w-full border border-[#D4D0C7] px-3 py-2 text-sm tabular-nums"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-sm tabular-nums"
               />
             </div>
             <div>
@@ -763,7 +763,7 @@ export function StaffManagementPanel({
                 max={20}
                 value={invMaxUses}
                 onChange={(e) => setInvMaxUses(e.target.value)}
-                className="w-full border border-[#D4D0C7] px-3 py-2 text-sm tabular-nums"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-sm tabular-nums"
               />
             </div>
             <div>
@@ -774,7 +774,7 @@ export function StaffManagementPanel({
                 value={invPrompt}
                 onChange={(e) => setInvPrompt(e.target.value)}
                 placeholder="e.g. Share preferred shift hours"
-                className="w-full border border-[#D4D0C7] px-3 py-2 text-sm"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-sm"
               />
             </div>
           </div>
@@ -805,13 +805,13 @@ export function StaffManagementPanel({
           <button
             type="submit"
             disabled={invBusy}
-            className="px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em] disabled:opacity-60"
+            className="rounded-full px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em] disabled:opacity-60 hover:bg-[#E8D39C] transition-colors"
           >
             {invBusy ? 'Generating Secure Link...' : 'Generate Invitation Link'}
           </button>
 
           {createdInvite && (
-            <div className="border border-[#D8B66D] bg-[#FBF9F4] p-4 space-y-3">
+            <div className="rounded-[18px] border border-[#D8B66D] bg-[#FBF9F4] p-4 space-y-3">
               <p className="text-xs font-semibold text-[#4A412A]">
                 Invitation Ready · Ref: {createdInvite.referenceCode}
               </p>
@@ -819,7 +819,7 @@ export function StaffManagementPanel({
                 <input
                   readOnly
                   value={createdInvite.url}
-                  className="flex-1 min-w-[240px] bg-white border border-[#D4D0C7] px-3 py-2 text-xs"
+                  className="flex-1 min-w-[240px] rounded-[15px] bg-white border border-[#D4D0C7] px-3.5 py-2 text-xs"
                 />
                 <button
                   type="button"
@@ -833,7 +833,7 @@ export function StaffManagementPanel({
                     );
                     await onRefresh();
                   }}
-                  className="px-4 py-2 bg-[#101010] text-white text-xs inline-flex items-center gap-1.5"
+                  className="rounded-full px-4 py-2 bg-[#101010] text-white text-xs inline-flex items-center gap-1.5"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{copiedId === 'invite' ? 'Copied' : 'Copy Link'}</span>
@@ -850,7 +850,7 @@ export function StaffManagementPanel({
                       createdInvite.referenceCode
                     ).then(onRefresh);
                   }}
-                  className="px-4 py-2 bg-[#25D366] text-[#080808] text-xs font-semibold inline-flex items-center gap-1.5"
+                  className="rounded-full px-4 py-2 bg-[#25D366] text-[#080808] text-xs font-semibold inline-flex items-center gap-1.5"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>Share WhatsApp</span>
@@ -869,7 +869,7 @@ export function StaffManagementPanel({
                       createdInvite.referenceCode
                     ).then(onRefresh);
                   }}
-                  className="px-4 py-2 bg-[#D8B66D] text-[#080808] text-xs font-semibold inline-flex items-center gap-1.5"
+                  className="rounded-full px-4 py-2 bg-[#D8B66D] text-[#080808] text-xs font-semibold inline-flex items-center gap-1.5"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   <span>Share Email</span>
@@ -877,7 +877,7 @@ export function StaffManagementPanel({
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'admin', tab: 'email' })}
-                  className="px-4 py-2 border border-[#101010]/20 text-xs"
+                  className="rounded-full px-4 py-2 border border-[#101010]/20 text-xs"
                 >
                   Open Gmail
                 </button>
@@ -888,7 +888,7 @@ export function StaffManagementPanel({
       )}
 
       {/* Search & Filter Bar */}
-      <div className="bg-white border border-[#101010]/10 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="rounded-[20px] bg-white border border-[#101010]/10 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 shadow-sm">
         <div className="relative">
           <Search className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -896,13 +896,13 @@ export function StaffManagementPanel({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search name, email, ref..."
-            className="w-full border border-[#D4D0C7] pl-9 pr-3 py-2 text-xs"
+            className="w-full rounded-full border border-[#D4D0C7] pl-9 pr-3 py-2 text-xs"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="border border-[#D4D0C7] px-3 py-2 text-xs bg-white"
+          className="rounded-[15px] border border-[#D4D0C7] px-3 py-2 text-xs bg-white"
         >
           <option value="all">All Statuses</option>
           {section === 'pending_apps' && (
@@ -934,20 +934,20 @@ export function StaffManagementPanel({
           value={dateFrom}
           onChange={(e) => setDateFrom(e.target.value)}
           aria-label="Filter from date"
-          className="border border-[#D4D0C7] px-3 py-2 text-xs"
+          className="rounded-[15px] border border-[#D4D0C7] px-3 py-2 text-xs"
         />
         <input
           type="date"
           value={dateTo}
           onChange={(e) => setDateTo(e.target.value)}
           aria-label="Filter to date"
-          className="border border-[#D4D0C7] px-3 py-2 text-xs"
+          className="rounded-[15px] border border-[#D4D0C7] px-3 py-2 text-xs"
         />
       </div>
 
       {/* SECTION: ACTIVE STAFF */}
       {section === 'active' && (
-        <div className="bg-white border border-[#101010]/10 p-6">
+        <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
           <h2 className="font-editorial text-2xl mb-4">
             Active Staff ({filteredActiveStaff.length})
           </h2>
@@ -978,14 +978,14 @@ export function StaffManagementPanel({
                           setMetaStaffId(st.staffId || '');
                           setMetaJobTitle(st.jobTitle || '');
                         }}
-                        className="px-3 py-1.5 border border-[#101010]/20 text-xs hover:border-[#101010]"
+                        className="rounded-full px-3.5 py-1.5 border border-[#101010]/20 text-xs hover:border-[#101010]"
                       >
                         Edit ID / Title
                       </button>
                       <button
                         type="button"
                         onClick={() => handleOpenReplace(st)}
-                        className="px-3 py-1.5 border border-[#D8B66D] text-xs text-[#73571A] hover:bg-[#FBF8F0]"
+                        className="rounded-full px-3.5 py-1.5 border border-[#D8B66D] text-xs text-[#73571A] hover:bg-[#FBF8F0]"
                       >
                         Invite Replacement
                       </button>
@@ -996,7 +996,7 @@ export function StaffManagementPanel({
                           showNotice(`Suspended ${st.fullName}.`);
                           await onRefresh();
                         }}
-                        className="px-3 py-1.5 border border-[#101010]/20 text-xs"
+                        className="rounded-full px-3.5 py-1.5 border border-[#101010]/20 text-xs"
                       >
                         Suspend
                       </button>
@@ -1007,7 +1007,7 @@ export function StaffManagementPanel({
                           setDeactivateReason('');
                           setReplacementUid('');
                         }}
-                        className="px-3 py-1.5 border border-[#A84444]/40 text-xs text-[#7F2C2C] inline-flex items-center gap-1"
+                        className="rounded-full px-3.5 py-1.5 border border-[#A84444]/40 text-xs text-[#7F2C2C] inline-flex items-center gap-1"
                       >
                         <UserMinus className="w-3.5 h-3.5" />
                         <span>Deactivate</span>
@@ -1016,18 +1016,18 @@ export function StaffManagementPanel({
                   </div>
 
                   {editingMetaUid === st.uid && (
-                    <div className="bg-[#F6F5F2] border border-[#101010]/10 p-3 flex flex-wrap items-center gap-2">
+                    <div className="rounded-[15px] bg-[#F6F5F2] border border-[#101010]/10 p-3 flex flex-wrap items-center gap-2">
                       <input
                         value={metaStaffId}
                         onChange={(e) => setMetaStaffId(e.target.value)}
                         placeholder="Staff ID / Code"
-                        className="bg-white border border-[#D4D0C7] px-3 py-1.5 text-xs"
+                        className="rounded-[15px] bg-white border border-[#D4D0C7] px-3 py-1.5 text-xs"
                       />
                       <input
                         value={metaJobTitle}
                         onChange={(e) => setMetaJobTitle(e.target.value)}
                         placeholder="Job Title"
-                        className="bg-white border border-[#D4D0C7] px-3 py-1.5 text-xs"
+                        className="rounded-[15px] bg-white border border-[#D4D0C7] px-3 py-1.5 text-xs"
                       />
                       <button
                         type="button"
@@ -1040,7 +1040,7 @@ export function StaffManagementPanel({
                           showNotice(`Updated staff profile details for ${st.fullName}.`);
                           await onRefresh();
                         }}
-                        className="px-4 py-1.5 bg-[#101010] text-white text-xs"
+                        className="rounded-full px-4 py-1.5 bg-[#101010] text-white text-xs"
                       >
                         Save
                       </button>
@@ -1085,7 +1085,7 @@ export function StaffManagementPanel({
 
       {/* SECTION: PENDING & APPROVED APPLICATIONS */}
       {section === 'pending_apps' && (
-        <div className="bg-white border border-[#101010]/10 p-6">
+        <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
           <h2 className="font-editorial text-2xl mb-4">
             Staff Applications ({filteredPendingApps.length})
           </h2>
@@ -1134,7 +1134,7 @@ export function StaffManagementPanel({
                       </td>
                       <td className="py-3.5 pr-4">
                         <span
-                          className={`inline-block px-2 py-0.5 text-[10px] uppercase tracking-[0.1em] border ${
+                          className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] uppercase tracking-[0.1em] border ${
                             app.status === 'pending_review'
                               ? 'border-[#D8B66D] bg-[#FBF8F0] text-[#7A5B16]'
                               : app.status === 'approved'
@@ -1153,7 +1153,7 @@ export function StaffManagementPanel({
                             setReviewNotesDraft(app.reviewNotes || '');
                             setDecisionMessageDraft(app.decisionMessage || '');
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101010] text-white text-xs hover:bg-[#D8B66D] hover:text-[#080808]"
+                          className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 bg-[#101010] text-white text-xs hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>Review</span>
@@ -1170,7 +1170,7 @@ export function StaffManagementPanel({
 
       {/* SECTION: INVITATIONS & EXPIRED */}
       {(section === 'invitations' || section === 'expired') && (
-        <div className="bg-white border border-[#101010]/10 p-6">
+        <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
           <h2 className="font-editorial text-2xl mb-4">
             {section === 'expired' ? 'Expired Invitations' : 'Invitations Sent'} (
             {filteredInvitations.length})
@@ -1217,7 +1217,7 @@ export function StaffManagementPanel({
                       )}
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] border border-[#101010]/15 bg-[#F6F5F2]">
+                      <span className="rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] border border-[#101010]/15 bg-[#F6F5F2]">
                         {STAFF_INVITATION_STATUS_LABELS[inv.effectiveStatus]}
                       </span>
                       {canRevoke && (
@@ -1233,7 +1233,7 @@ export function StaffManagementPanel({
                             showNotice('Invitation revoked.');
                             await onRefresh();
                           }}
-                          className="px-3 py-1 border border-[#A84444]/40 text-xs text-[#7F2C2C]"
+                          className="rounded-full px-3.5 py-1 border border-[#A84444]/40 text-xs text-[#7F2C2C]"
                         >
                           Revoke
                         </button>
@@ -1249,7 +1249,7 @@ export function StaffManagementPanel({
 
       {/* SECTION: REJECTED APPLICATIONS */}
       {section === 'rejected' && (
-        <div className="bg-white border border-[#101010]/10 p-6">
+        <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
           <h2 className="font-editorial text-2xl mb-4">
             Rejected Applications ({filteredRejectedApps.length})
           </h2>
@@ -1286,7 +1286,7 @@ export function StaffManagementPanel({
                       setReviewNotesDraft(app.reviewNotes || '');
                       setDecisionMessageDraft(app.decisionMessage || '');
                     }}
-                    className="px-3 py-1.5 border border-[#101010]/20 text-xs"
+                    className="rounded-full px-3.5 py-1.5 border border-[#101010]/20 text-xs"
                   >
                     View Record
                   </button>
@@ -1299,7 +1299,7 @@ export function StaffManagementPanel({
 
       {/* SECTION: DEACTIVATED STAFF */}
       {section === 'deactivated' && (
-        <div className="bg-white border border-[#101010]/10 p-6">
+        <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
           <h2 className="font-editorial text-2xl mb-4">
             Deactivated &amp; Suspended Staff ({filteredDeactivatedStaff.length})
           </h2>
@@ -1320,7 +1320,7 @@ export function StaffManagementPanel({
                   <div className="space-y-1">
                     <p className="font-medium text-sm">
                       {st.fullName} · {st.department}{' '}
-                      <span className="text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 border border-[#A84444]/30 text-[#7F2C2C] ml-2">
+                      <span className="rounded-full text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 border border-[#A84444]/30 text-[#7F2C2C] ml-2">
                         {st.accountStatus}
                       </span>
                     </p>
@@ -1350,7 +1350,7 @@ export function StaffManagementPanel({
                       showNotice(`Reactivated ${st.fullName}.`);
                       await onRefresh();
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-emerald-700/30 text-xs text-emerald-800 hover:bg-emerald-50"
+                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 border border-emerald-700/30 text-xs text-emerald-800 hover:bg-emerald-50"
                   >
                     <UserCheck className="w-3.5 h-3.5" />
                     <span>Reactivate</span>
@@ -1364,7 +1364,7 @@ export function StaffManagementPanel({
 
       {/* SECTION: RECRUITMENT AUDIT LOG */}
       {section === 'audit' && (
-        <div className="bg-white border border-[#101010]/10 p-6">
+        <div className="rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-sm">
           <h2 className="font-editorial text-2xl mb-4">
             Recruitment &amp; Access Audit Log ({recruitmentAuditLogs.length})
           </h2>
@@ -1393,7 +1393,7 @@ export function StaffManagementPanel({
       {/* MODAL: REVIEW APPLICATION */}
       {selectedApp && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 space-y-5">
+          <div className="rounded-[24px] bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-xl">
             <div className="flex items-start justify-between gap-4 border-b border-[#101010]/10 pb-4">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C6A22]">
@@ -1416,7 +1416,7 @@ export function StaffManagementPanel({
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-[#F6F5F2] p-4 border border-[#101010]/10">
+            <div className="rounded-[18px] grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-[#F6F5F2] p-4 border border-[#101010]/10">
               <div>
                 <p className="text-[#666666] uppercase tracking-[0.1em]">Email</p>
                 <p className="font-medium mt-0.5">{selectedApp.email}</p>
@@ -1458,7 +1458,7 @@ export function StaffManagementPanel({
                 <p className="uppercase tracking-[0.12em] text-[#666666] mb-1">
                   Employment Experience &amp; Skills
                 </p>
-                <p className="whitespace-pre-line text-sm text-[#222222] bg-white border border-[#101010]/10 p-3">
+                <p className="rounded-[15px] whitespace-pre-line text-sm text-[#222222] bg-white border border-[#101010]/10 p-3">
                   {selectedApp.employmentHistory}
                 </p>
               </div>
@@ -1467,7 +1467,7 @@ export function StaffManagementPanel({
                   <p className="uppercase tracking-[0.12em] text-[#666666] mb-1">
                     Additional Details
                   </p>
-                  <p className="whitespace-pre-line text-sm text-[#222222] bg-white border border-[#101010]/10 p-3">
+                  <p className="rounded-[15px] whitespace-pre-line text-sm text-[#222222] bg-white border border-[#101010]/10 p-3">
                     {selectedApp.additionalDetails}
                   </p>
                 </div>
@@ -1484,7 +1484,7 @@ export function StaffManagementPanel({
                   value={reviewNotesDraft}
                   onChange={(e) => setReviewNotesDraft(e.target.value)}
                   placeholder="Private interview impressions or verification notes..."
-                  className="w-full border border-[#D4D0C7] px-3 py-2 text-xs"
+                  className="w-full rounded-[15px] border border-[#D4D0C7] px-3 py-2 text-xs"
                 />
                 <button
                   type="button"
@@ -1514,7 +1514,7 @@ export function StaffManagementPanel({
                       value={decisionMessageDraft}
                       onChange={(e) => setDecisionMessageDraft(e.target.value)}
                       placeholder="Included in approval/rejection notice..."
-                      className="w-full border border-[#D4D0C7] px-3 py-2 text-xs"
+                      className="w-full rounded-[15px] border border-[#D4D0C7] px-3 py-2 text-xs"
                     />
                   </div>
                   <div className="flex items-center gap-3 text-xs">
@@ -1533,7 +1533,7 @@ export function StaffManagementPanel({
                       type="button"
                       disabled={reviewBusy}
                       onClick={() => void handleApproveApp()}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em] disabled:opacity-60"
+                      className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold uppercase tracking-[0.14em] disabled:opacity-60 hover:bg-[#E8D39C] transition-colors"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Approve Application</span>
@@ -1542,7 +1542,7 @@ export function StaffManagementPanel({
                       type="button"
                       disabled={reviewBusy}
                       onClick={() => void handleRejectApp()}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 border border-[#A84444] text-[#7F2C2C] text-xs font-semibold uppercase tracking-[0.14em] disabled:opacity-60"
+                      className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 border border-[#A84444] text-[#7F2C2C] text-xs font-semibold uppercase tracking-[0.14em] disabled:opacity-60"
                     >
                       <XCircle className="w-4 h-4" />
                       <span>Reject Application</span>
@@ -1560,7 +1560,7 @@ export function StaffManagementPanel({
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
           <form
             onSubmit={handleConfirmDeactivate}
-            className="bg-white w-full max-w-md p-6 space-y-4"
+            className="rounded-[24px] bg-white w-full max-w-md p-6 space-y-4 shadow-xl"
           >
             <div className="flex items-start gap-3">
               <ShieldAlert className="w-6 h-6 text-[#A84444] shrink-0" />
@@ -1583,7 +1583,7 @@ export function StaffManagementPanel({
                 value={deactivateReason}
                 onChange={(e) => setDeactivateReason(e.target.value)}
                 placeholder="e.g. Resigned / Role ended / Replaced"
-                className="w-full border border-[#D4D0C7] px-3 py-2 text-sm"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-sm"
               />
             </div>
 
@@ -1594,7 +1594,7 @@ export function StaffManagementPanel({
               <select
                 value={replacementUid}
                 onChange={(e) => setReplacementUid(e.target.value)}
-                className="w-full border border-[#D4D0C7] px-3 py-2 text-sm bg-white"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-3.5 py-2 text-sm bg-white"
               >
                 <option value="">No replacement linked yet</option>
                 {activeStaffList
@@ -1611,14 +1611,14 @@ export function StaffManagementPanel({
               <button
                 type="button"
                 onClick={() => setDeactivatingStaff(null)}
-                className="px-4 py-2 border border-[#101010]/20 text-xs"
+                className="rounded-full px-4 py-2 border border-[#101010]/20 text-xs"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={deactivateBusy}
-                className="px-5 py-2 bg-[#A84444] text-white text-xs font-semibold uppercase tracking-[0.14em] disabled:opacity-60"
+                className="rounded-full px-5 py-2 bg-[#A84444] text-white text-xs font-semibold uppercase tracking-[0.14em] disabled:opacity-60"
               >
                 {deactivateBusy ? 'Revoking...' : 'Confirm Deactivation'}
               </button>

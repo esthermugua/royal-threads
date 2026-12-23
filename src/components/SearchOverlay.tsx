@@ -58,7 +58,7 @@ export function SearchOverlay({
       aria-modal="true"
       aria-label="Search Royal Threads"
     >
-      <div className="bg-[#0B0B0B] border-b border-white/12 px-6 lg:px-12 py-8">
+      <div className="bg-[#0E0E0E] rounded-b-[28px] border-b border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.65)] px-6 lg:px-12 py-8">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center justify-between mb-6">
             <span className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#D8B66D]">
@@ -68,21 +68,21 @@ export function SearchOverlay({
               type="button"
               onClick={onClose}
               aria-label="Close search"
-              className="p-2 text-white/80 hover:text-[#D8B66D]"
+              className="p-2 rounded-full text-white/80 hover:text-[#D8B66D] hover:bg-white/[0.06] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="relative flex items-center border-b border-white/30 focus-within:border-[#D8B66D] transition-colors pb-3">
-            <Search className="w-5 h-5 text-[#D8B66D] mr-4 shrink-0" strokeWidth={1.6} />
+          <div className="relative flex items-center rounded-full border border-white/18 bg-[#161616] focus-within:border-[#D8B66D] transition-colors px-5 py-3.5">
+            <Search className="w-5 h-5 text-[#D8B66D] mr-3.5 shrink-0" strokeWidth={1.6} />
             <input
               ref={inputRef}
               type="search"
               value={queryText}
               onChange={(e) => setQueryText(e.target.value)}
               placeholder="Search shirts, trousers, suits, shoes..."
-              className="w-full bg-transparent text-xl sm:text-2xl font-editorial text-white placeholder:text-[#666666] focus:outline-none"
+              className="w-full bg-transparent text-base sm:text-lg font-sans text-white placeholder:text-[#777777] focus:outline-none"
             />
           </div>
 
@@ -101,7 +101,7 @@ export function SearchOverlay({
                         onClose();
                         onNavigate({ page: 'shop', category: dept.slug });
                       }}
-                      className="px-4 py-2 border border-white/15 text-xs text-white/85 hover:border-[#D8B66D] hover:text-[#D8B66D] transition-colors"
+                      className="px-4 py-2 rounded-full border border-white/15 bg-white/[0.03] text-xs text-white/85 hover:border-[#D8B66D] hover:text-[#D8B66D] transition-colors"
                     >
                       {dept.title}
                     </button>
@@ -128,20 +128,20 @@ export function SearchOverlay({
                           onClose();
                           onNavigate({ page: 'product', productId: product.id });
                         }}
-                        className="w-full py-3.5 flex items-center justify-between gap-4 text-left hover:bg-white/[0.03] px-2 transition-colors"
+                        className="w-full py-3.5 rounded-[16px] flex items-center justify-between gap-4 text-left hover:bg-white/[0.05] px-3 transition-colors"
                       >
                         <div className="flex items-center gap-4 min-w-0">
                           <img
                             src={product.imageUrl}
                             alt={product.name}
                             referrerPolicy="no-referrer"
-                            className="w-12 h-16 object-cover bg-[#1A1A1A] shrink-0"
+                            className="w-12 h-16 rounded-[12px] object-cover bg-[#1A1A1A] shrink-0"
                           />
                           <div className="min-w-0">
-                            <p className="font-editorial text-xl text-white truncate">
+                            <p className="font-sans text-[15px] font-medium text-white truncate">
                               {product.name}
                             </p>
-                            <p className="text-xs text-[#9A9A9A]">
+                            <p className="text-xs text-[#9A9A9A] mt-0.5">
                               {CATEGORY_LABELS[product.category]} ·{' '}
                               <span className="tabular-nums text-[#D8B66D]">
                                 {formatMoney(product.price, product.currency)}

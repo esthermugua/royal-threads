@@ -21,7 +21,7 @@ export function CategoriesPage({ onNavigate }: { onNavigate: (route: PageRoute) 
               key={dept.slug}
               type="button"
               onClick={() => onNavigate({ page: 'shop', category: dept.slug })}
-              className="group relative border border-white/12 bg-[#0B0B0B] hover:border-[#D8B66D] transition-colors overflow-hidden text-left min-h-[280px] flex flex-col justify-end p-8"
+              className="group relative rounded-[20px] border border-white/10 bg-[#141414] hover:border-[#D8B66D]/60 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden text-left min-h-[280px] flex flex-col justify-end p-8"
             >
               {dept.imageUrl && (
                 <>
@@ -88,7 +88,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: PageRoute) => vo
           <button
             type="button"
             onClick={() => onNavigate({ page: 'shop', filter: 'all' })}
-            className="px-8 py-4 bg-[#101010] text-white text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
+            className="px-8 py-4 rounded-full bg-[#101010] text-white text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
           >
             Explore the Catalogue
           </button>
@@ -168,14 +168,14 @@ export function ContactPage({ settings }: { settings: StoreSettings | null }) {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="lg:col-span-7 bg-white border border-[#101010]/10 p-8 lg:p-10 space-y-5">
+        <form onSubmit={handleSubmit} noValidate className="lg:col-span-7 rounded-[24px] bg-white border border-[#101010]/8 shadow-[0_12px_32px_rgba(0,0,0,0.04)] p-8 lg:p-10 space-y-5">
           {errorMsg && (
-            <div className="border border-[#A84444]/30 bg-[#FBF4F4] px-4 py-3 text-xs text-[#7F2C2C]">
+            <div className="rounded-[18px] border border-[#A84444]/30 bg-[#FBF4F4] px-4 py-3 text-xs text-[#7F2C2C]">
               {errorMsg}
             </div>
           )}
           {status === 'sent' && (
-            <div className="border border-[#6D8B5E]/35 bg-[#F4F8F2] px-4 py-3 text-xs text-[#2F5327] flex items-center gap-2">
+            <div className="rounded-[18px] border border-[#6D8B5E]/35 bg-[#F4F8F2] px-4 py-3 text-xs text-[#2F5327] flex items-center gap-2">
               <Check className="w-4 h-4" />
               <span>Your message has been received. Our team will respond shortly.</span>
             </div>
@@ -183,22 +183,22 @@ export function ContactPage({ settings }: { settings: StoreSettings | null }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label htmlFor="c-name" className="block text-xs font-semibold uppercase tracking-[0.08em] mb-2">Name</label>
-              <input id="c-name" value={name} onChange={(e) => setName(e.target.value)} className="w-full border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]" />
+              <input id="c-name" value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]" />
             </div>
             <div>
               <label htmlFor="c-email" className="block text-xs font-semibold uppercase tracking-[0.08em] mb-2">Email</label>
-              <input id="c-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]" />
+              <input id="c-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]" />
             </div>
           </div>
           <div>
             <label htmlFor="c-subject" className="block text-xs font-semibold uppercase tracking-[0.08em] mb-2">Subject</label>
-            <input id="c-subject" value={subject} onChange={(e) => setSubject(e.target.value)} className="w-full border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]" />
+            <input id="c-subject" value={subject} onChange={(e) => setSubject(e.target.value)} className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]" />
           </div>
           <div>
             <label htmlFor="c-msg" className="block text-xs font-semibold uppercase tracking-[0.08em] mb-2">Message</label>
-            <textarea id="c-msg" rows={5} value={message} onChange={(e) => setMessage(e.target.value)} className="w-full border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]" />
+            <textarea id="c-msg" rows={5} value={message} onChange={(e) => setMessage(e.target.value)} className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]" />
           </div>
-          <button type="submit" disabled={status === 'sending'} className="px-8 py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60">
+          <button type="submit" disabled={status === 'sending'} className="px-8 py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 transition-colors">
             {status === 'sending' ? 'Sending...' : 'Send Message'}
           </button>
         </form>
@@ -223,7 +223,7 @@ export function PolicyPage({
         <h1 className="font-editorial text-[40px] sm:text-[50px] font-medium mb-8">
           {title}
         </h1>
-        <div className="bg-white border border-[#101010]/10 p-8 sm:p-10 space-y-5 text-sm text-[#444444] leading-relaxed">
+        <div className="rounded-[24px] bg-white border border-[#101010]/8 shadow-[0_12px_32px_rgba(0,0,0,0.04)] p-8 sm:p-10 space-y-5 text-sm text-[#444444] leading-relaxed">
           {paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}

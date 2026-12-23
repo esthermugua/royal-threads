@@ -25,6 +25,7 @@ import {
   sha256Hex,
 } from './validation';
 import { generateAuditLogId } from './authService';
+import { dispatchCentralEmail } from './emailService';
 import {
   FIELD_LIMITS,
   type AccountAuditLog,
@@ -790,6 +791,38 @@ export async function placeOrderTransactional(
     });
   }
 
+  // Non-blocking centralized email notifications (Customer + Administrator)
+  if (input.customerEmail && isValidEmailFormat(input.customerEmail.trim())) {
+    void dispatchCentralEmail({
+      templateKey: 'customer_order_placed',
+      recipientEmail: input.customerEmail.trim(),
+      recipientName: input.customerName.trim(),
+      variables: {
+        name: input.customerName.trim(),
+        orderNumber: txResult.orderNumber,
+        totalAmount: `${txResult.currency} ${txResult.totalAmount.toLocaleString('en-KE')}`,
+        itemsSummary: txResult.itemsSummary,
+        deliveryLocation: txResult.deliveryLocation,
+        actionUrl: `${window.location.origin}/track-order?order=${encodeURIComponent(txResult.orderNumber)}`,
+      },
+      relatedRef: txResult.orderNumber,
+    });
+  }
+  void dispatchCentralEmail({
+    templateKey: 'admin_new_order_alert',
+    recipientEmail: 'admin@royalthreads.com',
+    recipientName: 'Administrator',
+    variables: {
+      name: input.customerName.trim(),
+      orderNumber: txResult.orderNumber,
+      totalAmount: `${txResult.currency} ${txResult.totalAmount.toLocaleString('en-KE')}`,
+      itemsSummary: txResult.itemsSummary,
+      deliveryLocation: txResult.deliveryLocation,
+      actionUrl: `${window.location.origin}/admin/orders`,
+    },
+    relatedRef: `admin_${txResult.orderNumber}`,
+  });
+
   return {
     ...txResult,
     whatsappPhone: normalizedPhone,
@@ -1057,6 +1090,65 @@ export async function updateOrderFull(
     await batch.commit();
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+
+  // Non-blocking centralized email notifications on order & payment transitions
+  if (order.customerEmail && isValidEmailFormat(order.customerEmail)) {
+    const orderUrl = `${window.location.origin}/track-order?order=${encodeURIComponent(order.orderNumber)}`;
+    const totalStr = `${order.currency} ${order.totalAmount.toLocaleString('en-KE')}`;
+    const deliveryLoc = `${order.town}, ${order.county}, ${order.country}`;
+
+    if (updates.paymentStatus && updates.paymentStatus !== order.paymentStatus) {
+      if (updates.paymentStatus === 'paid') {
+        void dispatchCentralEmail({
+          templateKey: 'customer_payment_confirmed',
+          recipientEmail: order.customerEmail,
+          recipientName: order.customerName,
+          variables: { name: order.customerName, orderNumber: order.orderNumber, totalAmount: totalStr, actionUrl: orderUrl },
+          relatedRef: `${order.orderNumber}_paid`,
+        });
+        void dispatchCentralEmail({
+          templateKey: 'admin_payment_notification',
+          recipientEmail: 'admin@royalthreads.com',
+          variables: { orderNumber: order.orderNumber, totalAmount: totalStr, details: `Payment confirmed for order ${order.orderNumber}.` },
+          relatedRef: `admin_${order.orderNumber}_paid`,
+        });
+      } else if (updates.paymentStatus === 'refunded') {
+        void dispatchCentralEmail({
+          templateKey: 'customer_refund_status',
+          recipientEmail: order.customerEmail,
+          recipientName: order.customerName,
+          variables: { name: order.customerName, orderNumber: order.orderNumber, totalAmount: totalStr, details: updates.notes || '', actionUrl: orderUrl },
+          relatedRef: `${order.orderNumber}_refunded`,
+        });
+      }
+    }
+
+    if (statusChanged) {
+      const statusTemplateMap: Partial<Record<OrderStatus, string>> = {
+        processing: 'customer_order_processing',
+        dispatched: 'customer_order_dispatched',
+        delivered: 'customer_order_delivered',
+        cancelled: 'customer_order_cancelled',
+      };
+      const tplKey = statusTemplateMap[updates.status];
+      if (tplKey) {
+        void dispatchCentralEmail({
+          templateKey: tplKey,
+          recipientEmail: order.customerEmail,
+          recipientName: order.customerName,
+          variables: {
+            name: order.customerName,
+            orderNumber: order.orderNumber,
+            deliveryLocation: deliveryLoc,
+            deliveryReference: updates.deliveryReference || order.deliveryReference || 'Pending courier ref',
+            details: updates.notes || '',
+            actionUrl: orderUrl,
+          },
+          relatedRef: `${order.orderNumber}_${updates.status}`,
+        });
+      }
+    }
   }
 
   if (notifyWhatsApp && statusChanged && order.whatsappConsent) {

@@ -179,7 +179,7 @@ export function CheckoutPage({
 
     return (
       <div className="min-h-[75vh] bg-[#F6F5F2] py-16 text-[#101010]">
-        <div className="mx-auto max-w-2xl border border-black/10 bg-white p-8 shadow-sm sm:p-12">
+        <div className="mx-auto max-w-2xl rounded-[28px] border border-black/8 bg-white p-8 shadow-[0_14px_40px_rgba(0,0,0,0.05)] sm:p-12">
           <div className="flex flex-col items-center text-center">
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#101010] text-[#D8B66D]">
               <CheckCircle2 className="h-7 w-7" />
@@ -196,7 +196,7 @@ export function CheckoutPage({
             </p>
           </div>
 
-          <div className="mt-8 border border-[#D8B66D]/50 bg-[#FBF7EE] p-5 text-center">
+          <div className="mt-8 rounded-[20px] border border-[#D8B66D]/50 bg-[#FBF7EE] p-5 text-center">
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#777777]">
               Order Number
             </p>
@@ -243,7 +243,7 @@ export function CheckoutPage({
           </div>
 
           <div
-            className={`mt-6 border px-4 py-3 text-xs ${
+            className={`mt-6 rounded-[18px] border px-4 py-3.5 text-xs ${
               waStatus === 'sent'
                 ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                 : waStatus === 'not_configured'
@@ -286,7 +286,7 @@ export function CheckoutPage({
               onClick={() =>
                 onNavigate({ page: 'track-order', orderNumber: orderResult.orderNumber })
               }
-              className="flex-1 bg-[#101010] px-6 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-[#D8B66D] hover:text-[#080808]"
+              className="flex-1 rounded-full bg-[#101010] px-6 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-[#D8B66D] hover:text-[#080808]"
             >
               Track This Order
             </button>
@@ -298,7 +298,7 @@ export function CheckoutPage({
                 )}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 border border-black/15 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#101010] transition hover:border-[#101010]"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-black/15 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#101010] transition hover:border-[#D8B66D]"
               >
                 <MessageCircle className="h-4 w-4 text-[#9A7A32]" />
                 Message Boutique
@@ -313,7 +313,7 @@ export function CheckoutPage({
   if (!activeLines.length) {
     return (
       <div className="min-h-[65vh] bg-[#F6F5F2] py-20 text-center text-[#101010]">
-        <div className="mx-auto max-w-md border border-black/10 bg-white p-10">
+        <div className="mx-auto max-w-md rounded-[24px] border border-black/8 bg-white p-10 shadow-[0_12px_32px_rgba(0,0,0,0.04)]">
           <ShoppingBag className="mx-auto h-10 w-10 text-[#D8B66D]" />
           <h1 className="mt-4 font-serif text-3xl font-light">Your Bag Is Empty</h1>
           <p className="mt-2 text-sm text-[#777777]">
@@ -322,7 +322,7 @@ export function CheckoutPage({
           <button
             type="button"
             onClick={() => onNavigate({ page: 'shop' })}
-            className="mt-6 bg-[#101010] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-[#D8B66D] hover:text-[#080808]"
+            className="mt-6 rounded-full bg-[#101010] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-[#D8B66D] hover:text-[#080808]"
           >
             Shop Marketplace
           </button>
@@ -361,7 +361,7 @@ export function CheckoutPage({
       <section className="mx-auto grid max-w-6xl gap-8 px-6 py-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
           {error && (
-            <div className="mb-6 border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+            <div className="mb-6 rounded-[18px] border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
               {error}
             </div>
           )}
@@ -369,7 +369,7 @@ export function CheckoutPage({
           {step === 'details' ? (
             <form
               onSubmit={handleReviewContinue}
-              className="space-y-6 border border-black/10 bg-white p-6 shadow-sm sm:p-8"
+              className="space-y-6 rounded-[24px] border border-black/8 bg-white p-6 shadow-[0_12px_32px_rgba(0,0,0,0.04)] sm:p-8"
             >
               <div>
                 <h2 className="font-serif text-2xl font-light">Customer & WhatsApp Contact</h2>
@@ -389,7 +389,7 @@ export function CheckoutPage({
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="mt-1.5 w-full border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
+                    className="mt-1.5 w-full rounded-[15px] border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
                     placeholder="Grace Mwangi"
                     required
                   />
@@ -402,7 +402,7 @@ export function CheckoutPage({
                     type="tel"
                     value={whatsappPhone}
                     onChange={(e) => setWhatsappPhone(e.target.value)}
-                    className="mt-1.5 w-full border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
+                    className="mt-1.5 w-full rounded-[15px] border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
                     placeholder="+254 712 345 678"
                     required
                   />
@@ -417,7 +417,7 @@ export function CheckoutPage({
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="mt-1.5 w-full border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
+                  className="mt-1.5 w-full rounded-[15px] border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
                   placeholder="you@example.com"
                 />
               </div>
@@ -437,7 +437,7 @@ export function CheckoutPage({
                       type="text"
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
-                      className="mt-1.5 w-full border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
+                      className="mt-1.5 w-full rounded-[15px] border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
                       required
                     />
                   </div>
@@ -450,7 +450,7 @@ export function CheckoutPage({
                       value={county}
                       onChange={(e) => setCounty(e.target.value)}
                       placeholder="Nairobi"
-                      className="mt-1.5 w-full border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
+                      className="mt-1.5 w-full rounded-[15px] border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
                       required
                     />
                   </div>
@@ -463,7 +463,7 @@ export function CheckoutPage({
                       value={town}
                       onChange={(e) => setTown(e.target.value)}
                       placeholder="Westlands"
-                      className="mt-1.5 w-full border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
+                      className="mt-1.5 w-full rounded-[15px] border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
                       required
                     />
                   </div>
@@ -478,7 +478,7 @@ export function CheckoutPage({
                     value={shippingAddress}
                     onChange={(e) => setShippingAddress(e.target.value)}
                     placeholder="Apartment, road name, office block, or nearest landmark"
-                    className="mt-1.5 w-full border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
+                    className="mt-1.5 w-full rounded-[15px] border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
                     required
                   />
                 </div>
@@ -492,7 +492,7 @@ export function CheckoutPage({
                     value={deliveryInstructions}
                     onChange={(e) => setDeliveryInstructions(e.target.value)}
                     placeholder="Preferred delivery window or gate instructions"
-                    className="mt-1.5 w-full border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
+                    className="mt-1.5 w-full rounded-[15px] border border-black/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#D8B66D]"
                   />
                 </div>
               </div>
@@ -509,7 +509,7 @@ export function CheckoutPage({
                       key={method}
                       type="button"
                       onClick={() => setPaymentMethod(method)}
-                      className={`border px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.16em] transition ${
+                      className={`rounded-full border px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.16em] transition ${
                         paymentMethod === method
                           ? 'border-[#101010] bg-[#101010] text-[#D8B66D]'
                           : 'border-black/15 bg-white text-[#101010] hover:border-[#D8B66D]'
@@ -521,7 +521,7 @@ export function CheckoutPage({
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-3 border border-black/10 bg-[#F6F5F2] p-4 text-xs text-[#101010]">
+              <label className="flex cursor-pointer items-start gap-3 rounded-[18px] border border-black/8 bg-[#F6F5F2] p-4 text-xs text-[#101010]">
                 <input
                   type="checkbox"
                   checked={whatsappConsent}
@@ -536,16 +536,16 @@ export function CheckoutPage({
 
               <button
                 type="submit"
-                className="w-full bg-[#101010] px-6 py-4 text-xs font-semibold uppercase tracking-[0.22em] text-white transition hover:bg-[#D8B66D] hover:text-[#080808]"
+                className="w-full rounded-full bg-[#101010] px-6 py-4 text-xs font-semibold uppercase tracking-[0.22em] text-white transition hover:bg-[#D8B66D] hover:text-[#080808]"
               >
                 Continue to Review Order
               </button>
             </form>
           ) : (
-            <div className="space-y-6 border border-black/10 bg-white p-6 shadow-sm sm:p-8">
+            <div className="space-y-6 rounded-[24px] border border-black/8 bg-white p-6 shadow-[0_12px_32px_rgba(0,0,0,0.04)] sm:p-8">
               <h2 className="font-serif text-2xl font-light">Confirm Your Details</h2>
               <div className="grid gap-5 text-sm sm:grid-cols-2">
-                <div className="border border-black/10 p-4">
+                <div className="rounded-[18px] border border-black/10 p-4">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#777777]">
                     Contact
                   </p>
@@ -553,7 +553,7 @@ export function CheckoutPage({
                   <p className="text-[#777777]">{whatsappPhone}</p>
                   {email && <p className="text-[#777777]">{email}</p>}
                 </div>
-                <div className="border border-black/10 p-4">
+                <div className="rounded-[18px] border border-black/10 p-4">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#777777]">
                     Delivery Address
                   </p>
@@ -567,7 +567,7 @@ export function CheckoutPage({
                 </div>
               </div>
 
-              <div className="border border-black/10 p-4 text-sm">
+              <div className="rounded-[18px] border border-black/10 p-4 text-sm">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#777777]">
                   Payment & Updates
                 </p>
@@ -582,7 +582,7 @@ export function CheckoutPage({
                   type="button"
                   onClick={() => setStep('details')}
                   disabled={submitting}
-                  className="border border-black/15 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#101010] transition hover:border-[#101010] disabled:opacity-50"
+                  className="rounded-full border border-black/15 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#101010] transition hover:border-[#D8B66D] disabled:opacity-50"
                 >
                   Edit Details
                 </button>
@@ -590,7 +590,7 @@ export function CheckoutPage({
                   type="button"
                   onClick={handlePlaceOrder}
                   disabled={submitting}
-                  className="flex flex-1 items-center justify-center gap-2 bg-[#101010] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8B66D] transition hover:bg-[#D8B66D] hover:text-[#080808] disabled:opacity-60"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#101010] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8B66D] transition hover:bg-[#D8B66D] hover:text-[#080808] disabled:opacity-60"
                 >
                   <Lock className="h-3.5 w-3.5" />
                   {submitting
@@ -603,7 +603,7 @@ export function CheckoutPage({
         </div>
 
         <aside className="lg:col-span-5">
-          <div className="border border-black/10 bg-white p-6 shadow-sm sm:sticky sm:top-24">
+          <div className="rounded-[24px] border border-black/8 bg-white p-6 shadow-[0_12px_32px_rgba(0,0,0,0.04)] sm:sticky sm:top-24">
             <h2 className="font-serif text-2xl font-light">Order Summary</h2>
             <div className="mt-5 divide-y divide-black/10">
               {activeLines.map((line) => {
@@ -613,7 +613,7 @@ export function CheckoutPage({
                     <img
                       src={product.imageUrl}
                       alt={product.name}
-                      className="h-20 w-16 shrink-0 bg-[#F6F5F2] object-cover"
+                      className="h-20 w-16 shrink-0 rounded-[12px] bg-[#F6F5F2] object-cover"
                     />
                     <div className="flex-1 text-sm">
                       <p className="font-medium text-[#101010]">{product.name}</p>

@@ -24,6 +24,7 @@ import {
 } from 'firebase/firestore';
 import { auth, db, handleFirestoreError, OperationType } from './firebase';
 import { isValidEmailFormat, normalizeEmail, sha256Hex } from './validation';
+import { dispatchCentralEmail } from './emailService';
 import {
   FIELD_LIMITS,
   type AccountRole,
@@ -111,6 +112,29 @@ export function generateAuditLogId(): string {
   return `log_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 }
 
+export async function logAccountAuditEvent(
+  actorUid: string,
+  action: string,
+  details: string,
+  targetUid?: string
+): Promise<void> {
+  if (!actorUid || !action) return;
+  try {
+    const payload: Record<string, unknown> = {
+      action: action.slice(0, 80),
+      actorUid: actorUid.slice(0, 128),
+      details: details.slice(0, 500),
+      createdAt: serverTimestamp(),
+    };
+    if (targetUid) {
+      payload.targetUid = targetUid.slice(0, 128);
+    }
+    await setDoc(doc(db, 'account_audit_logs', generateAuditLogId()), payload);
+  } catch {
+    // Non-blocking audit logging; never disrupts active session flow
+  }
+}
+
 export function generateRandomTokenHex(byteLength = 32): string {
   const bytes = new Uint8Array(byteLength);
   crypto.getRandomValues(bytes);
@@ -193,6 +217,12 @@ export async function resolveTrustedAccount(user: User): Promise<ResolvedAccount
           const uSnap = await getDoc(doc(db, 'users', uid));
           if (uSnap.exists()) userAccount = uSnap.data() as UserAccount;
         }
+        await logAccountAuditEvent(
+          uid,
+          'admin_account_activated',
+          'Exclusive Super Administrator profile activated after verified authentication.',
+          uid
+        );
       }
     } catch {
       // Firestore denied admin bootstrap — user is not an authorized administrator.
@@ -361,6 +391,21 @@ export async function registerCustomerAccount(input: {
     // User can resend verification from /verify-email
   }
 
+  // Non-blocking centralized email notifications
+  void dispatchCentralEmail({
+    templateKey: 'customer_welcome',
+    recipientEmail: email,
+    recipientName: fullName,
+    relatedRef: `welcome_${uid.slice(0, 8)}`,
+  });
+  void dispatchCentralEmail({
+    templateKey: 'admin_new_customer_alert',
+    recipientEmail: email,
+    recipientName: fullName,
+    variables: { name: fullName, email },
+    relatedRef: `new_cust_${uid.slice(0, 8)}`,
+  });
+
   return cred.user;
 }
 
@@ -394,7 +439,20 @@ export async function completePasswordReset(oobCode: string, newPassword: string
 
 export async function changeCurrentPassword(newPassword: string): Promise<void> {
   if (!auth.currentUser) throw new Error('NOT_SIGNED_IN');
-  await updatePassword(auth.currentUser, newPassword);
+  const user = auth.currentUser;
+  await updatePassword(user, newPassword);
+  if (user.email) {
+    void dispatchCentralEmail({
+      templateKey: 'customer_password_changed',
+      recipientEmail: user.email,
+      recipientName: user.displayName || undefined,
+      variables: {
+        email: user.email,
+        timestamp: new Date().toLocaleString(),
+      },
+      relatedRef: `pwd_changed_${user.uid.slice(0, 8)}_${Date.now()}`,
+    });
+  }
 }
 
 export async function signOutAccount(): Promise<void> {

@@ -233,7 +233,7 @@ export function CatalogPage({
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {promotions.map((promo) => (
-                  <div key={promo.id} className="border border-[#D8B66D]/40 p-6">
+                  <div key={promo.id} className="rounded-[20px] border border-[#D8B66D]/35 bg-[#141414] p-6">
                     <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#D8B66D]">
                       {promo.discountLabel}
                     </p>
@@ -258,10 +258,10 @@ export function CatalogPage({
             <button
               type="button"
               onClick={() => onNavigate({ page: 'shop', filter: 'all' })}
-              className={`px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`px-4 py-2 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
                 !initialCategory && !initialCollection
                   ? 'bg-[#101010] text-white'
-                  : 'bg-white border border-[#101010]/15 text-[#333333] hover:border-[#101010]'
+                  : 'bg-white border border-[#101010]/12 text-[#333333] hover:border-[#D8B66D]'
               }`}
             >
               All
@@ -271,10 +271,10 @@ export function CatalogPage({
                 key={dept.slug}
                 type="button"
                 onClick={() => onNavigate({ page: 'shop', category: dept.slug })}
-                className={`px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
                   initialCategory === dept.slug
                     ? 'bg-[#101010] text-white'
-                    : 'bg-white border border-[#101010]/15 text-[#333333] hover:border-[#101010]'
+                    : 'bg-white border border-[#101010]/12 text-[#333333] hover:border-[#D8B66D]'
                 }`}
               >
                 {dept.title}
@@ -285,13 +285,13 @@ export function CatalogPage({
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative">
-                <Search className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#777777] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="search"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search styles, code, brand..."
-                  className="w-full sm:w-64 bg-white border border-[#101010]/15 pl-9 pr-4 py-2 text-xs focus:outline-none focus:border-[#D8B66D]"
+                  className="w-full sm:w-64 rounded-full bg-white border border-[#101010]/12 pl-10 pr-4 py-2.5 text-xs focus:outline-none focus:border-[#D8B66D]"
                 />
               </div>
 
@@ -300,7 +300,7 @@ export function CatalogPage({
                   aria-label="Filter by brand"
                   value={selectedBrand}
                   onChange={(e) => setSelectedBrand(e.target.value)}
-                  className="bg-white border border-[#101010]/15 px-3 py-2 text-xs focus:outline-none focus:border-[#D8B66D]"
+                  className="rounded-[16px] bg-white border border-[#101010]/12 px-4 py-2.5 text-xs focus:outline-none focus:border-[#D8B66D]"
                 >
                   <option value="all">All Brands</option>
                   {activeBrands.map((b) => (
@@ -314,7 +314,7 @@ export function CatalogPage({
               <button
                 type="button"
                 onClick={() => setShowFilters((s) => !s)}
-                className="inline-flex items-center gap-2 bg-white border border-[#101010]/15 px-4 py-2 text-xs font-medium hover:border-[#101010]"
+                className="inline-flex items-center gap-2 rounded-full bg-white border border-[#101010]/12 px-4 py-2.5 text-xs font-medium hover:border-[#D8B66D] transition-colors"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 Filters
@@ -342,7 +342,7 @@ export function CatalogPage({
                 onChange={(e) =>
                   setSortBy(e.target.value as 'newest' | 'price-asc' | 'price-desc' | 'bestsellers')
                 }
-                className="bg-white border border-[#101010]/15 px-3 py-2 text-xs focus:outline-none focus:border-[#D8B66D]"
+                className="rounded-[16px] bg-white border border-[#101010]/12 px-4 py-2.5 text-xs focus:outline-none focus:border-[#D8B66D]"
               >
                 <option value="newest">Sort: Newest</option>
                 <option value="bestsellers">Sort: Best Sellers</option>
@@ -353,7 +353,7 @@ export function CatalogPage({
           </div>
 
           {showFilters && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 bg-white border border-[#101010]/10 p-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 rounded-[20px] bg-white border border-[#101010]/10 p-6 shadow-[0_8px_28px_rgba(0,0,0,0.04)]">
               <div>
                 <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#777777] mb-1.5">
                   Collection / Gender
@@ -361,7 +361,7 @@ export function CatalogPage({
                 <select
                   value={selectedGender}
                   onChange={(e) => setSelectedGender(e.target.value as ProductGender | 'all')}
-                  className="w-full border border-[#101010]/15 px-3 py-2 text-xs bg-white"
+                  className="w-full rounded-[15px] border border-[#101010]/12 px-3 py-2.5 text-xs bg-white focus:outline-none focus:border-[#D8B66D]"
                 >
                   <option value="all">All</option>
                   {(['women', 'men', 'unisex'] as ProductGender[]).map((g) => (
@@ -378,7 +378,7 @@ export function CatalogPage({
                 <select
                   value={selectedSize}
                   onChange={(e) => setSelectedSize(e.target.value)}
-                  className="w-full border border-[#101010]/15 px-3 py-2 text-xs bg-white"
+                  className="w-full rounded-[15px] border border-[#101010]/12 px-3 py-2.5 text-xs bg-white focus:outline-none focus:border-[#D8B66D]"
                 >
                   <option value="all">All Sizes</option>
                   {availableSizes.map((s) => (
@@ -395,7 +395,7 @@ export function CatalogPage({
                 <select
                   value={selectedColour}
                   onChange={(e) => setSelectedColour(e.target.value)}
-                  className="w-full border border-[#101010]/15 px-3 py-2 text-xs bg-white"
+                  className="w-full rounded-[15px] border border-[#101010]/12 px-3 py-2.5 text-xs bg-white focus:outline-none focus:border-[#D8B66D]"
                 >
                   <option value="all">All Colours</option>
                   {availableColours.map((c) => (
@@ -415,7 +415,7 @@ export function CatalogPage({
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(e.target.value)}
                   placeholder="e.g. 5000"
-                  className="w-full border border-[#101010]/15 px-3 py-2 text-xs bg-white"
+                  className="w-full rounded-[15px] border border-[#101010]/12 px-3.5 py-2.5 text-xs bg-white focus:outline-none focus:border-[#D8B66D]"
                 />
               </div>
               <div className="flex items-end">
@@ -437,23 +437,23 @@ export function CatalogPage({
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="aspect-[3/4] bg-[#E6E2DA] animate-pulse" />
+                <div key={i} className="aspect-[3/4] rounded-[20px] bg-[#E6E2DA] animate-pulse" />
               ))}
             </div>
           ) : error ? (
-            <div className="bg-white border border-[#101010]/12 p-10 text-center">
+            <div className="rounded-[24px] bg-white border border-[#101010]/10 p-10 text-center shadow-[0_8px_28px_rgba(0,0,0,0.04)]">
               <p className="text-sm text-[#666666] mb-5">{error}</p>
               <button
                 type="button"
                 onClick={onRetry}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#101010] text-white text-xs font-semibold tracking-[0.14em] uppercase"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#101010] text-white text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Retry</span>
               </button>
             </div>
           ) : filtered.length === 0 ? (
-            <div className="bg-white border border-[#101010]/12 px-8 py-16 text-center">
+            <div className="rounded-[24px] bg-white border border-[#101010]/10 px-8 py-16 text-center shadow-[0_8px_28px_rgba(0,0,0,0.04)]">
               <ShoppingBag className="w-8 h-8 text-[#9E7D38] mx-auto mb-4" strokeWidth={1.4} />
               <h2 className="font-editorial text-3xl text-[#101010] mb-2">
                 New Styles Coming Soon
@@ -466,7 +466,7 @@ export function CatalogPage({
               <button
                 type="button"
                 onClick={() => (hasActiveFilters ? clearFilters() : onNavigate({ page: 'home' }))}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#101010] text-white text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#101010] text-white text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
               >
                 <span>{hasActiveFilters ? 'Clear All Filters' : 'Return Home'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -38,7 +38,7 @@ export function BagDrawer({
         className="absolute inset-0 bg-black/75 backdrop-blur-xs"
         onClick={onClose}
       />
-      <aside className="relative z-10 w-full max-w-[440px] h-full bg-[#0C0C0C] border-l border-white/12 flex flex-col text-white">
+      <aside className="relative z-10 w-full max-w-[440px] h-full rounded-l-[28px] overflow-hidden bg-[#0E0E0E] border-l border-white/10 shadow-[-24px_0_60px_rgba(0,0,0,0.55)] flex flex-col text-white">
         <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="w-4 h-4 text-[#D8B66D]" strokeWidth={1.6} />
@@ -53,7 +53,7 @@ export function BagDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close shopping bag"
-            className="p-2 text-white/80 hover:text-[#D8B66D] min-h-[40px] min-w-[40px] flex items-center justify-center"
+            className="p-2 rounded-full text-white/80 hover:text-[#D8B66D] hover:bg-white/[0.06] min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -79,7 +79,7 @@ export function BagDrawer({
                   onClose();
                   onNavigate({ page: 'shop', filter: 'all' });
                 }}
-                className="px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.15em] uppercase hover:bg-[#E5C98B] transition-colors"
+                className="px-7 py-3 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.15em] uppercase hover:bg-[#E5C98B] transition-colors"
               >
                 Explore Catalogue
               </button>
@@ -94,7 +94,7 @@ export function BagDrawer({
                       onClose();
                       onNavigate({ page: 'product', productId: item.productId });
                     }}
-                    className="w-20 h-24 bg-[#1A1A1A] shrink-0 overflow-hidden"
+                    className="w-20 h-24 rounded-[14px] bg-[#1A1A1A] shrink-0 overflow-hidden"
                   >
                     {item.product?.imageUrl ? (
                       <img
@@ -118,7 +118,7 @@ export function BagDrawer({
                           onClose();
                           onNavigate({ page: 'product', productId: item.productId });
                         }}
-                        className="font-editorial text-[19px] text-white hover:text-[#D8B66D] text-left leading-tight truncate"
+                        className="font-sans text-[15px] font-medium text-white hover:text-[#D8B66D] text-left leading-snug truncate transition-colors"
                       >
                         {item.product?.name || 'Catalogue Piece'}
                       </button>
@@ -136,7 +136,7 @@ export function BagDrawer({
                       {item.colour && item.colour !== 'Standard' ? ` · ${item.colour}` : ''}
                     </p>
                     <div className="mt-auto pt-3 flex items-center justify-between">
-                      <div className="inline-flex items-center border border-white/20">
+                      <div className="inline-flex items-center rounded-full border border-white/15 bg-[#161616]">
                         <button
                           type="button"
                           onClick={() => onUpdateQty(item.id, item.quantity - 1)}
@@ -194,14 +194,14 @@ export function BagDrawer({
                   onClose();
                   onNavigate({ page: 'checkout' });
                 }}
-                className="w-full py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E5C98B] transition-colors"
+                className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E5C98B] transition-colors"
               >
                 Proceed to Checkout
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full py-3 border border-white/20 text-white text-xs font-medium tracking-[0.14em] uppercase hover:border-[#D8B66D] hover:text-[#D8B66D] transition-colors"
+                className="w-full py-3 rounded-full border border-white/18 text-white text-xs font-medium tracking-[0.14em] uppercase hover:border-[#D8B66D] hover:text-[#D8B66D] transition-colors"
               >
                 Continue Shopping
               </button>

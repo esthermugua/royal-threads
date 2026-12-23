@@ -32,13 +32,14 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == uid;
     }
 
+    function isAuthorizedAdminEmail() {
+      return isVerifiedUser() && request.auth.token.email == 'esthernjokimbugua052@gmail.com';
+    }
+
     function isAdmin() {
-      return isVerifiedUser() && (
-        request.auth.token.email == 'esthernjokimbugua052@gmail.com' ||
-        (
-          exists(/databases/$(database)/documents/admin_profiles/$(request.auth.uid)) &&
-          get(/databases/$(database)/documents/admin_profiles/$(request.auth.uid)).data.accountStatus == 'active'
-        )
+      return isAuthorizedAdminEmail() && (
+        !exists(/databases/$(database)/documents/admin_profiles/$(request.auth.uid)) ||
+        get(/databases/$(database)/documents/admin_profiles/$(request.auth.uid)).data.accountStatus == 'active'
       );
     }
 
@@ -793,6 +794,61 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidEmailTemplateOverride(data) {
+      return data.keys().hasAll(['templateKey', 'enabled', 'subject', 'heading', 'body', 'ctaLabel', 'updatedByUid', 'updatedAt'])
+        && data.keys().hasOnly(['templateKey', 'enabled', 'subject', 'heading', 'body', 'ctaLabel', 'footerNote', 'updatedByUid', 'updatedAt'])
+        && data.templateKey is string && data.templateKey.size() >= 2 && data.templateKey.size() <= 80
+        && data.enabled is bool
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 200
+        && data.heading is string && data.heading.size() >= 1 && data.heading.size() <= 140
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 2500
+        && data.ctaLabel is string && data.ctaLabel.size() >= 1 && data.ctaLabel.size() <= 60
+        && (!('footerNote' in data) || (data.footerNote is string && data.footerNote.size() <= 300))
+        && data.updatedByUid is string && data.updatedByUid.size() <= 128
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEmailBrandingSettings(data) {
+      return data.keys().hasAll(['brandName', 'slogan', 'accentColor', 'fromDisplayName', 'replyToEmail', 'supportEmail', 'footerNote', 'dailyQuotaLimit', 'updatedAt'])
+        && data.keys().hasOnly(['brandName', 'slogan', 'accentColor', 'fromDisplayName', 'replyToEmail', 'supportEmail', 'footerNote', 'dailyQuotaLimit', 'updatedAt'])
+        && data.brandName is string && data.brandName.size() >= 2 && data.brandName.size() <= 80
+        && data.slogan is string && data.slogan.size() >= 2 && data.slogan.size() <= 120
+        && data.accentColor is string && data.accentColor.matches('^#[0-9A-Fa-f]{6}$')
+        && data.fromDisplayName is string && data.fromDisplayName.size() >= 2 && data.fromDisplayName.size() <= 80
+        && isValidEmail(data.replyToEmail)
+        && isValidEmail(data.supportEmail)
+        && data.footerNote is string && data.footerNote.size() <= 300
+        && data.dailyQuotaLimit is number && data.dailyQuotaLimit >= 1 && data.dailyQuotaLimit <= 100000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEmailLog(data) {
+      return data.keys().hasAll(['templateKey', 'accountType', 'category', 'recipientEmail', 'subject', 'status', 'attemptCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'templateKey', 'accountType', 'category', 'recipientEmail', 'recipientName',
+          'subject', 'status', 'provider', 'providerMessageId', 'idempotencyKey',
+          'relatedRef', 'attemptCount', 'errorMessage', 'actorUid',
+          'createdAt', 'updatedAt', 'deliveredAt'
+        ])
+        && data.templateKey is string && data.templateKey.size() >= 2 && data.templateKey.size() <= 80
+        && data.accountType in ['customer', 'staff', 'admin']
+        && data.category in ['verification', 'onboarding', 'recovery', 'security', 'orders', 'payments', 'recruitment', 'operations', 'inventory', 'system']
+        && isValidEmail(data.recipientEmail)
+        && (!('recipientName' in data) || (data.recipientName is string && data.recipientName.size() <= 120))
+        && data.subject is string && data.subject.size() <= 200
+        && data.status in ['queued', 'accepted', 'delivered', 'bounced', 'failed', 'not_configured', 'skipped']
+        && (!('provider' in data) || (data.provider in ['resend', 'sendgrid', 'none']))
+        && (!('providerMessageId' in data) || (data.providerMessageId is string && data.providerMessageId.size() <= 160))
+        && (!('idempotencyKey' in data) || (data.idempotencyKey is string && data.idempotencyKey.size() <= 128))
+        && (!('relatedRef' in data) || (data.relatedRef is string && data.relatedRef.size() <= 120))
+        && data.attemptCount is number && data.attemptCount >= 1 && data.attemptCount <= 25
+        && (!('errorMessage' in data) || (data.errorMessage is string && data.errorMessage.size() <= 500))
+        && (!('actorUid' in data) || (data.actorUid is string && data.actorUid.size() <= 128))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('deliveredAt' in data) || data.deliveredAt is timestamp);
+    }
+
     // --- Connection Check ---
     match /test/connection {
       allow get: if true;
@@ -1026,18 +1082,21 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(tokenHash);
     }
 
-    // --- Admin Profiles ---
+    // --- Admin Profiles (Exclusively Restricted to Authorized Super Admin) ---
     match /admin_profiles/{userId} {
       allow get: if isValidId(userId) && isOwner(userId);
       allow list: if isAdmin();
-      allow create: if isAdmin() && isValidId(userId) && isOwner(userId)
+      allow create: if isAuthorizedAdminEmail() && isValidId(userId) && isOwner(userId)
         && isValidAdminProfile(incoming(), userId)
+        && incoming().email == 'esthernjokimbugua052@gmail.com'
         && incoming().email == request.auth.token.email
         && incoming().accountStatus == 'active'
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isAdmin() && isValidId(userId) && isValidAdminProfile(incoming(), userId)
         && incoming().uid == existing().uid
+        && incoming().email == 'esthernjokimbugua052@gmail.com'
+        && incoming().email == existing().email
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phoneNumber', 'updatedAt']);
@@ -1545,6 +1604,47 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
       allow delete: if isAdmin() && isValidId(inquiryId);
+    }
+
+    // --- Centralized Email System: Templates (Admin Only) ---
+    match /email_templates/{templateKey} {
+      allow get, list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(templateKey)
+        && isValidEmailTemplateOverride(incoming())
+        && incoming().templateKey == templateKey
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(templateKey);
+    }
+
+    // --- Centralized Email System: Branding & Settings (Admin Only) ---
+    match /email_settings/{docId} {
+      allow get: if isAdmin() && isValidId(docId);
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(docId)
+        && isValidEmailBrandingSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // --- Centralized Email System: Delivery Logs (Admin Read/Update, Immutable Delete) ---
+    match /email_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId)
+        && isValidEmailLog(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isAdmin() || (isSignedIn() && incoming().actorUid == request.auth.uid));
+      allow update: if isAdmin() && isValidId(logId)
+        && isValidEmailLog(incoming())
+        && incoming().templateKey == existing().templateKey
+        && incoming().recipientEmail == existing().recipientEmail
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'provider', 'providerMessageId', 'attemptCount', 'errorMessage', 'deliveredAt', 'updatedAt'
+        ]);
+      allow delete: if false;
     }
   }
 }

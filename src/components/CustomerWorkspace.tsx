@@ -203,7 +203,7 @@ export function CustomerWorkspace({
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate({ page: 'customer', tab: item.id })}
-                className={`px-4 py-3 text-left text-xs font-medium tracking-[0.06em] flex items-center gap-3 whitespace-nowrap transition-colors ${
+                className={`px-4 py-3 rounded-[15px] text-left text-xs font-medium tracking-[0.06em] flex items-center gap-3 whitespace-nowrap transition-colors ${
                   active
                     ? 'bg-[#D8B66D] text-[#080808]'
                     : 'text-white/80 hover:bg-white/5 hover:text-[#D8B66D]'
@@ -220,14 +220,14 @@ export function CustomerWorkspace({
           <button
             type="button"
             onClick={() => onNavigate({ page: 'shop', filter: 'all' })}
-            className="w-full py-2.5 border border-white/20 text-xs uppercase tracking-[0.12em] hover:border-[#D8B66D] hover:text-[#D8B66D]"
+            className="w-full py-2.5 rounded-full border border-white/20 text-xs uppercase tracking-[0.12em] hover:border-[#D8B66D] hover:text-[#D8B66D] transition-colors"
           >
             Continue Shopping
           </button>
           <button
             type="button"
             onClick={() => void onSignOut()}
-            className="w-full py-2.5 text-xs uppercase tracking-[0.12em] text-[#A8A8A8] hover:text-white flex items-center justify-center gap-2"
+            className="w-full py-2.5 rounded-full text-xs uppercase tracking-[0.12em] text-[#A8A8A8] hover:text-white flex items-center justify-center gap-2 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
@@ -247,7 +247,7 @@ export function CustomerWorkspace({
           <button
             type="button"
             onClick={() => void onSignOut()}
-            className="lg:hidden px-4 py-2 border border-[#101010]/20 text-xs font-medium"
+            className="lg:hidden px-4 py-2 rounded-full border border-[#101010]/20 text-xs font-medium"
           >
             Sign Out
           </button>
@@ -256,27 +256,27 @@ export function CustomerWorkspace({
         {activeTab === 'dashboard' && (
           <div className="space-y-8">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <div className="bg-white border border-[#101010]/10 p-6">
+              <div className="rounded-[20px] bg-white border border-[#101010]/8 p-6 shadow-[0_8px_24px_rgba(0,0,0,0.03)]">
                 <p className="text-xs uppercase tracking-[0.1em] text-[#777777]">Orders</p>
                 <p className="mt-2 font-editorial text-4xl tabular-nums">{orders.length}</p>
               </div>
-              <div className="bg-white border border-[#101010]/10 p-6">
+              <div className="rounded-[20px] bg-white border border-[#101010]/8 p-6 shadow-[0_8px_24px_rgba(0,0,0,0.03)]">
                 <p className="text-xs uppercase tracking-[0.1em] text-[#777777]">Items in Bag</p>
                 <p className="mt-2 font-editorial text-4xl tabular-nums">{bagCount}</p>
               </div>
-              <div className="bg-white border border-[#101010]/10 p-6">
+              <div className="rounded-[20px] bg-white border border-[#101010]/8 p-6 shadow-[0_8px_24px_rgba(0,0,0,0.03)]">
                 <p className="text-xs uppercase tracking-[0.1em] text-[#777777]">Saved Addresses</p>
                 <p className="mt-2 font-editorial text-4xl tabular-nums">{savedAddresses.length}</p>
               </div>
             </div>
 
-            <div className="bg-white border border-[#101010]/10 p-8">
+            <div className="rounded-[24px] bg-white border border-[#101010]/8 p-8 shadow-[0_8px_24px_rgba(0,0,0,0.03)]">
               <h2 className="font-editorial text-2xl mb-3">Share a Boutique Review</h2>
               <p className="text-sm text-[#666666] mb-6">
                 Feedback is reviewed by our team before appearing publicly on Royal Threads.
               </p>
               {reviewMsg && (
-                <p className={`mb-4 text-xs px-4 py-3 border ${reviewMsg.type === 'ok' ? 'border-[#6D8B5E]/35 bg-[#F4F8F2] text-[#2F5327]' : 'border-[#A84444]/30 bg-[#FBF4F4] text-[#7F2C2C]'}`}>
+                <p className={`mb-4 rounded-[18px] text-xs px-4 py-3 border ${reviewMsg.type === 'ok' ? 'border-[#6D8B5E]/35 bg-[#F4F8F2] text-[#2F5327]' : 'border-[#A84444]/30 bg-[#FBF4F4] text-[#7F2C2C]'}`}>
                   {reviewMsg.text}
                 </p>
               )}
@@ -298,18 +298,18 @@ export function CustomerWorkspace({
                   value={reviewTitle}
                   onChange={(e) => setReviewTitle(e.target.value)}
                   placeholder="Headline for your review"
-                  className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm"
+                  className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
                 />
                 <textarea
                   rows={3}
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
                   placeholder="Share your experience with Royal Threads..."
-                  className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm"
+                  className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
                 />
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-[#101010] text-white text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
+                  className="px-6 py-3 rounded-full bg-[#101010] text-white text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#D8B66D] hover:text-[#080808] transition-colors"
                 >
                   Submit Review
                 </button>
@@ -319,7 +319,7 @@ export function CustomerWorkspace({
         )}
 
         {activeTab === 'orders' && (
-          <div className="bg-white border border-[#101010]/10 p-8">
+          <div className="rounded-[24px] bg-white border border-[#101010]/8 p-8 shadow-[0_8px_24px_rgba(0,0,0,0.03)]">
             {ordersLoading ? (
               <p className="text-sm text-[#666666]">Loading orders...</p>
             ) : orders.length === 0 ? (
@@ -332,7 +332,7 @@ export function CustomerWorkspace({
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'shop', filter: 'all' })}
-                  className="px-6 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.14em] uppercase"
+                  className="px-6 py-3 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#E8D39C] transition-colors"
                 >
                   Shop Collection
                 </button>
@@ -372,7 +372,7 @@ export function CustomerWorkspace({
         )}
 
         {activeTab === 'cart' && (
-          <div className="bg-white border border-[#101010]/10 p-8 flex items-center justify-between gap-6">
+          <div className="rounded-[24px] bg-white border border-[#101010]/8 p-8 shadow-[0_8px_24px_rgba(0,0,0,0.03)] flex items-center justify-between gap-6">
             <div>
               <h2 className="font-editorial text-2xl">
                 {bagCount === 0 ? 'Your shopping bag is empty' : `${bagCount} item(s) in your bag`}
@@ -384,7 +384,7 @@ export function CustomerWorkspace({
             <button
               type="button"
               onClick={onOpenBag}
-              className="px-6 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.14em] uppercase whitespace-nowrap"
+              className="px-6 py-3 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.14em] uppercase whitespace-nowrap hover:bg-[#E8D39C] transition-colors"
             >
               Open Bag Drawer
             </button>
@@ -392,34 +392,34 @@ export function CustomerWorkspace({
         )}
 
         {activeTab === 'profile' && (
-          <form onSubmit={handleSaveProfile} className="bg-white border border-[#101010]/10 p-8 space-y-5 max-w-xl">
+          <form onSubmit={handleSaveProfile} className="rounded-[24px] bg-white border border-[#101010]/8 p-8 shadow-[0_8px_24px_rgba(0,0,0,0.03)] space-y-5 max-w-xl">
             {profileMsg && (
-              <p className={`text-xs px-4 py-3 border ${profileMsg.type === 'ok' ? 'border-[#6D8B5E]/35 bg-[#F4F8F2] text-[#2F5327]' : 'border-[#A84444]/30 bg-[#FBF4F4] text-[#7F2C2C]'}`}>
+              <p className={`rounded-[18px] text-xs px-4 py-3 border ${profileMsg.type === 'ok' ? 'border-[#6D8B5E]/35 bg-[#F4F8F2] text-[#2F5327]' : 'border-[#A84444]/30 bg-[#FBF4F4] text-[#7F2C2C]'}`}>
                 {profileMsg.text}
               </p>
             )}
             <div>
               <label className="block text-xs font-semibold uppercase tracking-[0.08em] mb-1.5">Full name</label>
-              <input value={fullName} onChange={(e) => setFullName(e.target.value)} className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm" />
+              <input value={fullName} onChange={(e) => setFullName(e.target.value)} className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]" />
             </div>
             <div>
               <label className="block text-xs font-semibold uppercase tracking-[0.08em] mb-1.5">Email address</label>
-              <input value={account.email} disabled className="w-full border border-[#E5E2DC] bg-[#F6F5F2] px-4 py-2.5 text-sm text-[#777777]" />
+              <input value={account.email} disabled className="w-full rounded-[15px] border border-[#E5E2DC] bg-[#F6F5F2] px-4 py-2.5 text-sm text-[#777777]" />
             </div>
             <div>
               <label className="block text-xs font-semibold uppercase tracking-[0.08em] mb-1.5">Phone number</label>
-              <input value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm" />
+              <input value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]" />
             </div>
-            <button type="submit" className="px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.14em] uppercase">
+            <button type="submit" className="px-7 py-3 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#E8D39C] transition-colors">
               Save Profile
             </button>
           </form>
         )}
 
         {activeTab === 'addresses' && (
-          <div className="bg-white border border-[#101010]/10 p-8 max-w-xl space-y-6">
+          <div className="rounded-[24px] bg-white border border-[#101010]/8 p-8 shadow-[0_8px_24px_rgba(0,0,0,0.03)] max-w-xl space-y-6">
             {addrMsg && (
-              <p className="text-xs px-4 py-3 border border-[#6D8B5E]/35 bg-[#F4F8F2] text-[#2F5327] flex items-center gap-2">
+              <p className="rounded-[18px] text-xs px-4 py-3 border border-[#6D8B5E]/35 bg-[#F4F8F2] text-[#2F5327] flex items-center gap-2">
                 <Check className="w-4 h-4" />
                 <span>{addrMsg}</span>
               </p>
@@ -429,10 +429,10 @@ export function CustomerWorkspace({
             ) : (
               <ul className="space-y-2.5">
                 {savedAddresses.map((addr) => (
-                  <li key={addr} className="border border-[#101010]/10 px-4 py-3 text-sm flex items-center justify-between gap-4">
+                  <li key={addr} className="rounded-[15px] border border-[#101010]/10 px-4 py-3 text-sm flex items-center justify-between gap-4">
                     <span>{addr}</span>
                     {defaultAddress === addr && (
-                      <span className="text-[11px] font-semibold uppercase text-[#9A7A35] shrink-0">Default</span>
+                      <span className="rounded-full bg-[#FAF5E9] px-2.5 py-0.5 text-[10px] font-semibold uppercase text-[#9A7A35] shrink-0">Default</span>
                     )}
                   </li>
                 ))}
@@ -443,9 +443,9 @@ export function CustomerWorkspace({
                 value={newAddress}
                 onChange={(e) => setNewAddress(e.target.value)}
                 placeholder="Add new delivery address"
-                className="flex-1 border border-[#D4D0C7] px-4 py-2.5 text-sm"
+                className="flex-1 rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
               />
-              <button type="submit" className="px-5 py-2.5 bg-[#101010] text-white text-xs font-semibold uppercase tracking-[0.12em]">
+              <button type="submit" className="px-6 py-2.5 rounded-full bg-[#101010] text-white text-xs font-semibold uppercase tracking-[0.12em] hover:bg-[#D8B66D] hover:text-[#080808] transition-colors">
                 Add
               </button>
             </form>
@@ -453,10 +453,10 @@ export function CustomerWorkspace({
         )}
 
         {activeTab === 'settings' && (
-          <form onSubmit={handlePasswordChange} className="bg-white border border-[#101010]/10 p-8 space-y-5 max-w-xl">
+          <form onSubmit={handlePasswordChange} className="rounded-[24px] bg-white border border-[#101010]/8 p-8 shadow-[0_8px_24px_rgba(0,0,0,0.03)] space-y-5 max-w-xl">
             <h2 className="font-editorial text-2xl">Update Password</h2>
             {passMsg && (
-              <p className={`text-xs px-4 py-3 border ${passMsg.type === 'ok' ? 'border-[#6D8B5E]/35 bg-[#F4F8F2] text-[#2F5327]' : 'border-[#A84444]/30 bg-[#FBF4F4] text-[#7F2C2C]'}`}>
+              <p className={`rounded-[18px] text-xs px-4 py-3 border ${passMsg.type === 'ok' ? 'border-[#6D8B5E]/35 bg-[#F4F8F2] text-[#2F5327]' : 'border-[#A84444]/30 bg-[#FBF4F4] text-[#7F2C2C]'}`}>
                 {passMsg.text}
               </p>
             )}
@@ -465,9 +465,9 @@ export function CustomerWorkspace({
               value={newPass}
               onChange={(e) => setNewPass(e.target.value)}
               placeholder="Enter new strong password"
-              className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm"
+              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
             />
-            <button type="submit" className="px-7 py-3 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.14em] uppercase">
+            <button type="submit" className="px-7 py-3 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#E8D39C] transition-colors">
               Update Password
             </button>
           </form>

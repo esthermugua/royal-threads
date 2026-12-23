@@ -220,7 +220,7 @@ export function Header({
                 type="button"
                 onClick={onOpenSearch}
                 aria-label="Search catalog"
-                className="p-2.5 text-white/85 hover:text-[#D8B66D] transition-colors min-h-[42px] min-w-[42px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D8B66D]"
+                className="rounded-full p-2.5 text-white/85 hover:text-[#D8B66D] hover:bg-white/[0.06] transition-colors min-h-[42px] min-w-[42px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D8B66D]"
               >
                 <Search className="w-[18px] h-[18px]" strokeWidth={1.6} />
               </button>
@@ -228,7 +228,7 @@ export function Header({
                 type="button"
                 onClick={() => navTo({ page: 'account' })}
                 aria-label={isSignedIn ? 'My Account (Signed in)' : 'My Account'}
-                className={`p-2.5 transition-colors min-h-[42px] min-w-[42px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D8B66D] ${
+                className={`rounded-full p-2.5 transition-colors min-h-[42px] min-w-[42px] flex items-center justify-center hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D8B66D] ${
                   currentRoute.page === 'account' || isSignedIn
                     ? 'text-[#D8B66D]'
                     : 'text-white/85 hover:text-[#D8B66D]'
@@ -240,9 +240,9 @@ export function Header({
                 type="button"
                 onClick={onOpenBag}
                 aria-label={`Shopping bag with ${bagCount} items`}
-                className="relative p-2.5 text-white/85 hover:text-[#D8B66D] transition-colors min-h-[42px] flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D8B66D] whitespace-nowrap shrink-0"
+                className="relative rounded-full px-3.5 py-2 border border-white/12 bg-white/[0.03] text-white/90 hover:border-[#D8B66D]/60 hover:text-[#D8B66D] transition-colors min-h-[40px] flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D8B66D] whitespace-nowrap shrink-0"
               >
-                <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.6} />
+                <ShoppingBag className="w-[17px] h-[17px]" strokeWidth={1.6} />
                 <span className="text-[11px] font-semibold tabular-nums text-[#D8B66D]">
                   {bagCount}
                 </span>
@@ -264,27 +264,27 @@ export function Header({
             className="absolute inset-0 bg-black/75 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-[86%] max-w-[360px] h-full bg-[#080808] border-r border-white/10 flex flex-col">
-            <div className="h-[62px] px-5 border-b border-white/10 flex items-center justify-between">
+          <aside className="relative z-10 w-[86%] max-w-[360px] h-full bg-[#0C0C0C] border-r border-[#D8B66D]/20 rounded-r-[28px] flex flex-col overflow-hidden shadow-2xl">
+            <div className="h-[66px] px-5 border-b border-white/10 flex items-center justify-between">
               <RoyalThreadsLogo compact onClick={() => navTo({ page: 'home' })} />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="p-2 text-white/80 hover:text-[#D8B66D] min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className="rounded-full p-2 text-white/80 hover:text-[#D8B66D] hover:bg-white/[0.06] min-h-[44px] min-w-[44px] flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <nav className="flex-1 overflow-y-auto px-5 py-6">
-              <ul className="divide-y divide-white/[0.08]">
+            <nav className="flex-1 overflow-y-auto px-4 py-5 space-y-1">
+              <ul className="space-y-1">
                 {mobileLinks.map((item) => (
                   <li key={item.label}>
                     <button
                       type="button"
                       onClick={item.action}
-                      className="w-full py-4 flex items-center justify-between text-left text-sm font-medium tracking-[0.04em] text-white/90 hover:text-[#D8B66D] transition-colors min-h-[48px]"
+                      className="w-full rounded-[15px] px-4 py-3.5 flex items-center justify-between text-left text-sm font-medium tracking-[0.02em] text-white/90 hover:bg-white/[0.06] hover:text-[#D8B66D] transition-colors min-h-[48px]"
                     >
                       <span>{item.label}</span>
                       <ChevronRight className="w-4 h-4 text-[#D8B66D]/70" />
@@ -301,7 +301,7 @@ export function Header({
                   setMobileOpen(false);
                   onOpenSearch();
                 }}
-                className="w-full py-3.5 px-4 border border-white/20 text-xs font-medium tracking-[0.12em] uppercase text-white flex items-center justify-center gap-2 hover:border-[#D8B66D] hover:text-[#D8B66D] transition-colors"
+                className="w-full rounded-full py-3.5 px-4 border border-[#D8B66D]/40 text-xs font-medium tracking-[0.12em] uppercase text-white flex items-center justify-center gap-2 hover:border-[#D8B66D] hover:bg-[#D8B66D]/10 hover:text-[#D8B66D] transition-colors"
               >
                 <Search className="w-4 h-4" />
                 <span>Search Storefront</span>

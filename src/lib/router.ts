@@ -1,4 +1,4 @@
-import type { PageRoute } from '../types/store';
+import type { AdminTabId, PageRoute } from '../types/store';
 
 const SLUG_REGEX = /^[a-z0-9-]{2,60}$/;
 
@@ -163,35 +163,42 @@ export function pathToRoute(pathname: string, search: string): PageRoute {
     return { page: 'staff', tab };
   }
 
+  const parseAdminTab = (sub: string): AdminTabId =>
+    sub === 'products' ||
+    sub === 'categories' ||
+    sub === 'brands' ||
+    sub === 'stock' ||
+    sub === 'purchases' ||
+    sub === 'suppliers' ||
+    sub === 'pos' ||
+    sub === 'walk-in-sales' ||
+    sub === 'stock-requests' ||
+    sub === 'orders' ||
+    sub === 'inventory' ||
+    sub === 'profit' ||
+    sub === 'expenses' ||
+    sub === 'valuation' ||
+    sub === 'reports' ||
+    sub === 'customers' ||
+    sub === 'staff' ||
+    sub === 'promotions' ||
+    sub === 'whatsapp' ||
+    sub === 'finance' ||
+    sub === 'email' ||
+    sub === 'settings' ||
+    sub === 'security'
+      ? sub
+      : 'dashboard';
+
   if (cleanPath === '/admin' || cleanPath.startsWith('/admin/')) {
-    const sub = cleanPath.slice('/admin/'.length);
-    const tab =
-      sub === 'products' ||
-      sub === 'categories' ||
-      sub === 'brands' ||
-      sub === 'stock' ||
-      sub === 'purchases' ||
-      sub === 'suppliers' ||
-      sub === 'pos' ||
-      sub === 'walk-in-sales' ||
-      sub === 'stock-requests' ||
-      sub === 'orders' ||
-      sub === 'inventory' ||
-      sub === 'profit' ||
-      sub === 'expenses' ||
-      sub === 'valuation' ||
-      sub === 'reports' ||
-      sub === 'customers' ||
-      sub === 'staff' ||
-      sub === 'promotions' ||
-      sub === 'whatsapp' ||
-      sub === 'finance' ||
-      sub === 'email' ||
-      sub === 'settings' ||
-      sub === 'security'
-        ? sub
-        : 'dashboard';
-    return { page: 'admin', tab };
+    const sub = cleanPath === '/admin' ? '' : cleanPath.slice('/admin/'.length);
+    return { page: 'admin', tab: parseAdminTab(sub) };
+  }
+
+  if (cleanPath === '/control-centre' || cleanPath.startsWith('/control-centre/')) {
+    const sub =
+      cleanPath === '/control-centre' ? '' : cleanPath.slice('/control-centre/'.length);
+    return { page: 'admin', tab: parseAdminTab(sub) };
   }
 
   return { page: 'home' };

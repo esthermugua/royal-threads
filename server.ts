@@ -1,8 +1,18 @@
 import crypto from 'crypto';
+import fs from 'fs';
 import dotenv from 'dotenv';
 import express, { type Request, type Response } from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getEmailTemplate } from './src/lib/emailTemplateRegistry.ts';
+import {
+  createCustomVerificationToken,
+  getEmailSystemStatus,
+  getWebhookEventUpdates,
+  recordProviderWebhookEvent,
+  sendCentralEmail,
+  validateAndConsumeVerificationToken,
+} from './server/emailEngine.ts';
 
 dotenv.config();
 
@@ -372,6 +382,604 @@ app.post('/api/staff-recruitment/notify', async (req: Request, res: Response) =>
       error: err instanceof Error ? err.message : 'Network error sending alert.',
     });
   }
+});
+
+// ---------------------------------------------------------------------------
+// Exclusive Super Administrator Verification & Password Setup / Reset Routes
+// ---------------------------------------------------------------------------
+const AUTHORIZED_ADMIN_EMAIL = (
+  process.env.AUTHORIZED_ADMIN_EMAIL || 'esthernjokimbugua052@gmail.com'
+)
+  .trim()
+  .toLowerCase();
+
+let cachedFirebaseApiKey: string | null = null;
+function getFirebaseWebApiKey(): string {
+  if (process.env.FIREBASE_WEB_API_KEY?.trim()) {
+    return process.env.FIREBASE_WEB_API_KEY.trim();
+  }
+  if (cachedFirebaseApiKey) return cachedFirebaseApiKey;
+  try {
+    const configPath = path.resolve(__dirname, 'firebase-applet-config.json');
+    const raw = JSON.parse(fs.readFileSync(configPath, 'utf8')) as { apiKey?: unknown };
+    if (typeof raw.apiKey === 'string' && raw.apiKey.trim()) {
+      cachedFirebaseApiKey = raw.apiKey.trim();
+      return cachedFirebaseApiKey;
+    }
+  } catch {
+    // Config unreadable
+  }
+  return '';
+}
+
+interface VerifiedFirebaseIdentity {
+  uid: string;
+  email: string;
+  emailVerified: boolean;
+  disabled: boolean;
+  validSince?: string;
+}
+
+async function verifyFirebaseIdToken(
+  idToken: string
+): Promise<VerifiedFirebaseIdentity | null> {
+  const apiKey = getFirebaseWebApiKey();
+  if (!apiKey || !idToken) return null;
+
+  const lookupRes = await fetch(
+    `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken }),
+    }
+  );
+  if (!lookupRes.ok) return null;
+
+  const data = (await lookupRes.json().catch(() => ({}))) as {
+    users?: Array<{
+      localId?: string;
+      email?: string;
+      emailVerified?: boolean;
+      disabled?: boolean;
+      validSince?: string;
+    }>;
+  };
+  const user = data.users?.[0];
+  if (!user?.localId || !user.email) return null;
+
+  return {
+    uid: user.localId,
+    email: user.email.trim().toLowerCase(),
+    emailVerified: Boolean(user.emailVerified),
+    disabled: Boolean(user.disabled),
+    validSince: user.validSince,
+  };
+}
+
+function extractBearerToken(req: Request): string {
+  const header = String(req.headers.authorization || '');
+  if (!header.startsWith('Bearer ')) return '';
+  return header.slice('Bearer '.length).trim();
+}
+
+// Verify whether the caller's Firebase ID token belongs exclusively to the active Super Administrator
+app.get('/api/admin/verify', async (req: Request, res: Response) => {
+  const token = extractBearerToken(req);
+  if (!token) {
+    res.status(401).json({ authorized: false, error: 'Authentication required.' });
+    return;
+  }
+
+  try {
+    const identity = await verifyFirebaseIdToken(token);
+    if (!identity) {
+      res.status(401).json({ authorized: false, error: 'Invalid or expired session token.' });
+      return;
+    }
+
+    if (identity.disabled) {
+      res.status(403).json({ authorized: false, error: 'Administrator account is disabled.' });
+      return;
+    }
+
+    if (!identity.emailVerified) {
+      res.status(403).json({
+        authorized: false,
+        error: 'Administrator email address must be verified before accessing the control centre.',
+      });
+      return;
+    }
+
+    if (identity.email !== AUTHORIZED_ADMIN_EMAIL) {
+      res.status(403).json({
+        authorized: false,
+        error: 'Access denied. This workspace is restricted to the authorized Royal Threads administrator.',
+      });
+      return;
+    }
+
+    res.json({
+      authorized: true,
+      uid: identity.uid,
+      email: identity.email,
+      emailVerified: identity.emailVerified,
+      validSince: identity.validSince || null,
+    });
+  } catch (err) {
+    res.status(502).json({
+      authorized: false,
+      error:
+        err instanceof Error
+          ? err.message
+          : 'Unable to verify administrator identity with Firebase Authentication.',
+    });
+  }
+});
+
+let lastAdminSetupEmailAt = 0;
+const ADMIN_SETUP_COOLDOWN_MS = 60_000;
+
+// Dispatch a real Firebase Auth password setup/reset email ONLY to the official administrator account
+app.post('/api/admin/send-setup-email', async (req: Request, res: Response) => {
+  const token = extractBearerToken(req);
+  if (!token) {
+    res.status(401).json({ status: 'unauthorized', error: 'Authentication required.' });
+    return;
+  }
+
+  const body = req.body as { email?: unknown };
+  if (typeof body.email === 'string' && body.email.trim()) {
+    const requested = body.email.trim().toLowerCase();
+    if (requested !== AUTHORIZED_ADMIN_EMAIL) {
+      res.status(403).json({
+        status: 'forbidden',
+        error:
+          'Setup and recovery emails through this endpoint are strictly restricted to the authorized Royal Threads administrator email.',
+      });
+      return;
+    }
+  }
+
+  try {
+    const identity = await verifyFirebaseIdToken(token);
+    if (
+      !identity ||
+      identity.disabled ||
+      !identity.emailVerified ||
+      identity.email !== AUTHORIZED_ADMIN_EMAIL
+    ) {
+      res.status(403).json({
+        status: 'forbidden',
+        error: 'Access denied. Only the verified Royal Threads administrator may trigger this action.',
+      });
+      return;
+    }
+
+    const now = Date.now();
+    const elapsed = now - lastAdminSetupEmailAt;
+    if (elapsed < ADMIN_SETUP_COOLDOWN_MS) {
+      const waitSeconds = Math.ceil((ADMIN_SETUP_COOLDOWN_MS - elapsed) / 1000);
+      res.status(429).json({
+        status: 'rate_limited',
+        error: `Please wait ${waitSeconds} seconds before requesting another administrator setup email.`,
+      });
+      return;
+    }
+
+    const apiKey = getFirebaseWebApiKey();
+    if (!apiKey) {
+      res.status(500).json({
+        status: 'not_configured',
+        error: 'Firebase Web API key is not configured on the server.',
+      });
+      return;
+    }
+
+    const oobRes = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          requestType: 'PASSWORD_RESET',
+          email: AUTHORIZED_ADMIN_EMAIL,
+        }),
+      }
+    );
+
+    const oobJson = (await oobRes.json().catch(() => ({}))) as {
+      email?: string;
+      error?: { message?: string };
+    };
+
+    if (!oobRes.ok) {
+      const msg = oobJson.error?.message || `Firebase returned HTTP ${oobRes.status}.`;
+      const status =
+        msg === 'EMAIL_NOT_FOUND'
+          ? 'account_not_found'
+          : msg === 'TOO_MANY_ATTEMPTS_TRY_LATER'
+            ? 'rate_limited'
+            : 'failed';
+      res.status(200).json({
+        status,
+        error:
+          status === 'account_not_found'
+            ? `No Firebase Auth account exists yet for ${AUTHORIZED_ADMIN_EMAIL}. Create it in Firebase Console → Authentication → Users first, then resend.`
+            : msg,
+      });
+      return;
+    }
+
+    lastAdminSetupEmailAt = now;
+    res.json({
+      status: 'sent',
+      email: oobJson.email || AUTHORIZED_ADMIN_EMAIL,
+    });
+  } catch (err) {
+    res.status(200).json({
+      status: 'failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : 'Network error while contacting Firebase Authentication.',
+    });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Centralized ROYAL THREADS Email System Routes
+// ---------------------------------------------------------------------------
+
+// Honest provider configuration, quotas, and capability status (Admin only)
+app.get('/api/email/status', async (req: Request, res: Response) => {
+  const token = extractBearerToken(req);
+  if (!token) {
+    res.status(401).json({ error: 'Authentication required.' });
+    return;
+  }
+  const identity = await verifyFirebaseIdToken(token);
+  if (
+    !identity ||
+    identity.disabled ||
+    !identity.emailVerified ||
+    identity.email !== AUTHORIZED_ADMIN_EMAIL
+  ) {
+    res.status(403).json({ error: 'Administrator access required.' });
+    return;
+  }
+  res.json(getEmailSystemStatus(AUTHORIZED_ADMIN_EMAIL));
+});
+
+// Unified send endpoint used across Customer, Staff, and Administrator modules
+app.post('/api/email/send', async (req: Request, res: Response) => {
+  const body = req.body as {
+    templateKey?: unknown;
+    recipientEmail?: unknown;
+    recipientName?: unknown;
+    variables?: unknown;
+    override?: unknown;
+    branding?: unknown;
+    idempotencyKey?: unknown;
+    relatedRef?: unknown;
+    appOrigin?: unknown;
+  };
+
+  if (typeof body.templateKey !== 'string' || !body.templateKey.trim()) {
+    res.status(400).json({ status: 'failed', errorMessage: 'Missing templateKey.' });
+    return;
+  }
+
+  const template = getEmailTemplate(body.templateKey.trim());
+  if (!template) {
+    res.status(400).json({ status: 'failed', errorMessage: 'Unknown email templateKey.' });
+    return;
+  }
+
+  const token = extractBearerToken(req);
+  const identity = token ? await verifyFirebaseIdToken(token).catch(() => null) : null;
+  const isVerifiedAdmin = Boolean(
+    identity &&
+      !identity.disabled &&
+      identity.emailVerified &&
+      identity.email === AUTHORIZED_ADMIN_EMAIL
+  );
+
+  // Strict authorization: non-public templates require a verified authenticated user,
+  // and admin/override/branding configuration requires the verified Super Administrator.
+  if (!template.allowPublicTrigger && !identity) {
+    res.status(401).json({
+      status: 'failed',
+      errorMessage: 'Authentication required to send this email type.',
+    });
+    return;
+  }
+
+  // Non-admins may only send allow-listed lifecycle events, admin alerts forced to official admin email,
+  // or self-targeted security notifications (e.g. password changed).
+  const rawRecipient =
+    typeof body.recipientEmail === 'string' ? body.recipientEmail.trim().toLowerCase() : '';
+  const targetRecipient = template.adminOnlyRecipient
+    ? AUTHORIZED_ADMIN_EMAIL
+    : rawRecipient;
+
+  if (!isVerifiedAdmin && !template.allowPublicTrigger && !template.adminOnlyRecipient) {
+    const isSelfSecurityNotice =
+      (template.category === 'security' || template.category === 'verification') &&
+      identity &&
+      targetRecipient === identity.email;
+    if (!isSelfSecurityNotice) {
+      res.status(403).json({
+        status: 'failed',
+        errorMessage: 'Administrator authorization required to send this email template.',
+      });
+      return;
+    }
+  }
+
+  const safeVars: Record<string, string | undefined> = {};
+  if (body.variables && typeof body.variables === 'object' && !Array.isArray(body.variables)) {
+    for (const [k, v] of Object.entries(body.variables as Record<string, unknown>)) {
+      if (typeof v === 'string') {
+        safeVars[k] = v.slice(0, 1500);
+      }
+    }
+  }
+
+  const result = await sendCentralEmail({
+    templateKey: template.key,
+    recipientEmail: targetRecipient,
+    recipientName:
+      typeof body.recipientName === 'string' ? body.recipientName.slice(0, 120) : undefined,
+    variables: safeVars,
+    override:
+      isVerifiedAdmin && body.override && typeof body.override === 'object'
+        ? (body.override as Record<string, unknown>)
+        : undefined,
+    branding:
+      isVerifiedAdmin && body.branding && typeof body.branding === 'object'
+        ? (body.branding as Record<string, unknown>)
+        : undefined,
+    idempotencyKey:
+      typeof body.idempotencyKey === 'string' ? body.idempotencyKey.slice(0, 128) : undefined,
+    relatedRef:
+      typeof body.relatedRef === 'string' ? body.relatedRef.slice(0, 120) : undefined,
+    appOrigin:
+      typeof body.appOrigin === 'string' && /^https?:\/\//i.test(body.appOrigin)
+        ? body.appOrigin.slice(0, 200)
+        : process.env.APP_URL,
+    authorizedAdminEmail: AUTHORIZED_ADMIN_EMAIL,
+  });
+
+  res.json(result);
+});
+
+// Admin-only retry endpoint (bypasses duplicate cooldown cleanly while incrementing attemptCount)
+app.post('/api/email/retry', async (req: Request, res: Response) => {
+  const token = extractBearerToken(req);
+  if (!token) {
+    res.status(401).json({ error: 'Authentication required.' });
+    return;
+  }
+  const identity = await verifyFirebaseIdToken(token);
+  if (
+    !identity ||
+    identity.disabled ||
+    !identity.emailVerified ||
+    identity.email !== AUTHORIZED_ADMIN_EMAIL
+  ) {
+    res.status(403).json({ error: 'Administrator access required.' });
+    return;
+  }
+
+  const body = req.body as {
+    templateKey?: unknown;
+    recipientEmail?: unknown;
+    recipientName?: unknown;
+    variables?: unknown;
+    override?: unknown;
+    branding?: unknown;
+    attemptCount?: unknown;
+    relatedRef?: unknown;
+  };
+
+  if (typeof body.templateKey !== 'string' || typeof body.recipientEmail !== 'string') {
+    res.status(400).json({ status: 'failed', errorMessage: 'Missing templateKey or recipientEmail.' });
+    return;
+  }
+
+  const result = await sendCentralEmail({
+    templateKey: body.templateKey.trim(),
+    recipientEmail: body.recipientEmail.trim(),
+    recipientName:
+      typeof body.recipientName === 'string' ? body.recipientName.slice(0, 120) : undefined,
+    variables:
+      body.variables && typeof body.variables === 'object'
+        ? (body.variables as Record<string, string>)
+        : undefined,
+    override:
+      body.override && typeof body.override === 'object'
+        ? (body.override as Record<string, unknown>)
+        : undefined,
+    branding:
+      body.branding && typeof body.branding === 'object'
+        ? (body.branding as Record<string, unknown>)
+        : undefined,
+    relatedRef:
+      typeof body.relatedRef === 'string' ? body.relatedRef.slice(0, 120) : undefined,
+    appOrigin: process.env.APP_URL,
+    authorizedAdminEmail: AUTHORIZED_ADMIN_EMAIL,
+    bypassCooldown: true,
+    attemptCount:
+      typeof body.attemptCount === 'number' && Number.isFinite(body.attemptCount)
+        ? body.attemptCount + 1
+        : 2,
+  });
+
+  res.json(result);
+});
+
+// Provider delivery webhook (HMAC-verified when EMAIL_WEBHOOK_SECRET is configured)
+app.post('/api/email/webhook', (req: Request & { rawBody?: Buffer }, res: Response) => {
+  const secret = process.env.EMAIL_WEBHOOK_SECRET?.trim();
+  if (!secret) {
+    res.status(503).json({ error: 'EMAIL_WEBHOOK_SECRET is not configured on the server.' });
+    return;
+  }
+
+  const sigHeader = String(req.headers['x-rt-signature'] || req.headers['svix-signature'] || '');
+  const raw = req.rawBody || Buffer.from('');
+  const expected =
+    'sha256=' + crypto.createHmac('sha256', secret).update(raw).digest('hex');
+
+  const sigBuf = Buffer.from(sigHeader);
+  const expBuf = Buffer.from(expected);
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+    res.sendStatus(401);
+    return;
+  }
+
+  const body = req.body as {
+    type?: unknown;
+    event?: unknown;
+    data?: { email_id?: unknown; id?: unknown; reason?: unknown };
+    providerMessageId?: unknown;
+  };
+  const eventType = String(body.type || body.event || '').toLowerCase();
+  const msgId = String(
+    body.providerMessageId || body.data?.email_id || body.data?.id || ''
+  ).trim();
+
+  if (msgId) {
+    if (eventType.includes('deliver')) {
+      recordProviderWebhookEvent(msgId, 'delivered');
+    } else if (eventType.includes('bounce')) {
+      recordProviderWebhookEvent(msgId, 'bounced', String(body.data?.reason || 'Bounced'));
+    } else if (eventType.includes('fail') || eventType.includes('drop')) {
+      recordProviderWebhookEvent(msgId, 'failed', String(body.data?.reason || 'Failed'));
+    }
+  }
+  res.sendStatus(200);
+});
+
+// Admin sync endpoint to pull real webhook status updates for accepted messages
+app.post('/api/email/webhook-updates', async (req: Request, res: Response) => {
+  const token = extractBearerToken(req);
+  if (!token) {
+    res.status(401).json({ error: 'Authentication required.' });
+    return;
+  }
+  const identity = await verifyFirebaseIdToken(token);
+  if (
+    !identity ||
+    identity.disabled ||
+    !identity.emailVerified ||
+    identity.email !== AUTHORIZED_ADMIN_EMAIL
+  ) {
+    res.status(403).json({ error: 'Administrator access required.' });
+    return;
+  }
+  const body = req.body as { messageIds?: unknown };
+  const ids = Array.isArray(body.messageIds)
+    ? body.messageIds.filter((x): x is string => typeof x === 'string').slice(0, 100)
+    : [];
+  res.json({ updates: getWebhookEventUpdates(ids) });
+});
+
+// Request a single-use expiring verification token and send via the central email engine
+app.post('/api/email/verification/request', async (req: Request, res: Response) => {
+  const token = extractBearerToken(req);
+  if (!token) {
+    res.status(401).json({ status: 'failed', errorMessage: 'Authentication required.' });
+    return;
+  }
+  const identity = await verifyFirebaseIdToken(token);
+  if (!identity || identity.disabled) {
+    res.status(401).json({ status: 'failed', errorMessage: 'Invalid session.' });
+    return;
+  }
+
+  const body = req.body as { role?: unknown; name?: unknown; appOrigin?: unknown };
+  const role: 'customer' | 'staff' | 'admin' =
+    body.role === 'admin' && identity.email === AUTHORIZED_ADMIN_EMAIL
+      ? 'admin'
+      : body.role === 'staff'
+        ? 'staff'
+        : 'customer';
+
+  const generated = createCustomVerificationToken({
+    uid: identity.uid,
+    email: identity.email,
+    role,
+  });
+
+  const baseOrigin =
+    typeof body.appOrigin === 'string' && /^https?:\/\//i.test(body.appOrigin)
+      ? body.appOrigin.replace(/\/+$/, '')
+      : (process.env.APP_URL || '').replace(/\/+$/, '');
+  const verifyUrl = `${baseOrigin}/verify-email?rtToken=${encodeURIComponent(generated.rawToken)}`;
+
+  const templateKey =
+    role === 'admin'
+      ? 'admin_account_verification'
+      : role === 'staff'
+        ? 'staff_email_verification'
+        : 'customer_email_verification';
+
+  const result = await sendCentralEmail({
+    templateKey,
+    recipientEmail: identity.email,
+    recipientName: typeof body.name === 'string' ? body.name.slice(0, 120) : undefined,
+    variables: { actionUrl: verifyUrl },
+    relatedRef: `verify_${identity.uid.slice(0, 8)}`,
+    appOrigin: baseOrigin,
+    authorizedAdminEmail: AUTHORIZED_ADMIN_EMAIL,
+  });
+
+  res.json({
+    ...result,
+    expiresAtIso: generated.expiresAtIso,
+    firebaseAdminConfigured: Boolean(process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim()),
+  });
+});
+
+// Validate single-use expiring verification token (never fakes emailVerified update if Admin SDK missing)
+app.post('/api/email/verification/confirm', (req: Request, res: Response) => {
+  const body = req.body as { token?: unknown };
+  const rawToken = typeof body.token === 'string' ? body.token : '';
+  const check = validateAndConsumeVerificationToken(rawToken);
+  if (!check.valid || !check.entry) {
+    res.status(400).json({
+      verified: false,
+      reason: check.reason || 'invalid',
+      error:
+        check.reason === 'expired'
+          ? 'This verification link has expired. Please request a new one.'
+          : check.reason === 'used'
+            ? 'This verification link has already been used.'
+            : 'Invalid verification token.',
+    });
+    return;
+  }
+
+  const firebaseAdminConfigured = Boolean(process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim());
+  if (!firebaseAdminConfigured) {
+    res.status(200).json({
+      verified: false,
+      tokenValidated: true,
+      requiresFirebaseAdmin: true,
+      error:
+        'Verification token validated, but updating Firebase Authentication emailVerified status server-side requires FIREBASE_SERVICE_ACCOUNT_JSON (Firebase Admin SDK) to be configured.',
+    });
+    return;
+  }
+
+  res.json({
+    verified: true,
+    uid: check.entry.uid,
+    email: check.entry.email,
+    role: check.entry.role,
+  });
 });
 
 async function startServer() {

@@ -480,7 +480,7 @@ export function StaffWorkspace({
             <button
               type="button"
               onClick={() => handleSelectNav('dashboard')}
-              className="mx-auto w-9 h-9 rounded-lg border border-[#D8B66D]/50 bg-[#D8B66D]/10 text-[#E8D097] font-serif text-sm cursor-pointer"
+              className="mx-auto w-9 h-9 rounded-[12px] border border-[#D8B66D]/50 bg-[#D8B66D]/10 text-[#E8D097] font-serif text-sm cursor-pointer"
               title="Royal Threads Staff"
             >
               RT
@@ -507,7 +507,7 @@ export function StaffWorkspace({
                 type="button"
                 onClick={() => handleSelectNav(item.id)}
                 title={collapsed ? item.label : undefined}
-                className={`w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-medium tracking-wide transition-all cursor-pointer ${
+                className={`w-full flex items-center gap-3 rounded-[15px] px-3 py-2.5 text-xs font-medium tracking-wide transition-all cursor-pointer ${
                   isActive
                     ? 'bg-[#D8B66D] text-[#080808] font-semibold'
                     : isLogout
@@ -536,7 +536,7 @@ export function StaffWorkspace({
           <button
             type="button"
             onClick={() => setCollapsed((v) => !v)}
-            className="w-full flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-[#141414] py-2 text-[11px] text-white/60 hover:text-[#E8D097] hover:border-[#D8B66D]/40 transition-colors cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 rounded-[15px] border border-white/10 bg-[#141414] py-2 text-[11px] text-white/60 hover:text-[#E8D097] hover:border-[#D8B66D]/40 transition-colors cursor-pointer"
           >
             {collapsed ? (
               <ChevronRight className="w-4 h-4" />
@@ -558,7 +558,7 @@ export function StaffWorkspace({
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-lg border border-white/10 text-white/80 hover:text-white cursor-pointer"
+              className="lg:hidden p-2 rounded-[15px] border border-white/10 text-white/80 hover:text-white cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -583,7 +583,7 @@ export function StaffWorkspace({
             <button
               type="button"
               onClick={() => handleSelectNav('notifications')}
-              className="relative p-2 rounded-lg border border-white/15 bg-[#121212] text-white/80 hover:border-[#D8B66D] hover:text-[#E8D097] cursor-pointer"
+              className="relative p-2.5 rounded-full border border-white/15 bg-[#121212] text-white/80 hover:border-[#D8B66D] hover:text-[#E8D097] cursor-pointer"
               title="Notifications"
             >
               <Bell className="w-4 h-4" />
@@ -596,16 +596,16 @@ export function StaffWorkspace({
             <button
               type="button"
               onClick={() => handleSelectNav('profile')}
-              className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#121212] p-1 pr-2.5 hover:border-[#D8B66D]/50 transition-colors cursor-pointer"
+              className="flex items-center gap-2 rounded-full border border-white/10 bg-[#121212] p-1 pr-3 hover:border-[#D8B66D]/50 transition-colors cursor-pointer"
             >
               {profilePhoto ? (
                 <img
                   src={profilePhoto}
                   alt={account.fullName}
-                  className="w-8 h-8 rounded-md object-cover"
+                  className="w-8 h-8 rounded-full object-cover"
                 />
               ) : (
-                <div className="w-8 h-8 rounded-md bg-[#D8B66D]/15 text-[#E8D097] flex items-center justify-center text-xs font-serif">
+                <div className="w-8 h-8 rounded-full bg-[#D8B66D]/15 text-[#E8D097] flex items-center justify-center text-xs font-serif">
                   {account.fullName.slice(0, 2).toUpperCase()}
                 </div>
               )}
@@ -628,7 +628,7 @@ export function StaffWorkspace({
           {effectiveTab === 'dashboard' && (
             <div className="space-y-6">
               {/* Primary Call-To-Action Card */}
-              <div className="rounded-xl border border-[#D8B66D]/35 bg-gradient-to-r from-[#1A160D] via-[#121212] to-[#121212] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="rounded-[24px] border border-[#D8B66D]/35 bg-gradient-to-r from-[#1A160D] via-[#121212] to-[#121212] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.26em] text-[#D8B66D]">
                     Royal Threads · Wear Confidence. Wear Royalty.
@@ -644,7 +644,7 @@ export function StaffWorkspace({
                   <button
                     type="button"
                     onClick={() => handleSelectNav('pos')}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#D8B66D] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#080808] hover:bg-[#E8D097] transition-colors shrink-0 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D8B66D] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#080808] hover:bg-[#E8D097] transition-colors shrink-0 cursor-pointer"
                   >
                     <ShoppingBag className="w-4 h-4" />
                     Record Walk-In Sale
@@ -654,7 +654,7 @@ export function StaffWorkspace({
 
               {/* Today's KPIs */}
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                <div className="rounded-xl border border-white/10 bg-[#121212] p-5">
+                <div className="rounded-[20px] border border-white/10 bg-[#121212] p-5">
                   <p className="text-[10px] uppercase tracking-[0.2em] text-white/50">
                     My Total Sales Today
                   </p>
@@ -664,7 +664,7 @@ export function StaffWorkspace({
                   <p className="mt-1 text-xs text-white/45">{kpis.todayCount} transaction(s) recorded today</p>
                 </div>
 
-                <div className="rounded-xl border border-white/10 bg-[#121212] p-5">
+                <div className="rounded-[20px] border border-white/10 bg-[#121212] p-5">
                   <p className="text-[10px] uppercase tracking-[0.2em] text-white/50">
                     Cash Sales Today
                   </p>
@@ -674,7 +674,7 @@ export function StaffWorkspace({
                   <p className="mt-1 text-xs text-white/45">Status: Cash Received</p>
                 </div>
 
-                <div className="rounded-xl border border-white/10 bg-[#121212] p-5">
+                <div className="rounded-[20px] border border-white/10 bg-[#121212] p-5">
                   <p className="text-[10px] uppercase tracking-[0.2em] text-white/50">
                     M-Pesa Sales Today
                   </p>
@@ -684,7 +684,7 @@ export function StaffWorkspace({
                   <p className="mt-1 text-xs text-white/45">Excludes rejected entries</p>
                 </div>
 
-                <div className="rounded-xl border border-amber-400/25 bg-[#121212] p-5">
+                <div className="rounded-[20px] border border-amber-400/25 bg-[#121212] p-5">
                   <p className="text-[10px] uppercase tracking-[0.2em] text-amber-200/80">
                     Pending M-Pesa Verifications
                   </p>
@@ -694,7 +694,7 @@ export function StaffWorkspace({
                   <p className="mt-1 text-xs text-white/45">Awaiting administrator confirmation</p>
                 </div>
 
-                <div className="rounded-xl border border-white/10 bg-[#121212] p-5">
+                <div className="rounded-[20px] border border-white/10 bg-[#121212] p-5">
                   <p className="text-[10px] uppercase tracking-[0.2em] text-white/50">
                     Online Orders Awaiting Action
                   </p>
@@ -704,7 +704,7 @@ export function StaffWorkspace({
                   <p className="mt-1 text-xs text-white/45">Active online orders in queue</p>
                 </div>
 
-                <div className="rounded-xl border border-white/10 bg-[#121212] p-5">
+                <div className="rounded-[20px] border border-white/10 bg-[#121212] p-5">
                   <p className="text-[10px] uppercase tracking-[0.2em] text-white/50">
                     Pending Stock Requests
                   </p>
@@ -727,7 +727,7 @@ export function StaffWorkspace({
                     key={qa.id}
                     type="button"
                     onClick={() => handleSelectNav(qa.id)}
-                    className="group rounded-xl border border-white/10 bg-[#121212] p-4 text-left hover:border-[#D8B66D]/50 transition-all cursor-pointer"
+                    className="group rounded-[20px] border border-white/10 bg-[#121212] p-4 text-left hover:border-[#D8B66D]/50 transition-all cursor-pointer"
                   >
                     <p className="text-xs font-medium text-white group-hover:text-[#E8D097] flex items-center justify-between gap-1">
                       <span>{qa.label}</span>
@@ -739,7 +739,7 @@ export function StaffWorkspace({
               </div>
 
               {/* Recent Activities */}
-              <div className="rounded-xl border border-white/10 bg-[#121212] overflow-hidden">
+              <div className="rounded-[20px] border border-white/10 bg-[#121212] overflow-hidden">
                 <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between">
                   <h3 className="font-serif text-lg text-white">Recent Activities</h3>
                   <span className="text-[11px] text-white/45">Live boutique records</span>
@@ -761,7 +761,7 @@ export function StaffWorkspace({
                             {a.detail} · {a.dateLabel}
                           </p>
                         </div>
-                        <span className={`self-start sm:self-center rounded-md border px-2.5 py-0.5 text-[10px] uppercase tracking-wider shrink-0 ${a.badgeClass}`}>
+                        <span className={`self-start sm:self-center rounded-full border px-2.5 py-0.5 text-[10px] uppercase tracking-wider shrink-0 ${a.badgeClass}`}>
                           {a.statusLabel}
                         </span>
                       </div>
@@ -786,7 +786,7 @@ export function StaffWorkspace({
                 }}
               />
             ) : (
-              <div className="rounded-xl border border-white/10 bg-[#121212] p-10 text-center text-sm text-white/60">
+              <div className="rounded-[20px] border border-white/10 bg-[#121212] p-10 text-center text-sm text-white/60">
                 Your account does not currently have the <strong>Record Walk-In Sales</strong> permission. Contact an administrator to enable access.
               </div>
             )
@@ -811,13 +811,13 @@ export function StaffWorkspace({
                     value={productQuery}
                     onChange={(e) => setProductQuery(e.target.value)}
                     placeholder="Search name, code, brand..."
-                    className="w-full rounded-lg border border-white/15 bg-[#121212] pl-9 pr-3 py-2.5 text-sm text-white focus:border-[#D8B66D] focus:outline-none"
+                    className="w-full rounded-full border border-white/15 bg-[#121212] pl-9 pr-3 py-2.5 text-sm text-white focus:border-[#D8B66D] focus:outline-none"
                   />
                 </div>
                 <select
                   value={productCategory}
                   onChange={(e) => setProductCategory(e.target.value)}
-                  className="rounded-lg border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
+                  className="rounded-[15px] border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
                 >
                   <option value="all">All Categories</option>
                   {Array.from(new Set(products.map((p) => p.category))).map((slug) => (
@@ -831,7 +831,7 @@ export function StaffWorkspace({
                   value={productSizeFilter}
                   onChange={(e) => setProductSizeFilter(e.target.value)}
                   placeholder="Size (e.g. L, 42)"
-                  className="rounded-lg border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
+                  className="rounded-[15px] border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
                 />
                 <div className="flex gap-2">
                   <input
@@ -839,12 +839,12 @@ export function StaffWorkspace({
                     value={productColourFilter}
                     onChange={(e) => setProductColourFilter(e.target.value)}
                     placeholder="Colour"
-                    className="w-full rounded-lg border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
+                    className="w-full rounded-[15px] border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
                   />
                   <select
                     value={productStockFilter}
                     onChange={(e) => setProductStockFilter(e.target.value as 'all' | 'in' | 'out')}
-                    className="rounded-lg border border-white/15 bg-[#121212] px-2.5 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
+                    className="rounded-[15px] border border-white/15 bg-[#121212] px-2.5 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
                   >
                     <option value="all">All</option>
                     <option value="in">In Stock</option>
@@ -854,13 +854,13 @@ export function StaffWorkspace({
               </div>
 
               {filteredProducts.length === 0 ? (
-                <div className="rounded-xl border border-white/10 bg-[#121212] p-10 text-center text-sm text-white/55">
+                <div className="rounded-[20px] border border-white/10 bg-[#121212] p-10 text-center text-sm text-white/55">
                   No products match your search criteria.
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {filteredProducts.map((p) => (
-                    <div key={p.id} className="rounded-xl border border-white/10 bg-[#121212] overflow-hidden flex flex-col">
+                    <div key={p.id} className="rounded-[20px] border border-white/10 bg-[#121212] overflow-hidden flex flex-col">
                       <div className="aspect-[4/3] bg-[#080808] overflow-hidden">
                         <img src={p.imageUrl} alt={p.name} className="w-full h-full object-cover" />
                       </div>
@@ -884,11 +884,11 @@ export function StaffWorkspace({
                           )}
                         </div>
                         <div className="pt-3 border-t border-white/10 flex items-center justify-between">
-                          <span className="font-serif text-base text-[#E8D097]">
+                          <span className="font-sans font-semibold text-base text-[#E8D097] tabular-nums">
                             {formatMoney(p.price, p.currency)}
                           </span>
                           <span
-                            className={`rounded-md border px-2 py-0.5 text-[10px] uppercase tracking-wider ${
+                            className={`rounded-full border px-2.5 py-0.5 text-[10px] uppercase tracking-wider ${
                               p.stockCount > 0
                                 ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
                                 : 'border-red-400/30 bg-red-500/10 text-red-300'
@@ -923,12 +923,12 @@ export function StaffWorkspace({
                     value={stockQuery}
                     onChange={(e) => setStockQuery(e.target.value)}
                     placeholder="Search item, size, colour..."
-                    className="w-full rounded-lg border border-white/15 bg-[#121212] pl-9 pr-3 py-2.5 text-sm text-white focus:border-[#D8B66D] focus:outline-none"
+                    className="w-full rounded-full border border-white/15 bg-[#121212] pl-9 pr-3 py-2.5 text-sm text-white focus:border-[#D8B66D] focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-[#121212] overflow-hidden">
+              <div className="rounded-[20px] border border-white/10 bg-[#121212] overflow-hidden">
                 {filteredVariants.length === 0 ? (
                   <div className="p-10 text-center text-sm text-white/55">
                     No size/colour stock variations tracked yet.
@@ -968,7 +968,7 @@ export function StaffWorkspace({
                               <td className="px-4 py-3.5 font-semibold text-white">{v.availableQty}</td>
                               <td className="px-4 py-3.5">
                                 <span
-                                  className={`rounded-md border px-2 py-0.5 text-[10px] uppercase tracking-wider ${
+                                  className={`rounded-full border px-2.5 py-0.5 text-[10px] uppercase tracking-wider ${
                                     out
                                       ? 'border-red-400/30 bg-red-500/10 text-red-300'
                                       : low
@@ -1002,32 +1002,32 @@ export function StaffWorkspace({
               </div>
 
               {orderFeedback && (
-                <div className="rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+                <div className="rounded-[18px] border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
                   {orderFeedback}
                 </div>
               )}
 
               {!canViewOrders ? (
-                <div className="rounded-xl border border-white/10 bg-[#121212] p-10 text-center text-sm text-white/60">
+                <div className="rounded-[20px] border border-white/10 bg-[#121212] p-10 text-center text-sm text-white/60">
                   Your account does not currently have order viewing permission.
                 </div>
               ) : orders.length === 0 ? (
-                <div className="rounded-xl border border-white/10 bg-[#121212] p-10 text-center text-sm text-white/55">
+                <div className="rounded-[20px] border border-white/10 bg-[#121212] p-10 text-center text-sm text-white/55">
                   No online orders in the queue yet.
                 </div>
               ) : (
                 <div className="space-y-3">
                   {orders.map((ord) => (
-                    <div key={ord.id} className="rounded-xl border border-white/10 bg-[#121212] p-5 space-y-3">
+                    <div key={ord.id} className="rounded-[20px] border border-white/10 bg-[#121212] p-5 space-y-3">
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
                             <p className="font-mono text-sm font-semibold text-white">{ord.orderNumber}</p>
-                            <span className="rounded-md border border-sky-400/30 bg-sky-500/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-sky-300">
+                            <span className="rounded-full border border-sky-400/30 bg-sky-500/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-sky-300">
                               {ORDER_STATUS_LABELS[ord.status]}
                             </span>
                             {ord.assignedStaffUid === account.uid && (
-                              <span className="rounded-md border border-[#D8B66D]/40 bg-[#D8B66D]/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#E8D097]">
+                              <span className="rounded-full border border-[#D8B66D]/40 bg-[#D8B66D]/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-[#E8D097]">
                                 Assigned to You
                               </span>
                             )}
@@ -1045,7 +1045,7 @@ export function StaffWorkspace({
                           <select
                             value={ord.status}
                             onChange={(e) => void handleOrderStatusChange(ord, e.target.value as OrderStatus)}
-                            className="rounded-lg border border-white/15 bg-[#080808] px-3 py-2 text-xs text-white focus:border-[#D8B66D] focus:outline-none self-start"
+                            className="rounded-[15px] border border-white/15 bg-[#080808] px-3 py-2 text-xs text-white focus:border-[#D8B66D] focus:outline-none self-start"
                           >
                             {Object.entries(ORDER_STATUS_LABELS).map(([k, label]) => (
                               <option key={k} value={k}>
@@ -1087,12 +1087,12 @@ export function StaffWorkspace({
                   type="date"
                   value={salesDateFilter}
                   onChange={(e) => setSalesDateFilter(e.target.value)}
-                  className="rounded-lg border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
+                  className="rounded-[15px] border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
                 />
                 <select
                   value={salesCategoryFilter}
                   onChange={(e) => setSalesCategoryFilter(e.target.value)}
-                  className="rounded-lg border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
+                  className="rounded-[15px] border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
                 >
                   <option value="all">All Item Types</option>
                   {Array.from(new Set(sales.map((s) => s.itemType).filter(Boolean) as string[])).map((slug) => (
@@ -1104,7 +1104,7 @@ export function StaffWorkspace({
                 <select
                   value={salesMethodFilter}
                   onChange={(e) => setSalesMethodFilter(e.target.value as typeof salesMethodFilter)}
-                  className="rounded-lg border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
+                  className="rounded-[15px] border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
                 >
                   <option value="all">All Payment Methods</option>
                   <option value="cash">Cash</option>
@@ -1113,7 +1113,7 @@ export function StaffWorkspace({
                 <select
                   value={salesStatusFilter}
                   onChange={(e) => setSalesStatusFilter(e.target.value as typeof salesStatusFilter)}
-                  className="rounded-lg border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
+                  className="rounded-[15px] border border-white/15 bg-[#121212] px-3 py-2.5 text-xs text-white focus:border-[#D8B66D] focus:outline-none"
                 >
                   <option value="all">All Payment Statuses</option>
                   <option value="cash_received">Cash Received</option>
@@ -1123,7 +1123,7 @@ export function StaffWorkspace({
                 </select>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-[#121212] overflow-hidden">
+              <div className="rounded-[20px] border border-white/10 bg-[#121212] overflow-hidden">
                 {filteredSalesHistory.length === 0 ? (
                   <div className="p-10 text-center text-sm text-white/55">
                     No sales records match your filters.
@@ -1182,7 +1182,7 @@ export function StaffWorkspace({
                               </td>
                               <td className="px-4 py-3.5">
                                 <span
-                                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] uppercase tracking-wider ${PAYMENT_BADGE_MAP[st]}`}
+                                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] uppercase tracking-wider ${PAYMENT_BADGE_MAP[st]}`}
                                 >
                                   {st === 'pending_verification' && <Clock className="w-3 h-3" />}
                                   {WALK_IN_PAYMENT_STATUS_LABELS[st]}
@@ -1236,7 +1236,7 @@ export function StaffWorkspace({
                       await markAllNotificationsRead(ids);
                       await loadWorkspaceData();
                     }}
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#D8B66D]/40 bg-[#D8B66D]/10 px-4 py-2 text-xs text-[#E8D097] hover:bg-[#D8B66D]/20 cursor-pointer self-start"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#D8B66D]/40 bg-[#D8B66D]/10 px-4 py-2 text-xs text-[#E8D097] hover:bg-[#D8B66D]/20 cursor-pointer self-start"
                   >
                     <CheckCheck className="w-4 h-4" />
                     Mark all read
@@ -1244,7 +1244,7 @@ export function StaffWorkspace({
                 )}
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-[#121212] overflow-hidden">
+              <div className="rounded-[20px] border border-white/10 bg-[#121212] overflow-hidden">
                 {notifications.length === 0 ? (
                   <div className="p-10 text-center text-sm text-white/55">
                     You have no notifications yet. Real updates will appear here automatically.
@@ -1298,7 +1298,7 @@ export function StaffWorkspace({
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Identity Summary Card */}
-                <div className="rounded-xl border border-white/10 bg-[#121212] p-6 space-y-5">
+                <div className="rounded-[20px] border border-white/10 bg-[#121212] p-6 space-y-5">
                   <div className="flex flex-col items-center text-center">
                     <div className="relative">
                       {profilePhoto ? (
@@ -1381,7 +1381,7 @@ export function StaffWorkspace({
                 <div className="lg:col-span-2 space-y-6">
                   <form
                     onSubmit={handleSaveProfile}
-                    className="rounded-xl border border-white/10 bg-[#121212] p-6 space-y-4"
+                    className="rounded-[20px] border border-white/10 bg-[#121212] p-6 space-y-4"
                   >
                     <h3 className="font-serif text-lg text-white">Personal Details</h3>
                     <p className="text-xs text-white/50">
@@ -1389,7 +1389,7 @@ export function StaffWorkspace({
                     </p>
                     {profileMsg && (
                       <div
-                        className={`rounded-lg border px-4 py-2.5 text-xs ${
+                        className={`rounded-[18px] border px-4 py-2.5 text-xs ${
                           profileMsg.type === 'ok'
                             ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-200'
                             : 'border-red-400/30 bg-red-500/10 text-red-200'
@@ -1408,7 +1408,7 @@ export function StaffWorkspace({
                           required
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
-                          className="w-full rounded-lg border border-white/15 bg-[#080808] px-4 py-2.5 text-sm text-white focus:border-[#D8B66D] focus:outline-none"
+                          className="w-full rounded-[15px] border border-white/15 bg-[#080808] px-4 py-2.5 text-sm text-white focus:border-[#D8B66D] focus:outline-none"
                         />
                       </div>
                       <div>
@@ -1419,13 +1419,13 @@ export function StaffWorkspace({
                           type="tel"
                           value={phoneNumber}
                           onChange={(e) => setPhoneNumber(e.target.value)}
-                          className="w-full rounded-lg border border-white/15 bg-[#080808] px-4 py-2.5 text-sm text-white focus:border-[#D8B66D] focus:outline-none"
+                          className="w-full rounded-[15px] border border-white/15 bg-[#080808] px-4 py-2.5 text-sm text-white focus:border-[#D8B66D] focus:outline-none"
                         />
                       </div>
                     </div>
                     <button
                       type="submit"
-                      className="rounded-lg bg-[#D8B66D] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#080808] hover:bg-[#E8D097] cursor-pointer"
+                      className="rounded-full bg-[#D8B66D] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#080808] hover:bg-[#E8D097] cursor-pointer"
                     >
                       Save Details
                     </button>
@@ -1433,12 +1433,12 @@ export function StaffWorkspace({
 
                   <form
                     onSubmit={handleChangePassword}
-                    className="rounded-xl border border-white/10 bg-[#121212] p-6 space-y-4"
+                    className="rounded-[20px] border border-white/10 bg-[#121212] p-6 space-y-4"
                   >
                     <h3 className="font-serif text-lg text-white">Change Password</h3>
                     {passMsg && (
                       <div
-                        className={`rounded-lg border px-4 py-2.5 text-xs ${
+                        className={`rounded-[18px] border px-4 py-2.5 text-xs ${
                           passMsg.type === 'ok'
                             ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-200'
                             : 'border-red-400/30 bg-red-500/10 text-red-200'
@@ -1457,12 +1457,12 @@ export function StaffWorkspace({
                         value={newPass}
                         onChange={(e) => setNewPass(e.target.value)}
                         placeholder="At least 8 characters with upper, lower, and number"
-                        className="w-full rounded-lg border border-white/15 bg-[#080808] px-4 py-2.5 text-sm text-white focus:border-[#D8B66D] focus:outline-none"
+                        className="w-full rounded-[15px] border border-white/15 bg-[#080808] px-4 py-2.5 text-sm text-white focus:border-[#D8B66D] focus:outline-none"
                       />
                     </div>
                     <button
                       type="submit"
-                      className="rounded-lg border border-[#D8B66D]/50 bg-[#D8B66D]/10 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#E8D097] hover:bg-[#D8B66D]/20 cursor-pointer"
+                      className="rounded-full border border-[#D8B66D]/50 bg-[#D8B66D]/10 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#E8D097] hover:bg-[#D8B66D]/20 cursor-pointer"
                     >
                       Update Password
                     </button>

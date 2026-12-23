@@ -101,7 +101,7 @@ function AuthSplitShell({
 
       {/* Right Clean White Auth Panel */}
       <div className="lg:col-span-7 xl:col-span-6 bg-[#F6F5F2] text-[#101010] flex items-center justify-center px-6 py-12 sm:px-10 lg:px-16">
-        <div className="w-full max-w-[460px] bg-white border border-[#101010]/8 p-8 sm:p-10 shadow-sm">
+        <div className="w-full max-w-[460px] rounded-[28px] bg-white border border-[#101010]/8 p-8 sm:p-10 shadow-[0_18px_48px_rgba(0,0,0,0.06)]">
           {children}
         </div>
       </div>
@@ -124,7 +124,7 @@ function PasswordStrengthMeter({ password }: { password: string }) {
         {[1, 2, 3, 4].map((idx) => (
           <div
             key={idx}
-            className={`h-1 transition-colors ${
+            className={`h-1.5 rounded-full transition-colors ${
               s.score >= idx ? barColors[s.score] : 'bg-[#E5E2DC]'
             }`}
           />
@@ -212,7 +212,7 @@ export function LoginPage({
       {errorMsg && (
         <div
           role="alert"
-          className="mt-6 border border-[#A84444]/30 bg-[#FBF4F4] px-4 py-3 text-xs text-[#7F2C2C] leading-relaxed"
+          className="mt-6 rounded-[18px] border border-[#A84444]/30 bg-[#FBF4F4] px-4 py-3 text-xs text-[#7F2C2C] leading-relaxed"
         >
           {errorMsg}
         </div>
@@ -234,7 +234,7 @@ export function LoginPage({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter email address"
-            className="w-full border border-[#D4D0C7] bg-white px-4 py-3 text-sm text-[#101010] placeholder:text-[#999999] focus:outline-none focus:border-[#D8B66D] transition-colors"
+            className="w-full rounded-[15px] border border-[#D4D0C7] bg-white px-4 py-3 text-sm text-[#101010] placeholder:text-[#999999] focus:outline-none focus:border-[#D8B66D] transition-colors"
           />
         </div>
 
@@ -254,7 +254,7 @@ export function LoginPage({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter password"
-              className="w-full border border-[#D4D0C7] bg-white px-4 py-3 pr-11 text-sm text-[#101010] placeholder:text-[#999999] focus:outline-none focus:border-[#D8B66D] transition-colors"
+              className="w-full rounded-[15px] border border-[#D4D0C7] bg-white px-4 py-3 pr-11 text-sm text-[#101010] placeholder:text-[#999999] focus:outline-none focus:border-[#D8B66D] transition-colors"
             />
             <button
               type="button"
@@ -289,7 +289,7 @@ export function LoginPage({
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
+          className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           <span>{loading ? 'Signing In...' : 'Sign In'}</span>
@@ -392,7 +392,7 @@ export function RegisterPage({
       {errorMsg && (
         <div
           role="alert"
-          className="mt-5 border border-[#A84444]/30 bg-[#FBF4F4] px-4 py-3 text-xs text-[#7F2C2C] leading-relaxed"
+          className="mt-5 rounded-[18px] border border-[#A84444]/30 bg-[#FBF4F4] px-4 py-3 text-xs text-[#7F2C2C] leading-relaxed"
         >
           {errorMsg}
         </div>
@@ -410,7 +410,7 @@ export function RegisterPage({
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your full name"
-            className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
+            className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
           />
         </div>
 
@@ -427,7 +427,7 @@ export function RegisterPage({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
+              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
             />
           </div>
           <div>
@@ -441,7 +441,7 @@ export function RegisterPage({
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
               placeholder="+1 555 0100"
-              className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
+              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
             />
           </div>
         </div>
@@ -456,7 +456,7 @@ export function RegisterPage({
             value={deliveryAddress}
             onChange={(e) => setDeliveryAddress(e.target.value)}
             placeholder="Street, city, postal code"
-            className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
+            className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
           />
         </div>
 
@@ -473,7 +473,7 @@ export function RegisterPage({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Create a strong password"
-              className="w-full border border-[#D4D0C7] px-4 py-2.5 pr-11 text-sm focus:outline-none focus:border-[#D8B66D]"
+              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 pr-11 text-sm focus:outline-none focus:border-[#D8B66D]"
             />
             <button
               type="button"
@@ -499,7 +499,7 @@ export function RegisterPage({
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="Re-enter password"
-            className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
+            className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
           />
         </div>
 
@@ -534,7 +534,7 @@ export function RegisterPage({
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
+          className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           <span>{loading ? 'Creating Account...' : 'Create Account'}</span>
@@ -615,7 +615,7 @@ export function VerifyEmailPage({
 
   return (
     <AuthSplitShell onNavigate={onNavigate}>
-      <div className="w-12 h-12 mb-5 border border-[#D8B66D] flex items-center justify-center text-[#9A7A35]">
+      <div className="w-12 h-12 rounded-full mb-5 border border-[#D8B66D]/60 bg-[#FAF5E9] flex items-center justify-center text-[#9A7A35]">
         <MailCheck className="w-6 h-6" strokeWidth={1.5} />
       </div>
       <h1 className="font-editorial text-[34px] font-medium text-[#101010] leading-tight">
@@ -629,7 +629,7 @@ export function VerifyEmailPage({
 
       {feedback && (
         <div
-          className={`mt-5 px-4 py-3 text-xs leading-relaxed border ${
+          className={`mt-5 rounded-[18px] px-4 py-3 text-xs leading-relaxed border ${
             feedback.type === 'ok'
               ? 'border-[#6D8B5E]/35 bg-[#F4F8F2] text-[#2F5327]'
               : 'border-[#A84444]/30 bg-[#FBF4F4] text-[#7F2C2C]'
@@ -644,7 +644,7 @@ export function VerifyEmailPage({
           type="button"
           disabled={busy !== null}
           onClick={handleRefresh}
-          className="w-full py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 flex items-center justify-center gap-2"
+          className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 flex items-center justify-center gap-2 transition-colors"
         >
           {busy === 'refresh' ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
           <span>Refresh Verification Status</span>
@@ -654,7 +654,7 @@ export function VerifyEmailPage({
           type="button"
           disabled={busy !== null || cooldown > 0}
           onClick={handleResend}
-          className="w-full py-3 border border-[#101010]/25 text-[#101010] text-xs font-semibold tracking-[0.14em] uppercase hover:border-[#101010] disabled:opacity-50 transition-colors"
+          className="w-full py-3 rounded-full border border-[#101010]/20 text-[#101010] text-xs font-semibold tracking-[0.14em] uppercase hover:border-[#D8B66D] disabled:opacity-50 transition-colors"
         >
           {cooldown > 0
             ? `Resend Available in ${cooldown}s`
@@ -718,14 +718,14 @@ export function ForgotPasswordPage({ onNavigate }: { onNavigate: (route: PageRou
 
       {submitted ? (
         <div className="mt-7 space-y-5">
-          <div className="border border-[#D8B66D]/50 bg-[#FBF9F4] px-4 py-4 text-sm text-[#4A412A] leading-relaxed">
+          <div className="rounded-[18px] border border-[#D8B66D]/50 bg-[#FBF9F4] px-4 py-4 text-sm text-[#4A412A] leading-relaxed">
             If an account exists for that email address, a password reset link has
             been sent. Please check your inbox and spam folder.
           </div>
           <button
             type="button"
             onClick={() => onNavigate({ page: 'login' })}
-            className="w-full py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C]"
+            className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] transition-colors"
           >
             Return to Sign In
           </button>
@@ -733,7 +733,7 @@ export function ForgotPasswordPage({ onNavigate }: { onNavigate: (route: PageRou
       ) : (
         <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
           {errorMsg && (
-            <div className="border border-[#A84444]/30 bg-[#FBF4F4] px-4 py-3 text-xs text-[#7F2C2C]">
+            <div className="rounded-[18px] border border-[#A84444]/30 bg-[#FBF4F4] px-4 py-3 text-xs text-[#7F2C2C]">
               {errorMsg}
             </div>
           )}
@@ -747,13 +747,13 @@ export function ForgotPasswordPage({ onNavigate }: { onNavigate: (route: PageRou
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter email address"
-              className="w-full border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]"
+              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60"
+            className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 transition-colors"
           >
             {loading ? 'Sending...' : 'Send Reset Link'}
           </button>
@@ -850,7 +850,7 @@ export function ResetPasswordPage({
           <button
             type="button"
             onClick={() => onNavigate({ page: 'forgot-password' })}
-            className="w-full py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase"
+            className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] transition-colors"
           >
             Request New Link
           </button>
@@ -859,14 +859,14 @@ export function ResetPasswordPage({
 
       {status === 'done' && (
         <div className="mt-5 space-y-5">
-          <div className="border border-[#6D8B5E]/35 bg-[#F4F8F2] px-4 py-4 text-sm text-[#2F5327] flex items-center gap-2">
+          <div className="rounded-[18px] border border-[#6D8B5E]/35 bg-[#F4F8F2] px-4 py-4 text-sm text-[#2F5327] flex items-center gap-2">
             <Check className="w-4 h-4 shrink-0" />
             <span>Your password has been updated securely.</span>
           </div>
           <button
             type="button"
             onClick={() => onNavigate({ page: 'login' })}
-            className="w-full py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase"
+            className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] transition-colors"
           >
             Sign In Now
           </button>
@@ -876,7 +876,7 @@ export function ResetPasswordPage({
       {status === 'ready' && (
         <form onSubmit={handleSubmit} className="mt-6 space-y-5">
           {errorMsg && (
-            <div className="border border-[#A84444]/30 bg-[#FBF4F4] px-4 py-3 text-xs text-[#7F2C2C]">
+            <div className="rounded-[18px] border border-[#A84444]/30 bg-[#FBF4F4] px-4 py-3 text-xs text-[#7F2C2C]">
               {errorMsg}
             </div>
           )}
@@ -889,7 +889,7 @@ export function ResetPasswordPage({
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]"
+              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]"
             />
             <PasswordStrengthMeter password={password} />
           </div>
@@ -902,13 +902,13 @@ export function ResetPasswordPage({
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]"
+              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-3 text-sm focus:outline-none focus:border-[#D8B66D]"
             />
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="w-full py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60"
+            className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 transition-colors"
           >
             {busy ? 'Updating...' : 'Update Password'}
           </button>
@@ -1090,7 +1090,7 @@ export function StaffInvitePage({
           <button
             type="button"
             onClick={() => onNavigate({ page: 'login' })}
-            className="w-full py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase"
+            className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] transition-colors"
           >
             Go to Sign In
           </button>
@@ -1099,7 +1099,7 @@ export function StaffInvitePage({
 
       {state === 'ready' && displayEmail && (
         <form onSubmit={handleAccept} className="mt-6 space-y-4">
-          <div className="border border-[#101010]/10 bg-[#F6F5F2] p-4 text-xs space-y-1.5 text-[#333333]">
+          <div className="rounded-[18px] border border-[#101010]/10 bg-[#F6F5F2] p-4 text-xs space-y-1.5 text-[#333333]">
             {mode === 'activation' && activation?.applicationRef && (
               <p>
                 <span className="font-semibold">Application Ref:</span>{' '}
@@ -1128,7 +1128,7 @@ export function StaffInvitePage({
           )}
 
           {errorMsg && (
-            <div className="border border-[#A84444]/30 bg-[#FBF4F4] px-4 py-3 text-xs text-[#7F2C2C]">
+            <div className="rounded-[18px] border border-[#A84444]/30 bg-[#FBF4F4] px-4 py-3 text-xs text-[#7F2C2C]">
               {errorMsg}
             </div>
           )}
@@ -1142,7 +1142,7 @@ export function StaffInvitePage({
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
+              className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
             />
             {!useExistingAccount && <PasswordStrengthMeter password={password} />}
           </div>
@@ -1157,7 +1157,7 @@ export function StaffInvitePage({
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
+                className="w-full rounded-[15px] border border-[#D4D0C7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#D8B66D]"
               />
             </div>
           )}
@@ -1165,7 +1165,7 @@ export function StaffInvitePage({
           <button
             type="submit"
             disabled={busy}
-            className="w-full py-3.5 bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60"
+            className="w-full py-3.5 rounded-full bg-[#D8B66D] text-[#080808] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E8D39C] disabled:opacity-60 transition-colors"
           >
             {busy ? 'Activating...' : 'Activate Staff Account'}
           </button>
