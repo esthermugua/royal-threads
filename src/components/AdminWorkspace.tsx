@@ -26,6 +26,7 @@ import {
   Shield,
   ShieldCheck,
   Shirt,
+  Sparkles,
   Tag,
   Trash2,
   TrendingUp,
@@ -49,6 +50,7 @@ import { StaffManagementPanel } from './boutique/StaffManagementPanel';
 import { AdminSecurityPanel } from './boutique/AdminSecurityPanel';
 import { EmailManagementPanel } from './boutique/EmailManagementPanel';
 import { AdminSharingCentrePanel } from './boutique/AdminSharingCentrePanel';
+import { PromotionsCampaignsPanel } from './boutique/PromotionsCampaignsPanel';
 import { AdminSeoPanel } from './AdminSeoPanel';
 import {
   CAMPAIGN_IMAGES,
@@ -718,6 +720,7 @@ export function AdminWorkspace({
         { id: 'categories', label: 'Categories (25+)', icon: Layers },
         { id: 'brands', label: 'Brands Directory', icon: Tag },
         { id: 'promotions', label: 'Offers & Reviews', icon: Tag },
+        { id: 'campaigns', label: 'Promotions & Campaigns', icon: Sparkles },
       ],
     },
     {
@@ -781,6 +784,8 @@ export function AdminWorkspace({
     customers: 'Customers',
     staff: 'Staff & Invitations',
     promotions: 'Offers & Reviews',
+    campaigns: 'Promotions & Campaigns',
+    christmas: 'Promotions & Campaigns',
     whatsapp: 'WhatsApp Notifications',
     finance: 'Payment Summary',
     email: 'Gmail & Email',
@@ -2123,6 +2128,13 @@ export function AdminWorkspace({
           <AdminSharingCentrePanel
             products={products}
             categories={categories}
+            showNotice={showNotice}
+          />
+        )}
+
+        {(activeTab === 'campaigns' || activeTab === 'christmas') && (
+          <PromotionsCampaignsPanel
+            adminUid={account.uid}
             showNotice={showNotice}
           />
         )}

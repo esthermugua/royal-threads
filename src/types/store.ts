@@ -732,6 +732,56 @@ export interface StoreSettings {
   updatedAt?: Timestamp | null;
 }
 
+export interface ChristmasCampaignConfig {
+  enabled: boolean;
+  heading: string;
+  message: string;
+  ctaLabel: string;
+  posterUrl?: string;
+  startsAt?: string;
+  endsAt?: string;
+  snowfallEnabled: boolean;
+  updatedAt?: Timestamp | null;
+}
+
+export type CampaignStatus = 'draft' | 'published' | 'scheduled' | 'disabled';
+export type CampaignPlacement = 'banner' | 'section' | 'popup';
+export type CampaignEffectiveState =
+  | 'active'
+  | 'scheduled'
+  | 'expired'
+  | 'draft'
+  | 'disabled';
+
+export interface PromotionalCampaign {
+  campaignId: string;
+  title: string;
+  description: string;
+  imageUrl?: string;
+  imageUrls?: string[];
+  category: string;
+  status: CampaignStatus;
+  placement: CampaignPlacement;
+  priority: number;
+  startDate?: string; // YYYY-MM-DD
+  expiryDate?: string; // YYYY-MM-DD
+  buttonText: string;
+  buttonLink: string;
+  snowfallEnabled?: boolean;
+  createdAt?: Timestamp | null;
+  updatedAt?: Timestamp | null;
+  createdBy: string;
+}
+
+export interface CampaignCategoryRecord {
+  id: string;
+  name: string;
+  slug: string;
+  isDefault?: boolean;
+  createdAt?: Timestamp | null;
+  createdBy?: string;
+}
+
 export interface BagLineItem {
   id: string;
   productId: string;
@@ -777,6 +827,8 @@ export type AdminTabId =
   | 'customers'
   | 'staff'
   | 'promotions'
+  | 'campaigns'
+  | 'christmas'
   | 'whatsapp'
   | 'finance'
   | 'email'

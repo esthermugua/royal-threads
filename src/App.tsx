@@ -16,7 +16,9 @@ import {
 import { clearGmailSession } from './lib/gmailService';
 import { pathToRoute, routeToPath } from './lib/router';
 import {
+  CHRISTMAS_CAMPAIGN_DOC_ID,
   clearUserBag,
+  DEFAULT_CHRISTMAS_CAMPAIGN,
   fetchActivePromotions,
   fetchBrands,
   fetchCategories,
@@ -26,6 +28,14 @@ import {
   removeUserBagItem,
   upsertUserBagItem,
 } from './lib/storeService';
+import {
+  isCampaignCurrentlyActive,
+  subscribeActivePublicCampaigns,
+} from './lib/campaignService';
+import {
+  CampaignBannerDisplay,
+  CampaignPopupModal,
+} from './components/CampaignDisplays';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -67,9 +77,11 @@ import type {
   BagLineItem,
   BrandRecord,
   CategoryRecord,
+  ChristmasCampaignConfig,
   PageRoute,
   Product,
   Promotion,
+  PromotionalCampaign,
   Review,
   StoreSettings,
 } from './types/store';
@@ -141,6 +153,10 @@ function RoyalThreadsApp() {
   const [settings, setSettings] = useState<StoreSettings | null>(null);
   const [categories, setCategories] = useState<CategoryRecord[]>([]);
   const [brands, setBrands] = useState<BrandRecord[]>([]);
+  const [christmasCampaign, setChristmasCampaign] =
+    useState<ChristmasCampaignConfig | null>(null);
+  const [publicCampaigns, setPublicCampaigns] = useState<PromotionalCampaign[]>([]);
+  const [dismissedBannerId, setDismissedBannerId] = useState<string | null>(null);
 
   // Overlays & bag
   const [bagRaw, setBagRaw] = useState<BagLineItem[]>(() => readGuestBag());
@@ -221,6 +237,65 @@ function RoyalThreadsApp() {
           prev || 'Unable to reach the live product catalogue right now.'
         );
       }
+    );
+    return unsub;
+  }, []);
+
+  // Real-time sync for the legacy seasonal Christmas announcement (only if actually saved by admin)
+  useEffect(() => {
+    const unsub = onSnapshot(
+      doc(db, 'seasonal_campaigns', CHRISTMAS_CAMPAIGN_DOC_ID),
+      (snap) => {
+        if (!snap.exists()) {
+          setChristmasCampaign(null);
+          return;
+        }
+        const data = snap.data() as Partial<ChristmasCampaignConfig>;
+        setChristmasCampaign({
+          enabled: Boolean(data.enabled),
+          heading:
+            typeof data.heading === 'string' && data.heading.trim()
+              ? data.heading
+              : DEFAULT_CHRISTMAS_CAMPAIGN.heading,
+          message:
+            typeof data.message === 'string' && data.message.trim()
+              ? data.message
+              : DEFAULT_CHRISTMAS_CAMPAIGN.message,
+          ctaLabel:
+            typeof data.ctaLabel === 'string' && data.ctaLabel.trim()
+              ? data.ctaLabel
+              : DEFAULT_CHRISTMAS_CAMPAIGN.ctaLabel,
+          posterUrl:
+            typeof data.posterUrl === 'string' && data.posterUrl.trim()
+              ? data.posterUrl.trim()
+              : undefined,
+          startsAt:
+            typeof data.startsAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.startsAt)
+              ? data.startsAt
+              : undefined,
+          endsAt:
+            typeof data.endsAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.endsAt)
+              ? data.endsAt
+              : undefined,
+          snowfallEnabled:
+            typeof data.snowfallEnabled === 'boolean'
+              ? data.snowfallEnabled
+              : DEFAULT_CHRISTMAS_CAMPAIGN.snowfallEnabled,
+          updatedAt: data.updatedAt ?? null,
+        });
+      },
+      () => {
+        setChristmasCampaign(null);
+      }
+    );
+    return unsub;
+  }, []);
+
+  // Real-time sync for published/scheduled promotional campaigns (zero reads on draft/disabled)
+  useEffect(() => {
+    const unsub = subscribeActivePublicCampaigns(
+      (list) => setPublicCampaigns(list),
+      () => setPublicCampaigns([])
     );
     return unsub;
   }, []);
@@ -615,6 +690,17 @@ function RoyalThreadsApp() {
   const announcement =
     promotions.find((p) => p.isAnnouncement && p.isApproved && p.isActive) || null;
 
+  const activeCampaigns = publicCampaigns.filter((c) => isCampaignCurrentlyActive(c));
+  const activeBannerCampaign =
+    activeCampaigns.find(
+      (c) => c.placement === 'banner' && c.campaignId !== dismissedBannerId
+    ) || null;
+  const activeSectionCampaigns = activeCampaigns.filter(
+    (c) => c.placement === 'section'
+  );
+  const activePopupCampaign =
+    activeCampaigns.find((c) => c.placement === 'popup') || null;
+
   // Standalone Auth Screens
   if (route.page === 'login') {
     return <LoginPage onNavigate={navigate} onSignedIn={handleSignedIn} />;
@@ -784,6 +870,14 @@ function RoyalThreadsApp() {
         announcement={announcement}
       />
 
+      {route.page === 'home' && activeBannerCampaign && (
+        <CampaignBannerDisplay
+          campaign={activeBannerCampaign}
+          onNavigate={navigate}
+          onDismiss={() => setDismissedBannerId(activeBannerCampaign.campaignId)}
+        />
+      )}
+
       <div className="flex-1">
         {route.page === 'home' && (
           <HomePage
@@ -799,6 +893,8 @@ function RoyalThreadsApp() {
             reviewsError={reviewsError}
             categories={categories}
             brands={brands}
+            campaigns={activeSectionCampaigns}
+            christmasCampaign={christmasCampaign || undefined}
             onNavigate={navigate}
             onAddToBag={(p, s, c) => void handleAddToBag(p, s, 1, c)}
           />
@@ -915,6 +1011,12 @@ function RoyalThreadsApp() {
       />
 
       <CookieConsentAndAnalytics isPublicRoute={!isPrivateRoute(route)} />
+      {route.page === 'home' && activePopupCampaign && (
+        <CampaignPopupModal
+          campaign={activePopupCampaign}
+          onNavigate={navigate}
+        />
+      )}
       <FloatingWhatsAppButton settings={settings} />
       <AppUpdateBanner />
     </div>

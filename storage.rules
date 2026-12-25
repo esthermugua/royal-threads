@@ -1,0 +1,46 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAuthorizedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'esthernjokimbugua052@gmail.com';
+    }
+
+    function isAllowedImage() {
+      return request.resource != null
+        && request.resource.contentType.matches('image/(jpeg|png|webp)')
+        && request.resource.size > 0
+        && request.resource.size <= 8 * 1024 * 1024;
+    }
+
+    // Promotional campaign posters and gallery assets
+    match /promotions/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isAuthorizedAdmin() && isAllowedImage();
+      allow delete: if isAuthorizedAdmin();
+    }
+
+    // Catalogue product photography
+    match /products/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isAuthorizedAdmin() && isAllowedImage();
+      allow delete: if isAuthorizedAdmin();
+    }
+
+    // Receipts (restricted to signed-in authorized administrator)
+    match /receipts/{allPaths=**} {
+      allow read, write: if isAuthorizedAdmin();
+    }
+
+    // Default deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

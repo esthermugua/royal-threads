@@ -217,6 +217,8 @@ export function pathToRoute(pathname: string, search: string): PageRoute {
       normalized === 'customers' ||
       normalized === 'staff' ||
       normalized === 'promotions' ||
+      normalized === 'campaigns' ||
+      normalized === 'christmas' ||
       normalized === 'whatsapp' ||
       normalized === 'finance' ||
       normalized === 'email' ||

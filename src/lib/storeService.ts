@@ -34,6 +34,7 @@ import {
   type BrandRecord,
   type CategoryRecord,
   type CategorySlug,
+  type ChristmasCampaignConfig,
   type ContactInquiryRecord,
   type ExpenseCategory,
   type ExpenseRecord,
@@ -1661,6 +1662,161 @@ export async function saveStoreSettingsAdmin(payload: {
   }
   try {
     await setDoc(doc(db, 'store_settings', 'general'), data);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+// =========================================================================
+// SEASONAL CAMPAIGN DISPLAY — CHRISTMAS ANNOUNCEMENT
+// =========================================================================
+
+export const CHRISTMAS_CAMPAIGN_DOC_ID = 'christmas';
+
+export const DEFAULT_CHRISTMAS_CAMPAIGN: ChristmasCampaignConfig = {
+  enabled: true,
+  heading: 'Merry Christmas from Premier Collection!',
+  message:
+    'Thank you for choosing Premier Collection. We appreciate your continued support. Wishing you joy, happiness and prosperity this festive season!',
+  ctaLabel: 'Explore Our Collection',
+  snowfallEnabled: true,
+};
+
+export function getLocalIsoDate(date = new Date()): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export function isChristmasCampaignVisible(
+  config: ChristmasCampaignConfig | null | undefined,
+  now = new Date()
+): boolean {
+  if (!config || !config.enabled) return false;
+  const today = getLocalIsoDate(now);
+  if (config.startsAt && today < config.startsAt) return false;
+  if (config.endsAt && today > config.endsAt) return false;
+  return true;
+}
+
+export async function fetchChristmasCampaign(): Promise<ChristmasCampaignConfig> {
+  const path = `seasonal_campaigns/${CHRISTMAS_CAMPAIGN_DOC_ID}`;
+  try {
+    const snap = await getDoc(doc(db, 'seasonal_campaigns', CHRISTMAS_CAMPAIGN_DOC_ID));
+    if (!snap.exists()) {
+      return { ...DEFAULT_CHRISTMAS_CAMPAIGN };
+    }
+    const data = snap.data() as Partial<ChristmasCampaignConfig>;
+    return {
+      enabled: typeof data.enabled === 'boolean' ? data.enabled : DEFAULT_CHRISTMAS_CAMPAIGN.enabled,
+      heading:
+        typeof data.heading === 'string' && data.heading.trim()
+          ? data.heading
+          : DEFAULT_CHRISTMAS_CAMPAIGN.heading,
+      message:
+        typeof data.message === 'string' && data.message.trim()
+          ? data.message
+          : DEFAULT_CHRISTMAS_CAMPAIGN.message,
+      ctaLabel:
+        typeof data.ctaLabel === 'string' && data.ctaLabel.trim()
+          ? data.ctaLabel
+          : DEFAULT_CHRISTMAS_CAMPAIGN.ctaLabel,
+      posterUrl: typeof data.posterUrl === 'string' && data.posterUrl.trim() ? data.posterUrl.trim() : undefined,
+      startsAt: typeof data.startsAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.startsAt) ? data.startsAt : undefined,
+      endsAt: typeof data.endsAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.endsAt) ? data.endsAt : undefined,
+      snowfallEnabled:
+        typeof data.snowfallEnabled === 'boolean'
+          ? data.snowfallEnabled
+          : DEFAULT_CHRISTMAS_CAMPAIGN.snowfallEnabled,
+      updatedAt: data.updatedAt ?? null,
+    };
+  } catch (error) {
+    console.warn(`Unable to load seasonal Christmas campaign (${path}):`, error);
+    return { ...DEFAULT_CHRISTMAS_CAMPAIGN };
+  }
+}
+
+export async function uploadChristmasPoster(file: File): Promise<string> {
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+  if (!allowedTypes.includes(file.type)) {
+    throw new Error('Please upload a JPG, PNG, or WebP image file.');
+  }
+  const maxBytes = 8 * 1024 * 1024;
+  if (file.size > maxBytes) {
+    throw new Error('Poster image must be 8 MB or smaller.');
+  }
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 60);
+  const path = `promotions/christmas/${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${safeName}`;
+  const ref = storageRef(storage, path);
+  await uploadBytes(ref, file, {
+    contentType: file.type,
+    cacheControl: 'public,max-age=31536000,immutable',
+  });
+  return getDownloadURL(ref);
+}
+
+export async function saveChristmasCampaignAdmin(payload: {
+  enabled: boolean;
+  heading: string;
+  message: string;
+  ctaLabel: string;
+  posterUrl?: string;
+  startsAt?: string;
+  endsAt?: string;
+  snowfallEnabled: boolean;
+}): Promise<void> {
+  const path = `seasonal_campaigns/${CHRISTMAS_CAMPAIGN_DOC_ID}`;
+  const heading = payload.heading.trim().slice(0, 140);
+  const message = payload.message.trim().slice(0, 600);
+  const ctaLabel = payload.ctaLabel.trim().slice(0, 60);
+
+  if (heading.length < 2) throw new Error('Heading must be at least 2 characters.');
+  if (message.length < 2) throw new Error('Greeting message must be at least 2 characters.');
+  if (ctaLabel.length < 2) throw new Error('Button label must be at least 2 characters.');
+
+  const data: Record<string, unknown> = {
+    enabled: Boolean(payload.enabled),
+    heading,
+    message,
+    ctaLabel,
+    snowfallEnabled: Boolean(payload.snowfallEnabled),
+    updatedAt: serverTimestamp(),
+  };
+
+  const cleanPoster = payload.posterUrl?.trim();
+  if (cleanPoster) {
+    const validPrefix =
+      cleanPoster.startsWith('https://') ||
+      cleanPoster.startsWith('/images/') ||
+      cleanPoster.startsWith('/src/assets/') ||
+      cleanPoster.startsWith('/brand/');
+    if (!validPrefix || cleanPoster.length > 800) {
+      throw new Error('Poster URL must start with https://, /images/, or /brand/ (max 800 characters).');
+    }
+    data.posterUrl = cleanPoster;
+  }
+
+  const cleanStart = payload.startsAt?.trim();
+  const cleanEnd = payload.endsAt?.trim();
+  if (cleanStart) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanStart)) {
+      throw new Error('Start date must use YYYY-MM-DD format.');
+    }
+    data.startsAt = cleanStart;
+  }
+  if (cleanEnd) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanEnd)) {
+      throw new Error('End date must use YYYY-MM-DD format.');
+    }
+    data.endsAt = cleanEnd;
+  }
+  if (cleanStart && cleanEnd && cleanEnd < cleanStart) {
+    throw new Error('End date cannot be earlier than start date.');
+  }
+
+  try {
+    await setDoc(doc(db, 'seasonal_campaigns', CHRISTMAS_CAMPAIGN_DOC_ID), data);
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
   }

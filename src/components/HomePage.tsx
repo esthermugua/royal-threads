@@ -14,12 +14,16 @@ import { CAMPAIGN_IMAGES, mergeCategoriesWithDefaults } from '../lib/assets';
 import { isValidEmailFormat } from '../lib/validation';
 import { subscribeToNewsletter } from '../lib/storeService';
 import { ProductCard } from './ProductCard';
+import { ChristmasAnnouncementSection } from './ChristmasAnnouncementSection';
+import { CampaignSectionDisplay } from './CampaignDisplays';
 import type {
   BrandRecord,
   CategoryRecord,
+  ChristmasCampaignConfig,
   PageRoute,
   Product,
   Promotion,
+  PromotionalCampaign,
   Review,
 } from '../types/store';
 
@@ -36,6 +40,8 @@ interface HomePageProps {
   reviewsError: string | null;
   categories?: CategoryRecord[];
   brands?: BrandRecord[];
+  campaigns?: PromotionalCampaign[];
+  christmasCampaign?: ChristmasCampaignConfig;
   onNavigate: (route: PageRoute) => void;
   onAddToBag: (product: Product, size: string, colour?: string) => void;
 }
@@ -53,6 +59,8 @@ export function HomePage({
   reviewsError,
   categories = [],
   brands = [],
+  campaigns = [],
+  christmasCampaign,
   onNavigate,
   onAddToBag,
 }: HomePageProps) {
@@ -165,6 +173,23 @@ export function HomePage({
           </div>
         </div>
       </section>
+
+      {campaigns.length > 0 ? (
+        campaigns.map((campaign) => (
+          <CampaignSectionDisplay
+            key={campaign.campaignId}
+            campaign={campaign}
+            onNavigate={onNavigate}
+          />
+        ))
+      ) : (
+        christmasCampaign && (
+          <ChristmasAnnouncementSection
+            config={christmasCampaign}
+            onExplore={() => onNavigate({ page: 'shop', filter: 'all' })}
+          />
+        )
+      )}
 
       {/* 2. SHOP BY CATEGORY */}
       <section

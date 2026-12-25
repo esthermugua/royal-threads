@@ -699,6 +699,63 @@
         "activatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["activated", "activatedAt"]
+    },
+    "SeasonalCampaign": {
+      "title": "SeasonalCampaign",
+      "description": "Admin-managed seasonal homepage display such as the official Christmas greeting poster.",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "heading": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "ctaLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "posterUrl": { "type": "string", "maxLength": 800 },
+        "startsAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "endsAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "snowfallEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["enabled", "heading", "message", "ctaLabel", "snowfallEnabled", "updatedAt"]
+    },
+    "PromotionalCampaign": {
+      "title": "PromotionalCampaign",
+      "description": "Permanent multi-campaign promotional banner, homepage section, or popup managed by administrators.",
+      "type": "object",
+      "properties": {
+        "campaignId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "imageUrl": { "type": "string", "maxLength": 800 },
+        "imageUrls": { "type": "array", "description": "Up to 10 uploaded promotional images." },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["draft", "published", "scheduled", "disabled"] },
+        "placement": { "type": "string", "enum": ["banner", "section", "popup"] },
+        "priority": { "type": "number" },
+        "startDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "expiryDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "buttonText": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "buttonLink": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "snowfallEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": [
+        "campaignId", "title", "description", "category", "status", "placement",
+        "priority", "buttonText", "buttonLink", "createdAt", "updatedAt", "createdBy"
+      ]
+    },
+    "CampaignCategory": {
+      "title": "CampaignCategory",
+      "description": "Custom promotional campaign category created by administrators.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 60, "pattern": "^[a-z0-9-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["name", "slug", "createdAt", "createdBy"]
     }
   },
   "firestore": {
@@ -736,6 +793,9 @@
     "/newsletter_subscriptions/{subId}": { "schema": { "$ref": "#/entities/NewsletterSubscription" }, "description": "Private newsletter records." },
     "/newsletter_index/{subId}": { "schema": { "$ref": "#/entities/NewsletterIndex" }, "description": "Zero-PII duplicate index." },
     "/contact_inquiries/{inquiryId}": { "schema": { "$ref": "#/entities/ContactInquiry" }, "description": "Support inquiries." },
-    "/system_state/{docId}": { "schema": { "$ref": "#/entities/SystemState" }, "description": "Immutable one-time activation state flags (zero PII)." }
+    "/system_state/{docId}": { "schema": { "$ref": "#/entities/SystemState" }, "description": "Immutable one-time activation state flags (zero PII)." },
+    "/seasonal_campaigns/{campaignId}": { "schema": { "$ref": "#/entities/SeasonalCampaign" }, "description": "Public seasonal campaign banners and posters (e.g., Christmas display) editable by administrators." },
+    "/promotional_campaigns/{campaignId}": { "schema": { "$ref": "#/entities/PromotionalCampaign" }, "description": "Dynamic promotional campaigns (banners, sections, popups) readable when published/scheduled and managed exclusively by administrators." },
+    "/campaign_categories/{categoryId}": { "schema": { "$ref": "#/entities/CampaignCategory" }, "description": "Custom promotional campaign categories managed by administrators." }
   }
 }

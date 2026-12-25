@@ -60,8 +60,12 @@ service cloud.firestore {
 
     function isValidImageUrl(url) {
       return url is string && url.size() >= 1 && url.size() <= 800 && (
-        url.matches('^https://.*') || url.matches('^/src/assets/.*') || url.matches('^/images/.*')
+        url.matches('^https://.*') || url.matches('^/src/assets/.*') || url.matches('^/images/.*') || url.matches('^/brand/.*')
       );
+    }
+
+    function isValidIsoDate(val) {
+      return val is string && val.size() == 10 && val.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
     }
 
     function isValidCategorySlug(slug) {
@@ -436,6 +440,74 @@ service cloud.firestore {
         && (!('returnPolicyNote' in data) || (data.returnPolicyNote is string && data.returnPolicyNote.size() <= 500))
         && (!('enabledPayments' in data) || (data.enabledPayments is list && data.enabledPayments.size() <= 6))
         && data.updatedAt is timestamp;
+    }
+
+    function isValidSeasonalCampaign(data) {
+      return data.keys().hasAll([
+          'enabled', 'heading', 'message', 'ctaLabel', 'snowfallEnabled', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'enabled', 'heading', 'message', 'ctaLabel', 'posterUrl',
+          'startsAt', 'endsAt', 'snowfallEnabled', 'updatedAt'
+        ])
+        && data.enabled is bool
+        && data.heading is string && data.heading.size() >= 2 && data.heading.size() <= 140
+        && data.message is string && data.message.size() >= 2 && data.message.size() <= 600
+        && data.ctaLabel is string && data.ctaLabel.size() >= 2 && data.ctaLabel.size() <= 60
+        && (!('posterUrl' in data) || isValidImageUrl(data.posterUrl))
+        && (!('startsAt' in data) || isValidIsoDate(data.startsAt))
+        && (!('endsAt' in data) || isValidIsoDate(data.endsAt))
+        && data.snowfallEnabled is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCampaignLink(link) {
+      return link is string && link.size() >= 1 && link.size() <= 300 && (
+        link.matches('^/.*') || link.matches('^https://.*')
+      );
+    }
+
+    function isValidPromotionalCampaign(data, campaignId) {
+      return data.keys().hasAll([
+          'campaignId', 'title', 'description', 'category', 'status', 'placement',
+          'priority', 'buttonText', 'buttonLink', 'createdAt', 'updatedAt', 'createdBy'
+        ])
+        && data.keys().hasOnly([
+          'campaignId', 'title', 'description', 'imageUrl', 'imageUrls', 'category',
+          'status', 'placement', 'priority', 'startDate', 'expiryDate',
+          'buttonText', 'buttonLink', 'snowfallEnabled', 'createdAt', 'updatedAt', 'createdBy'
+        ])
+        && data.campaignId == campaignId
+        && isValidId(data.campaignId)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 140
+        && data.description is string && data.description.size() >= 2 && data.description.size() <= 800
+        && (!('imageUrl' in data) || isValidImageUrl(data.imageUrl))
+        && (!('imageUrls' in data) || (
+          data.imageUrls is list
+          && data.imageUrls.size() <= 10
+          && (data.imageUrls.size() == 0 || isValidImageUrl(data.imageUrls[0]))
+        ))
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
+        && data.status in ['draft', 'published', 'scheduled', 'disabled']
+        && data.placement in ['banner', 'section', 'popup']
+        && data.priority is number && data.priority >= 1 && data.priority <= 1000
+        && (!('startDate' in data) || isValidIsoDate(data.startDate))
+        && (!('expiryDate' in data) || isValidIsoDate(data.expiryDate))
+        && data.buttonText is string && data.buttonText.size() >= 2 && data.buttonText.size() <= 60
+        && isValidCampaignLink(data.buttonLink)
+        && (!('snowfallEnabled' in data) || data.snowfallEnabled is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128;
+    }
+
+    function isValidCampaignCategory(data) {
+      return data.keys().hasAll(['name', 'slug', 'createdAt', 'createdBy'])
+        && data.keys().hasOnly(['name', 'slug', 'createdAt', 'createdBy'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 60
+        && isValidCategorySlug(data.slug)
+        && data.createdAt is timestamp
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128;
     }
 
     function isValidProduct(data) {
@@ -1665,6 +1737,64 @@ service cloud.firestore {
           'status', 'provider', 'providerMessageId', 'attemptCount', 'errorMessage', 'deliveredAt', 'updatedAt'
         ]);
       allow delete: if false;
+    }
+
+    // --- Seasonal Campaign Displays (e.g., Christmas Poster — Public Read, Admin Write) ---
+    match /seasonal_campaigns/{campaignId} {
+      allow get: if isValidId(campaignId);
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(campaignId)
+        && isValidSeasonalCampaign(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(campaignId)
+        && isValidSeasonalCampaign(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'enabled', 'heading', 'message', 'ctaLabel', 'posterUrl',
+          'startsAt', 'endsAt', 'snowfallEnabled', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(campaignId);
+    }
+
+    // --- Dynamic Promotional Campaigns (Published/Scheduled Read, Admin Full Management) ---
+    match /promotional_campaigns/{campaignId} {
+      allow get: if isValidId(campaignId) && (
+        isAdmin() || (existing().status in ['published', 'scheduled'])
+      );
+      allow list: if isAdmin() || (resource.data.status in ['published', 'scheduled']);
+      allow create: if isAdmin() && isValidId(campaignId)
+        && isValidPromotionalCampaign(incoming(), campaignId)
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(campaignId)
+        && isValidPromotionalCampaign(incoming(), campaignId)
+        && incoming().campaignId == existing().campaignId
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'description', 'imageUrl', 'imageUrls', 'category',
+          'status', 'placement', 'priority', 'startDate', 'expiryDate',
+          'buttonText', 'buttonLink', 'snowfallEnabled', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(campaignId);
+    }
+
+    // --- Custom Promotional Campaign Categories (Public Read, Admin Write) ---
+    match /campaign_categories/{categoryId} {
+      allow get: if isValidId(categoryId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(categoryId)
+        && isValidCampaignCategory(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(categoryId)
+        && isValidCampaignCategory(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'slug']);
+      allow delete: if isAdmin() && isValidId(categoryId);
     }
   }
 }
